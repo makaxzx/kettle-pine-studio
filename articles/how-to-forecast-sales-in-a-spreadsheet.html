@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Forecast Monthly Sales in a Spreadsheet: 3 Simple Methods | Kettle &amp; Pine Studio</title><meta name="description" content="Forecast monthly sales in Google Sheets or Excel with a moving average, a trend line or last year plus growth, then test accuracy and set a range.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/how-to-forecast-sales-in-a-spreadsheet.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Forecast Monthly Sales in a Spreadsheet: 3 Simple Methods | Kettle &amp; Pine Studio"><meta property="og:description" content="Forecast monthly sales in Google Sheets or Excel with a moving average, a trend line or last year plus growth, then test accuracy and set a range.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Forecast Monthly Sales in a Spreadsheet: 3 Simple Methods", "description": "Forecast monthly sales in Google Sheets or Excel with a moving average, a trend line or last year plus growth, then test accuracy and set a range.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Forecast Monthly Sales in a Spreadsheet: 3 Simple Methods</h1><p>A sales forecast doesn't need to be clever to be useful. For a small business, its job is to give you a reasonable number for next month and the months after, so you can plan stock, staffing and cash. This guide covers three simple methods you can build in Google Sheets or Excel in under an hour, how to check which one fits your history, and how to turn a single number into a range.</p>
+<h2>Start with clean monthly history</h2>
+<p>Every method below needs the same input: total sales per month, ideally for at least 12 months and preferably 24. Set it up like this:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Month number</td>
+<td>1, 2, 3 …</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Month</td>
+<td>the first day of each month</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Revenue</td>
+<td>total for that month</td>
+</tr>
+</tbody>
+</table>
+<p>Put the oldest month in row 2. With 24 months of history, your data runs from row 2 to row 25, and the first month you're forecasting is row 26 (month number 25).</p>
+<p>Before forecasting, look for months that don't represent normal trading: a month you were closed, a one-off bulk order, a stockout that capped sales. Note them in a comment column. You may want to adjust or exclude them, because a forecast learns from whatever you feed it.</p>
+<h2>Method 1: Moving average</h2>
+<p>The simplest forecast: next month will look like the average of the last few months.</p>
+<pre><code>=AVERAGE(C23:C25)
+</code></pre>
+<p>That's a three-month moving average. A shorter window reacts faster to change; a longer one smooths out noise.</p>
+<p><strong>Good for:</strong> steady businesses without strong seasonality.
+<strong>Weak at:</strong> anything seasonal. A three-month average taken in October knows nothing about your December rush.</p>
+<h2>Method 2: Trend line</h2>
+<p>If sales have been climbing (or falling) fairly steadily, fit a straight line through your history and extend it. In both Google Sheets and Excel:</p>
+<pre><code>=FORECAST.LINEAR(A26, $C$2:$C$25, $A$2:$A$25)
+</code></pre>
+<p>This reads as: given the month numbers in A2:A25 and the revenue in C2:C25, what revenue does the line predict for the month number in A26? Copy it down for as many months as you need; the anchored ranges stay fixed.</p>
+<p><strong>Good for:</strong> businesses with a clear direction of growth.
+<strong>Weak at:</strong> seasonality again, and turning points. A trend line will keep projecting last year's growth even after the market has changed.</p>
+<h2>Method 3: Last year plus growth</h2>
+<p>For seasonal businesses, the most useful simple method is to start from the same month last year and apply your recent growth rate. First, compare the last 12 months with the 12 before:</p>
+<pre><code>=SUM(C14:C25) / SUM(C2:C13) - 1
+</code></pre>
+<p>Put that growth rate in a cell, say E1. The forecast for month 25 is month 13 grown by that rate:</p>
+<pre><code>=C14 * (1 + $E$1)
+</code></pre>
+<p>Copy it down and each forecast month picks up the month exactly a year earlier. For example (illustrative numbers), if last March brought in 8,000 and the last 12 months are 10% ahead of the 12 before, this March's forecast is 8,000 × 1.10 = 8,800.</p>
+<p><strong>Good for:</strong> anything with a seasonal pattern, which is most retail.
+<strong>Weak at:</strong> young businesses without a full year of history, and years where something unusual happened in a particular month.</p>
+<h2>Check which method fits your history</h2>
+<p>Don't pick a method because it sounds sophisticated. Test it. Pretend it's a year ago, forecast the last 12 months using only the data you'd have had then, and compare with what actually happened.</p>
+<p>Put actuals in one column and back-tested forecasts in the next, then measure the average percentage error:</p>
+<pre><code>=ARRAYFORMULA(AVERAGE(ABS(C14:C25 - D14:D25) / C14:C25))
+</code></pre>
+<p>Here C holds actual revenue and D the forecasts. In Excel 365 the formula works without the ARRAYFORMULA wrapper. Lower is better. Run it for each method and use the one with the smallest error, or average two methods if they're close. Averaging methods often beats any single one, because their mistakes partly cancel out.</p>
+<h2>Turn one number into a range</h2>
+<p>A single forecast figure sounds precise and almost never is. Give yourself three cases:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>How to set it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td>Base × (1 − your typical error)</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Your chosen method</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Base × (1 + your typical error)</td>
+</tr>
+</tbody>
+</table>
+<p>If your back-test error came out at 12%, the low case is 88% of base and the high case 112%. Plan spending on the low case, plan stock on the base case, and know what you'd need (staff, supplier capacity) if the high case arrives.</p>
+<h2>Add what the history can't know</h2>
+<p>A spreadsheet forecast only knows your past. Adjust it, in a separate clearly labelled column, for things you know are coming:</p>
+<ul>
+<li>A product launch or a discontinued line</li>
+<li>A price change</li>
+<li>A planned promotion or a marketing push</li>
+<li>A new sales channel, or one you're closing</li>
+<li>Known supply limits</li>
+</ul>
+<p>Keep the formula forecast and your adjusted forecast side by side. Over time you'll learn whether your adjustments make the forecast better or just more optimistic.</p>
+<h2>Use the forecast</h2>
+<p>A sales forecast is most useful when it feeds other decisions:</p>
+<ul>
+<li><strong>Cash flow.</strong> Revenue forecasts drive the cash-in side of a cash flow forecast. Remember to shift sales by any payment delay.</li>
+<li><strong>Stock.</strong> Monthly unit forecasts tell you whether current reorder points will cope with a busy season.</li>
+<li><strong>Targets.</strong> A base case gives you a realistic target; the high case is a stretch goal.</li>
+</ul>
+<p>Then compare forecast with actual every month. When you're consistently off in the same direction, change the method or the inputs.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] At least 12 months of monthly totals, unusual months noted</li>
+<li>[ ] Moving average, trend and last-year-plus-growth forecasts built</li>
+<li>[ ] Back-test over the last 12 months to measure error</li>
+<li>[ ] Low, base and high cases from your typical error</li>
+<li>[ ] Known changes added in a separate adjusted column</li>
+<li>[ ] Forecast linked to cash flow and stock planning</li>
+<li>[ ] Monthly comparison of forecast against actual</li>
+</ul>
+<p>Clean history is the hard part. The <a href="https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html">Sales KPI Dashboard template</a> turns your pasted orders into a 12-month revenue trend with month-over-month change, plus revenue by channel and best sellers, in Google Sheets or Excel. Once you have a forecast, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html">12-Month Cash Flow Forecast Template</a> lets you enter income and bills once, with an optional growth percentage, and shows opening and closing cash for every month with low-cash alerts.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-sales-kpi-thumb.png" alt="Sales KPI Dashboard Template for Google Sheets &amp; Excel (E-commerce)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html">Sales KPI Dashboard Template for Google Sheets &amp; Excel (E-commerce)</a></h3><p>Paste your orders; revenue, margin, AOV, channel split and best sellers update instantly.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_ykNxvkAL9ttQu0YIRPX4i2Ne2BpHr1BaZwWeq1I0RMb">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-cashflow-thumb.png" alt="12-Month Cash Flow Forecast Template for Small Business (Sheets &amp; Excel)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html">12-Month Cash Flow Forecast Template for Small Business (Sheets &amp; Excel)</a></h3><p>List regular income and bills once; see your cash for the next 12 months with low-cash alerts.</p>
+<div class="row"><span class="price">$17</span><a class="btn" href="https://buy.polar.sh/polar_cl_U1l9i095IVeCaxsq9vlLluWJhoURYtKwXq0AT0AIrsQ">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

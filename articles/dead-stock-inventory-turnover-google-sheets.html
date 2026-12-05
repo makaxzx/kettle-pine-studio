@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Find Dead Stock and Inventory Turnover in Google Sheets | Kettle &amp; Pine Studio</title><meta name="description" content="Spot slow-moving and dead stock in Google Sheets: last sale date, days of cover, inventory turnover and cash tied up per SKU, with formulas and next steps.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/dead-stock-inventory-turnover-google-sheets.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Find Dead Stock and Inventory Turnover in Google Sheets | Kettle &amp; Pine Studio"><meta property="og:description" content="Spot slow-moving and dead stock in Google Sheets: last sale date, days of cover, inventory turnover and cash tied up per SKU, with formulas and next steps.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Find Dead Stock and Inventory Turnover in Google Sheets", "description": "Spot slow-moving and dead stock in Google Sheets: last sale date, days of cover, inventory turnover and cash tied up per SKU, with formulas and next steps.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Find Dead Stock and Inventory Turnover in Google Sheets</h1><p>Most inventory advice is about not running out. The opposite problem is quieter and often more expensive: stock that sits on the shelf for months, tying up cash you could spend on products that sell. This guide shows how to find slow-moving and dead stock in Google Sheets, measure inventory turnover, and decide what to do about it.</p>
+<h2>What counts as dead stock?</h2>
+<p>There's no universal definition. A sensible working one for a small shop:</p>
+<ul>
+<li><strong>Slow-moving</strong>: stock that would take much longer than usual to sell at the current pace.</li>
+<li><strong>Dead</strong>: stock that hasn't sold at all in a long time, or would take more than a year to sell.</li>
+</ul>
+<p>Pick thresholds that suit your products. Seasonal lines, spare parts and gifts all move at different speeds, so a fixed "90 days" won't fit everything. The formulas below let you change the thresholds in one place.</p>
+<h2>What you need</h2>
+<p>Two tabs:</p>
+<ul>
+<li><strong>Sales</strong>: one row per order line, with date in column A, SKU in column B and quantity in column C.</li>
+<li><strong>Products</strong>: one row per SKU, with SKU in column A, units on hand in column B and unit cost in column C.</li>
+</ul>
+<h2>Step 1: Last sale date</h2>
+<p>In D2 on Products:</p>
+<pre><code>=IF(COUNTIF(Sales!B:B, A2) = 0, &quot;Never&quot;, MAXIFS(Sales!A:A, Sales!B:B, A2))
+</code></pre>
+<p><code>MAXIFS</code> returns the latest date for that SKU. The COUNTIF check matters, because <code>MAXIFS</code> returns 0 rather than an error when nothing matches, which would display as a date in 1899. Format the column as a date.</p>
+<p>Days since last sale, in E2:</p>
+<pre><code>=IF(ISNUMBER(D2), TODAY() - D2, &quot;&quot;)
+</code></pre>
+<h2>Step 2: Units sold recently</h2>
+<p>Units sold in the last 90 days, in F2:</p>
+<pre><code>=SUMIFS(Sales!C:C, Sales!B:B, A2, Sales!A:A, &quot;&gt;=&quot;&amp;TODAY()-90)
+</code></pre>
+<h2>Step 3: Days of cover</h2>
+<p>How many days current stock would last at the recent pace, in G2:</p>
+<pre><code>=IF(F2 = 0, &quot;No sales&quot;, ROUND(B2 / (F2 / 90), 0))
+</code></pre>
+<p>A SKU with 300 days of cover isn't necessarily a problem if it's a seasonal line about to enter its season. A SKU with 300 days of cover in the middle of its season is.</p>
+<h2>Step 4: Cash tied up</h2>
+<p>Stock value at cost, in H2:</p>
+<pre><code>=B2 * C2
+</code></pre>
+<p>This is the column that gets attention. A slow SKU worth very little at cost might not be worth your time; a slow SKU tying up a large sum is.</p>
+<h2>Step 5: Flag it</h2>
+<p>Put your thresholds in cells, say Settings!B1 for "slow" (e.g. 180 days of cover) and Settings!B2 for "dead" (e.g. 365). Then in I2:</p>
+<pre><code>=IF(B2 = 0, &quot;&quot;,
+  IF(G2 = &quot;No sales&quot;, &quot;DEAD&quot;,
+  IF(G2 &gt; Settings!$B$2, &quot;DEAD&quot;,
+  IF(G2 &gt; Settings!$B$1, &quot;SLOW&quot;, &quot;OK&quot;))))
+</code></pre>
+<p>Add conditional formatting (red for DEAD, amber for SLOW) and sort or filter by column H, largest first. The top of that list is where your cash is stuck.</p>
+<h2>Measuring inventory turnover</h2>
+<p>Turnover tells you how many times you sell through your average stock in a period. For the whole business:</p>
+<p><strong>Inventory turnover = cost of goods sold for the period ÷ average inventory at cost</strong></p>
+<p>Average inventory is usually the opening and closing values added together and halved. On a small Turnover tab, with the year's cost of goods sold in B1, opening inventory at cost in B2 and closing inventory at cost in B3:</p>
+<pre><code>=B1 / ((B2 + B3) / 2)
+</code></pre>
+<p>A turnover of 4 means you sold through your average stock four times in the year, or about every 91 days (365 ÷ 4).</p>
+<p>Turnover is most useful compared with itself over time. If it's falling while sales hold steady, stock is building up somewhere, and the SKU flags above tell you where. Comparisons with other businesses are less reliable, because turnover differs a lot by product type.</p>
+<p>You can also calculate turnover per SKU, using units: units sold in the year divided by average units on hand. That's a quick way to compare products within your own range.</p>
+<h2>What to do with dead stock</h2>
+<p>Once you've found it, the options, roughly from least to most painful:</p>
+<ol>
+<li><strong>Stop reordering.</strong> Obvious, but check that slow SKUs aren't still on an automatic reorder list.</li>
+<li><strong>Improve visibility.</strong> Better photos, a new listing title, moving it to the front of the shop.</li>
+<li><strong>Bundle it.</strong> Pair a slow item with a best seller at a small discount.</li>
+<li><strong>Mark it down.</strong> Plan a price you can live with, and a date to go lower if it still doesn't move.</li>
+<li><strong>Return or swap with the supplier.</strong> Some suppliers accept returns or exchanges, sometimes for a fee.</li>
+<li><strong>Sell in bulk.</strong> Wholesale or clearance channels recover some cash.</li>
+<li><strong>Donate or write off.</strong> Talk to your accountant about how to record this.</li>
+</ol>
+<p>Whatever you choose, recovering some cash now is often better than holding stock that loses value every month it sits there.</p>
+<h2>Prevent it next time</h2>
+<ul>
+<li>Order smaller quantities of new products until they prove themselves, even at a higher unit cost.</li>
+<li>Review the SLOW list monthly, not once a year at stocktake.</li>
+<li>Base reorder quantities on recent sales, not on last year's best month.</li>
+<li>Treat supplier minimums as a cost: a cheap price on a large minimum order isn't cheap if half of it never sells.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] Sales log and Products tab with on-hand and unit cost</li>
+<li>[ ] Last sale date with a "Never" check</li>
+<li>[ ] Units sold in the last 90 days and days of cover</li>
+<li>[ ] Stock value at cost per SKU</li>
+<li>[ ] SLOW and DEAD flags from thresholds you can change</li>
+<li>[ ] Inventory turnover tracked over time</li>
+<li>[ ] A monthly review and an action for every DEAD SKU</li>
+</ul>
+<p>The <a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html">Inventory Reorder Point Tracker</a> works from a sales log to show average daily sales, days of cover and estimated stockout dates for every SKU, with a summary of SKUs needing action and stock value at cost, in Google Sheets or Excel. The <a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html">E-commerce Spreadsheet Bundle</a> adds a sales KPI dashboard, a 12-month cash flow forecast and a daily CSV auto-import kit.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-inventory-thumb.png" alt="Inventory Reorder Point Tracker for Google Sheets &amp; Excel"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html">Inventory Reorder Point Tracker for Google Sheets &amp; Excel</a></h3><p>Safety stock, reorder points and suggested order quantities: see what to reorder today and how many.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_PTbKlmR7iDMqhgN7mvDgzH5jYuR0dZFjeDeDw411nN9">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-ecom-bundle-thumb.png" alt="E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow &amp; CSV Import"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html">E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow &amp; CSV Import</a></h3><p>The four spreadsheets a small online store runs on, for less than the price of three.</p>
+<div class="row"><span class="price">$42</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_60z1Q70N2bMjHzSpOlhBW9nUpQ4WdRVtDchcn14UQtK">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

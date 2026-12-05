@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Sheets Inventory vs. Shopify Reports: When to Use Each | Kettle &amp; Pine Studio</title><meta name="description" content="Should a small shop track inventory in Google Sheets or rely on Shopify reports? What each does well, where they fall short, and a simple hybrid setup.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/google-sheets-inventory-vs-shopify-reports.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Google Sheets Inventory vs. Shopify Reports: When to Use Each | Kettle &amp; Pine Studio"><meta property="og:description" content="Should a small shop track inventory in Google Sheets or rely on Shopify reports? What each does well, where they fall short, and a simple hybrid setup.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Google Sheets Inventory vs. Shopify Reports: When to Use Each", "description": "Should a small shop track inventory in Google Sheets or rely on Shopify reports? What each does well, where they fall short, and a simple hybrid setup.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>Google Sheets Inventory vs. Shopify Reports: When to Use Each</h1><p>If you sell on Shopify, your store already counts stock. Every order lowers the quantity, every restock raises it, and the admin has reports on what sold. So why do so many small shops still keep an inventory spreadsheet? Because knowing what you <em>have</em> is different from knowing what to <em>do</em> about it. This guide compares the two honestly and shows a hybrid setup that uses each for what it does best.</p>
+<h2>What your store's reports do well</h2>
+<p>Your store platform is the right place for anything that has to be live and exact:</p>
+<ul>
+<li><strong>Current quantities.</strong> The number on the product page should come from the system that takes the orders, so you never sell stock you don't have.</li>
+<li><strong>Sales history.</strong> Units and revenue by product and period, straight from real orders.</li>
+<li><strong>Locations.</strong> If you hold stock in more than one place, the platform tracks quantities per location.</li>
+<li><strong>Exports.</strong> Orders and inventory can usually be exported as CSV files.</li>
+</ul>
+<p>Which reports you see depends on your plan, and report features change over time, so check what your own admin includes before deciding you need anything extra.</p>
+<h2>Where a spreadsheet earns its place</h2>
+<p>Reports describe what happened. Most small-shop inventory questions are about what to do next, and those depend on information your store doesn't hold:</p>
+<ol>
+<li><strong>Lead times.</strong> How long your supplier really takes, including your own receiving time.</li>
+<li><strong>Supplier minimums and case sizes.</strong> You can't order 37 units if the supplier sells in cases of 12.</li>
+<li><strong>Unit cost.</strong> Needed for purchase budgets and the value of stock on the shelf.</li>
+<li><strong>Sales from other channels.</strong> Markets, wholesale orders or another marketplace that never touch your store.</li>
+<li><strong>What-if questions.</strong> "If I raise my safety stock, how much more cash is tied up?"</li>
+</ol>
+<p>A spreadsheet is where those numbers meet your sales data. It's also easy to change: adding a column for "supplier" or "next order date" takes seconds.</p>
+<h2>The quick comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Store reports</th>
+<th>Spreadsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many do I have right now?</td>
+<td>Best source</td>
+<td>Only as fresh as your last import</td>
+</tr>
+<tr>
+<td>What sold last month?</td>
+<td>Best source</td>
+<td>Works if you import orders</td>
+</tr>
+<tr>
+<td>When should I reorder?</td>
+<td>Usually needs your own inputs</td>
+<td>Built for it</td>
+</tr>
+<tr>
+<td>How many should I order?</td>
+<td>Usually needs your own inputs</td>
+<td>Built for it</td>
+</tr>
+<tr>
+<td>Value of stock at cost</td>
+<td>Depends on cost data entered</td>
+<td>Easy</td>
+</tr>
+<tr>
+<td>Sales from other channels</td>
+<td>Only if they flow through the store</td>
+<td>Easy to add</td>
+</tr>
+</tbody>
+</table>
+<h2>The hybrid setup</h2>
+<p>The pattern that works for most small shops: <strong>the store stays the source of truth for quantities and orders; the spreadsheet is where you make decisions.</strong> You don't edit stock levels in the sheet and hope they match. You bring the store's numbers in, add your own inputs, and let formulas tell you what to do.</p>
+<h3>Tab 1: Sales log</h3>
+<p>One row per order line: date, SKU, quantity, channel. Paste in a store export, or add rows by hand for sales from other channels. Keep the columns identical every time so formulas don't break.</p>
+<h3>Tab 2: Products</h3>
+<p>One row per SKU, with the inputs only you know:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>SKU</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>B</td>
+<td>On hand</td>
+<td>pasted from store export</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Unit cost</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Lead time (days)</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Supplier minimum</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Avg daily sales</td>
+<td>formula</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Days of cover</td>
+<td>formula</td>
+</tr>
+</tbody>
+</table>
+<p>Average daily sales over the last 30 days, with dates in column A of the Sales tab, SKUs in B and quantities in C:</p>
+<pre><code>=SUMIFS(Sales!C:C, Sales!B:B, A2, Sales!A:A, &quot;&gt;=&quot;&amp;TODAY()-30) / 30
+</code></pre>
+<p>Days of cover tells you how long current stock lasts at that pace:</p>
+<pre><code>=IFERROR(B2 / F2, &quot;&quot;)
+</code></pre>
+<p>Any SKU whose days of cover is shorter than its lead time needs ordering now, before the reorder point is even considered. A reorder point with safety stock is the next step up; our guide to calculating a reorder point covers the formula in detail.</p>
+<h3>Tab 3: Summary</h3>
+<p>A few headline cells make the sheet worth opening every morning:</p>
+<pre><code>=SUMPRODUCT(B2:B200, C2:C200)
+=COUNTIFS(G2:G200, &quot;&lt;&quot;&amp;15, F2:F200, &quot;&gt;&quot;&amp;0)
+</code></pre>
+<p>The first gives the value of stock at cost. The second counts SKUs with fewer than 15 days of cover that are still selling.</p>
+<h2>Keeping the two in sync</h2>
+<p>The weak point of any spreadsheet is stale data. Three ways to keep it fresh:</p>
+<ul>
+<li><strong>Manual export, weekly.</strong> Export orders and inventory, paste over the old data, done. Fine for a small catalog.</li>
+<li><strong>Scheduled import.</strong> If you can get a CSV at a download link (from your store, an app or a supplier feed), Apps Script can fetch it into the sheet every morning.</li>
+<li><strong>Count reconciliation.</strong> Once a month, compare a physical count of your fastest sellers against the store's quantities. Differences point to damaged stock, miscounted deliveries or unrecorded sales.</li>
+</ul>
+<p>Whatever you choose, put a "data last updated" date at the top of the sheet. A decision made on three-week-old numbers is a guess.</p>
+<h2>When you've outgrown both</h2>
+<p>A spreadsheet stops being the right tool when several people edit stock at once, when you need purchase orders that update quantities automatically, or when you manage many locations with transfers between them. At that point a dedicated inventory app may be worth its subscription. Many shops never reach that point, and a clear sheet with good formulas serves them well.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] Store remains the source of truth for live quantities</li>
+<li>[ ] Sales log with the same columns every time</li>
+<li>[ ] Products tab with lead time, unit cost and supplier minimum</li>
+<li>[ ] Average daily sales and days of cover per SKU</li>
+<li>[ ] Stock value at cost and an action count on a summary tab</li>
+<li>[ ] A regular import, plus a "last updated" date</li>
+<li>[ ] Monthly spot-count against the store's numbers</li>
+</ul>
+<p>If you'd rather not build the decision layer yourself, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html">Inventory Reorder Point Tracker</a> calculates average daily sales from your sales log, service-level safety stock, reorder points, suggested order quantities that respect supplier minimums and estimated stockout dates, in Google Sheets or Excel. The <a href="https://makaxzx.github.io/kettle-pine-studio/p/auto-import-csv-google-sheets.html">Auto-Import CSV into Google Sheets kit</a> fetches a CSV from a download link every day without duplicating rows, and the <a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html">E-commerce Spreadsheet Bundle</a> includes both alongside a sales dashboard and a cash flow forecast.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-inventory-thumb.png" alt="Inventory Reorder Point Tracker for Google Sheets &amp; Excel"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html">Inventory Reorder Point Tracker for Google Sheets &amp; Excel</a></h3><p>Safety stock, reorder points and suggested order quantities: see what to reorder today and how many.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_PTbKlmR7iDMqhgN7mvDgzH5jYuR0dZFjeDeDw411nN9">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/auto-import-csv-google-sheets.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-csv-thumb.png" alt="Auto-Import CSV into Google Sheets Daily (Apps Script Kit)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/auto-import-csv-google-sheets.html">Auto-Import CSV into Google Sheets Daily (Apps Script Kit)</a></h3><p>Your supplier feed or report export lands in your sheet every morning, with no duplicates.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_Pw0iasSM4bmTY6gnC7UVxKwf93NGrImbcLtYM0hm0tu">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-ecom-bundle-thumb.png" alt="E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow &amp; CSV Import"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html">E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow &amp; CSV Import</a></h3><p>The four spreadsheets a small online store runs on, for less than the price of three.</p>
+<div class="row"><span class="price">$42</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_60z1Q70N2bMjHzSpOlhBW9nUpQ4WdRVtDchcn14UQtK">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

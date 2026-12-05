@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Build a 13-Week Cash Flow Forecast in a Spreadsheet | Kettle &amp; Pine Studio</title><meta name="description" content="Build a weekly 13-week cash flow forecast in Google Sheets or Excel: layout, receipt timing, SUMIFS formulas, a low-cash flag and a weekly roll-forward.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/13-week-cash-flow-forecast.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Build a 13-Week Cash Flow Forecast in a Spreadsheet | Kettle &amp; Pine Studio"><meta property="og:description" content="Build a weekly 13-week cash flow forecast in Google Sheets or Excel: layout, receipt timing, SUMIFS formulas, a low-cash flag and a weekly roll-forward.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Build a 13-Week Cash Flow Forecast in a Spreadsheet", "description": "Build a weekly 13-week cash flow forecast in Google Sheets or Excel: layout, receipt timing, SUMIFS formulas, a low-cash flag and a weekly roll-forward.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Build a 13-Week Cash Flow Forecast in a Spreadsheet</h1><p>A business can be profitable on paper and still run short of cash on a Thursday because payroll goes out before a big customer pays. Monthly forecasts hide that kind of gap. A 13-week cash flow forecast shows cash week by week for roughly the next quarter, which is close enough to see the squeeze coming and far enough ahead to do something about it. This guide shows how to build one in a spreadsheet.</p>
+<p><em>This is general information, not financial or accounting advice. If cash is tight, talk to your accountant or a qualified adviser early.</em></p>
+<h2>Why 13 weeks?</h2>
+<p>Thirteen weeks is one quarter. It's long enough to include every monthly bill at least three times and most quarterly bills at least once, yet short enough that you can make reasonable guesses about specific receipts and payments. Beyond a quarter, weekly detail becomes guesswork, and a monthly forecast does the job better. Many businesses use both: a 13-week view for managing cash now, and a 12-month view for planning.</p>
+<h2>The layout</h2>
+<p>Put weeks across the columns and cash items down the rows.</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Minimum cash you want to keep (one cell, e.g. B1)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Week starting (dates)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Opening cash</td>
+</tr>
+<tr>
+<td>6–9</td>
+<td>Cash in: customer receipts, card payouts, other income</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Total cash in</td>
+</tr>
+<tr>
+<td>12–18</td>
+<td>Cash out: payroll, rent, suppliers, loan payments, tax set-asides, software, other</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Total cash out</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Net cash flow</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Closing cash</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Flag</td>
+</tr>
+</tbody>
+</table>
+<h3>The core formulas</h3>
+<p>Enter the first Monday in B3, then in C3 and across:</p>
+<pre><code>=B3 + 7
+</code></pre>
+<p>Opening cash in week 1 (B4) is your actual bank balance today. Every later week opens with the previous week's closing cash, so in C4:</p>
+<pre><code>=B21
+</code></pre>
+<p>Totals and closing cash:</p>
+<pre><code>=SUM(B6:B9)
+=SUM(B12:B18)
+=B10 - B19
+=B4 + B20
+</code></pre>
+<p>Flag any week that dips below your minimum:</p>
+<pre><code>=IF(B21 &lt; 0, &quot;NEGATIVE&quot;, IF(B21 &lt; $B$1, &quot;LOW&quot;, &quot;&quot;))
+</code></pre>
+<p>Add conditional formatting so LOW turns amber and NEGATIVE turns red. Those are the weeks you'll plan around.</p>
+<h2>Forecasting cash in</h2>
+<p>The most common mistake is forecasting receipts when sales happen instead of when money arrives. Work from timing, not from revenue.</p>
+<h3>Customer invoices</h3>
+<p>Keep an <strong>Invoices</strong> tab with one row per unpaid invoice: customer, amount, due date, and an expected payment date. Base the expected date on how that customer actually pays, not on your terms. If a customer usually pays 12 days after the due date, use the due date plus 12.</p>
+<p>Then pull each week's expected receipts into the forecast with SUMIFS. With amounts in column D and expected payment dates in column E:</p>
+<pre><code>=SUMIFS(Invoices!$D:$D, Invoices!$E:$E, &quot;&gt;=&quot;&amp;B$3, Invoices!$E:$E, &quot;&lt;&quot;&amp;B$3+7)
+</code></pre>
+<p>Copy it across, and every invoice lands in the week it's expected.</p>
+<h3>Card and marketplace payouts</h3>
+<p>If you sell online, money usually arrives as payouts some days after the sale, minus fees. Forecast payouts on the schedule your provider actually pays you, net of fees, not gross sales.</p>
+<h3>New sales</h3>
+<p>Receipts from sales you haven't made yet are the least certain line. Use a conservative weekly figure based on recent weeks, and keep it on its own row so you can see how much of the forecast depends on it.</p>
+<h2>Forecasting cash out</h2>
+<p>Payments are usually easier to predict than receipts. Go through the last three months of bank statements and list every outgoing payment by date. Most will repeat.</p>
+<ul>
+<li><strong>Payroll</strong> on its actual pay dates, including any employer taxes and contributions paid on a different schedule</li>
+<li><strong>Rent and utilities</strong> in the week they leave your account</li>
+<li><strong>Suppliers</strong> by the date you plan to pay, which you control within their terms</li>
+<li><strong>Loan and lease payments</strong> on their schedule</li>
+<li><strong>Tax set-asides</strong>: sales tax, payroll tax and income tax payments in the weeks they're due. Your accountant can confirm the dates that apply to you.</li>
+<li><strong>Annual and quarterly bills</strong>: insurance, software renewals, licences. These are the ones that ambush you.</li>
+</ul>
+<p>For recurring payments on a fixed weekday, a simple approach is a <strong>Payments</strong> tab listing date and amount, pulled in with the same SUMIFS pattern as invoices.</p>
+<h2>Using the forecast to make decisions</h2>
+<p>Once the weeks are filled in, look for the first LOW or NEGATIVE flag and work backwards. Typical levers, roughly from easiest to hardest:</p>
+<ol>
+<li><strong>Chase receipts.</strong> Follow up overdue invoices before the low week, not during it.</li>
+<li><strong>Move discretionary spending.</strong> Push a stock purchase or an equipment upgrade a few weeks later.</li>
+<li><strong>Agree timing with suppliers.</strong> Many will accept a known, slightly later date when asked in advance.</li>
+<li><strong>Arrange funding before you need it.</strong> A line of credit is easier to arrange when the forecast is good.</li>
+</ol>
+<p>Every time you make a change, update the row and watch the flag. That's the point of the model: you can see the effect of a decision before you make it.</p>
+<h2>The weekly roll-forward</h2>
+<p>A 13-week forecast is only useful if it stays current. Once a week, on the same day:</p>
+<ol>
+<li>Replace week 1's forecast with actuals from the bank.</li>
+<li>Note the biggest differences and why they happened.</li>
+<li>Delete or hide the finished week and add a new week 13.</li>
+<li>Update expected payment dates for any invoice that's slipping.</li>
+</ol>
+<p>After a month or two, the variance notes tell you where your forecast is reliably wrong. Customer timing is usually the culprit.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] Weeks across, cash items down, opening cash from today's bank balance</li>
+<li>[ ] Minimum cash threshold with LOW and NEGATIVE flags</li>
+<li>[ ] Receipts forecast by expected payment date, not invoice date</li>
+<li>[ ] Payouts net of fees, on the provider's actual schedule</li>
+<li>[ ] Payroll, tax, quarterly and annual bills in the right weeks</li>
+<li>[ ] A weekly roll-forward with actuals and variance notes</li>
+<li>[ ] A monthly forecast alongside it for the longer view</li>
+</ul>
+<p>For the longer view, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html">12-Month Cash Flow Forecast Template</a> lets you enter each income and bill once as monthly, quarterly, annual or one-off, and shows cash in, cash out and opening and closing cash for every month, with LOW CASH and NEGATIVE alerts against your own threshold and an actuals-versus-forecast row. It's also part of the <a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html">Small Business Spreadsheet Bundle</a>, with a sales dashboard, CRM, retainer tracker, inventory tracker, content calendar and three Google automations.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-cashflow-thumb.png" alt="12-Month Cash Flow Forecast Template for Small Business (Sheets &amp; Excel)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html">12-Month Cash Flow Forecast Template for Small Business (Sheets &amp; Excel)</a></h3><p>List regular income and bills once; see your cash for the next 12 months with low-cash alerts.</p>
+<div class="row"><span class="price">$17</span><a class="btn" href="https://buy.polar.sh/polar_cl_U1l9i095IVeCaxsq9vlLluWJhoURYtKwXq0AT0AIrsQ">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-complete-thumb.png" alt="Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html">Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations</a></h3><p>Everything SheetSmith makes: 6 tested templates and 3 Google automations, one download.</p>
+<div class="row"><span class="price">$64</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_i9x6LAplEAjyuyfa9XFEzCwmStIbTNsIV6viQ2C30YB">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

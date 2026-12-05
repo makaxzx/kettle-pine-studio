@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Email a Google Sheet as a PDF With Apps Script | Kettle &amp; Pine Studio</title><meta name="description" content="Export one Google Sheets tab as a PDF and attach it to a Gmail draft with Apps Script: the export URL, page options, a custom menu and common fixes.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/email-google-sheet-as-pdf-apps-script.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Email a Google Sheet as a PDF With Apps Script | Kettle &amp; Pine Studio"><meta property="og:description" content="Export one Google Sheets tab as a PDF and attach it to a Gmail draft with Apps Script: the export URL, page options, a custom menu and common fixes.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Email a Google Sheet as a PDF With Apps Script", "description": "Export one Google Sheets tab as a PDF and attach it to a Gmail draft with Apps Script: the export URL, page options, a custom menu and common fixes.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Email a Google Sheet as a PDF With Apps Script</h1><p>A lot of small-business paperwork already lives in Google Sheets: an invoice laid out on one tab, a weekly report, a price list, a packing slip. Turning that tab into a PDF and emailing it by hand means File &gt; Download &gt; PDF, finding the file, opening Gmail, attaching, typing. Apps Script can do all of it from a menu click. This guide walks through a short script that exports a single tab as a PDF and puts it in a Gmail draft, ready for you to check and send.</p>
+<h2>What you need</h2>
+<ul>
+<li>A Google Sheet with the tab you want to send laid out the way it should print</li>
+<li>A cell on that tab holding the recipient's email address, and one holding a reference such as an invoice number</li>
+<li>About fifteen minutes</li>
+</ul>
+<p>Open the script editor from the sheet with <strong>Extensions &gt; Apps Script</strong>. Delete any placeholder code.</p>
+<h2>Step 1: The script</h2>
+<p>Paste this in and change the tab name and cell references to match your sheet:</p>
+<pre><code class="language-javascript">function emailTabAsPdf() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('Invoice');
+  const recipient = sheet.getRange('B5').getValue();
+  const reference = sheet.getRange('B2').getValue();
+
+  if (!recipient || !reference) {
+    SpreadsheetApp.getUi().alert('Recipient (B5) or reference (B2) is empty.');
+    return;
+  }
+
+  SpreadsheetApp.flush();
+
+  const url = 'https://docs.google.com/spreadsheets/d/' + ss.getId() +
+    '/export?format=pdf&amp;gid=' + sheet.getSheetId() +
+    '&amp;size=letter&amp;portrait=true&amp;fitw=true' +
+    '&amp;gridlines=false&amp;sheetnames=false&amp;printtitle=false';
+
+  const response = UrlFetchApp.fetch(url, {
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }
+  });
+
+  const pdf = response.getBlob().setName(reference + '.pdf');
+
+  GmailApp.createDraft(
+    recipient,
+    'Invoice ' + reference,
+    'Hello,\n\nPlease find invoice ' + reference + ' attached.\n\nThank you.',
+    { attachments: [pdf] }
+  );
+
+  SpreadsheetApp.getUi().alert('Draft created for ' + recipient);
+}
+</code></pre>
+<p>What each part does:</p>
+<ul>
+<li><strong>The checks</strong> stop the script before it creates a draft with no recipient or a PDF called ".pdf".</li>
+<li><strong><code>SpreadsheetApp.flush()</code></strong> makes sure any values the script or a formula just changed are saved before the export runs. Without it, the PDF can occasionally show stale numbers.</li>
+<li><strong>The export URL</strong> asks Google for a PDF of one tab only (the <code>gid</code>), with your page settings.</li>
+<li><strong>The Authorization header</strong> lets the request use your own access, so it works on private sheets.</li>
+<li><strong><code>createDraft</code></strong> puts the email in your Drafts folder rather than sending it.</li>
+</ul>
+<h2>Step 2: Page options</h2>
+<p>The export URL accepts parameters that mirror the print dialog. The most useful:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Values</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code></td>
+<td><code>letter</code>, <code>A4</code>, <code>legal</code></td>
+<td>Paper size</td>
+</tr>
+<tr>
+<td><code>portrait</code></td>
+<td><code>true</code> / <code>false</code></td>
+<td>Orientation</td>
+</tr>
+<tr>
+<td><code>fitw</code></td>
+<td><code>true</code> / <code>false</code></td>
+<td>Fit to page width</td>
+</tr>
+<tr>
+<td><code>gridlines</code></td>
+<td><code>true</code> / <code>false</code></td>
+<td>Show cell gridlines</td>
+</tr>
+<tr>
+<td><code>sheetnames</code></td>
+<td><code>true</code> / <code>false</code></td>
+<td>Print the tab name in the header</td>
+</tr>
+<tr>
+<td><code>printtitle</code></td>
+<td><code>true</code> / <code>false</code></td>
+<td>Print the file name in the header</td>
+</tr>
+</tbody>
+</table>
+<p>These parameters aren't part of Google's officially documented Apps Script API, so treat them as something that could change. If a parameter stops working, the fallback is the documented route: copy the tab into a temporary spreadsheet, convert that file with <code>DriveApp.getFileById(id).getAs(MimeType.PDF)</code>, then move the temporary file to the trash.</p>
+<p>To export a specific range instead of the whole tab, lay the tab out so only the printable area has content. That's simpler and more reliable than trying to pass a range.</p>
+<h2>Step 3: Add a menu</h2>
+<p>So you don't need to open the script editor each time, add a custom menu that appears when the sheet opens:</p>
+<pre><code class="language-javascript">function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('PDF tools')
+    .addItem('Email this tab as PDF', 'emailTabAsPdf')
+    .addToUi();
+}
+</code></pre>
+<p>Save, reload the sheet, and a <strong>PDF tools</strong> menu appears. The first run asks you to authorise the script; read the permissions and approve them for your own account.</p>
+<h2>Why drafts, not sending</h2>
+<p><code>GmailApp.sendEmail</code> would send immediately, and that's tempting. But a draft gives you a final check: the right recipient, the right amount, a PDF that looks right. With invoices, a wrong number caught in drafts costs nothing; a wrong number sent to a client costs an awkward correction. Once you trust the output, you can switch to sending, but keep in mind that Google limits how many emails a script can send per day, and the limit depends on your account type.</p>
+<h2>Going further: one PDF per row</h2>
+<p>The same idea scales. Instead of one Invoice tab filled by hand, keep a list of invoices with a Status column. A loop picks each row marked Ready, fills the Invoice tab from that row, flushes, exports the PDF, creates the draft, writes the PDF link back to the row and changes the status to Drafted. That last step matters: it stops the same row being processed twice if you run the script again.</p>
+<p>Add validation as you go. Skip rows with no email address or a zero total, and mark them Error with the reason, so you fix the data rather than sending a broken invoice.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Authorisation error when fetching the PDF.</strong> The script may not have Drive access. Referencing <code>DriveApp</code> somewhere in the project usually makes the authorisation prompt include it; you can also set scopes explicitly in the project's manifest file.</li>
+<li><strong>The PDF is blank or cut off.</strong> Check the tab's print layout with File &gt; Print and adjust <code>fitw</code>, orientation or column widths.</li>
+<li><strong>Old numbers in the PDF.</strong> Make sure <code>SpreadsheetApp.flush()</code> runs before the export.</li>
+<li><strong>Draft has the wrong recipient.</strong> The script reads exactly the cell you point it at; check for spaces or a formula returning the wrong row.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] Tab laid out to print cleanly on one page width</li>
+<li>[ ] Recipient and reference cells checked before export</li>
+<li>[ ] <code>SpreadsheetApp.flush()</code> before the export URL is fetched</li>
+<li>[ ] Page size, orientation and gridlines set in the URL</li>
+<li>[ ] Drafts, not automatic sending, while you test</li>
+<li>[ ] A custom menu for one-click use</li>
+<li>[ ] Status column if you process several rows</li>
+</ul>
+<p>If you'd rather not maintain the code, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/google-sheets-invoice-generator.html">Google Sheets Invoice Generator</a> does the row-by-row version for invoices: one menu click turns each Ready row into a PDF invoice in Google Drive with a line-items table, creates a Gmail draft with the PDF attached, writes the PDF link back, and marks problem rows Error with the reason. Nothing is sent automatically. It's included in the <a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html">Small Business Spreadsheet Bundle</a> with six templates and two more automations.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/google-sheets-invoice-generator.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-invoice-thumb.png" alt="Google Sheets Invoice Generator: PDF Invoices + Gmail Drafts"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/google-sheets-invoice-generator.html">Google Sheets Invoice Generator: PDF Invoices + Gmail Drafts</a></h3><p>Mark rows Ready and get a PDF invoice in Drive plus a Gmail draft for each. You click Send.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_fhwm4Cu0novTyJat2RKJnIzQ6Pt1rGGSTQEHk1AZkGX">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-complete-thumb.png" alt="Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html">Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations</a></h3><p>Everything SheetSmith makes: 6 tested templates and 3 Google automations, one download.</p>
+<div class="row"><span class="price">$64</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_i9x6LAplEAjyuyfa9XFEzCwmStIbTNsIV6viQ2C30YB">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>
