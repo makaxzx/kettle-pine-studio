@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Build a Social Media Content Calendar in Google Sheets | Kettle &amp; Pine Studio</title><meta name="description" content="Plan posts across channels and clients in Google Sheets: a post log, status pipeline, overdue flags, a month grid view and channel balance checks.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/social-media-content-calendar-spreadsheet.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Build a Social Media Content Calendar in Google Sheets | Kettle &amp; Pine Studio"><meta property="og:description" content="Plan posts across channels and clients in Google Sheets: a post log, status pipeline, overdue flags, a month grid view and channel balance checks.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Build a Social Media Content Calendar in Google Sheets", "description": "Plan posts across channels and clients in Google Sheets: a post log, status pipeline, overdue flags, a month grid view and channel balance checks.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Build a Social Media Content Calendar in Google Sheets</h1><p>A content calendar does two jobs. It's a plan (what goes out, where and when) and it's a production tracker (what's still an idea, what's waiting for approval, what's scheduled). Most calendars that get abandoned fail at the second job: they look nice in week one, then nobody updates the status and the sheet stops reflecting reality. This guide shows a Google Sheets setup built to stay current, whether you manage one brand or several clients.</p>
+<h2>Start with a post log, not a calendar grid</h2>
+<p>It's tempting to begin with a pretty month grid and type posts into the day boxes. Resist it. A grid is a view, not a database. You can't filter it, count it, or move a post to another day without retyping.</p>
+<p>Instead, keep a <strong>Posts</strong> tab with one row per post:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Publish date</td>
+<td>Real date</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Client / brand</td>
+<td>Dropdown</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Channel</td>
+<td>Dropdown: Instagram, LinkedIn, Facebook, TikTok, Blog, Email...</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Format</td>
+<td>Dropdown: Carousel, Reel, Single image, Article, Newsletter...</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Pillar</td>
+<td>Dropdown: your content themes</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Title / hook</td>
+<td>Short working title</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Status</td>
+<td>Dropdown: Idea, Drafting, In review, Scheduled, Published</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Owner</td>
+<td>Who's responsible</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Link</td>
+<td>Draft doc or live post URL</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Flag</td>
+<td>Formula (below)</td>
+</tr>
+</tbody>
+</table>
+<p>Put the dropdown lists on a <strong>Lists</strong> tab and point Data &gt; Data validation at those ranges. When a client adds a channel, you add it in one place.</p>
+<h2>Content pillars: the column most people skip</h2>
+<p>Pillars are the three to six recurring themes you post about, for example "behind the scenes", "how-to", "customer stories", "product", "offers". Tagging each post with a pillar lets you see at a glance whether a month is lopsided, such as twelve promotional posts and nothing useful. It's one of the simplest ways to improve a feed without more effort.</p>
+<h2>Overdue flags</h2>
+<p>The status column only helps if late items stand out. In J2:</p>
+<pre><code>=IF(OR(A2=&quot;&quot;, G2=&quot;Scheduled&quot;, G2=&quot;Published&quot;), &quot;&quot;,
+  IF(A2 &lt; TODAY(), &quot;OVERDUE&quot;,
+  IF(A2 - TODAY() &lt;= 2, &quot;DUE SOON&quot;, &quot;&quot;)))
+</code></pre>
+<p>A post whose publish date has passed but which isn't scheduled or published is overdue. Anything within two days that's still in progress is due soon. Add conditional formatting (red for OVERDUE, amber for DUE SOON) and create a filter view showing only flagged rows. That's your daily stand-up list.</p>
+<h2>The month grid view</h2>
+<p>Now build the view. On a <strong>Month</strong> tab:</p>
+<ol>
+<li>Put the month you want to see in <code>B1</code> as a date (e.g. <code>2026-12-01</code>), and a client filter in <code>D1</code> (with "All" as an option).</li>
+<li>Calculate the Monday on or before the 1st in a helper cell, say <code>H1</code>:</li>
+</ol>
+<pre><code>=B1 - WEEKDAY(B1, 2) + 1
+</code></pre>
+<ol>
+<li>Lay out six weeks, each as a pair of rows across seven columns (A to G): a date row and, under it, a posts row. The first date cell (<code>A4</code>) is <code>=$H$1</code> and the one to its right is <code>=A4+1</code>, filled across to G. The next week's date row is two rows down, so <code>A6</code> is <code>=A4+7</code>, and so on for rows 8, 10, 12 and 14. Format the date rows as <code>d</code> so only the day number shows, and apply conditional formatting to them to grey out days not in the selected month:</li>
+</ol>
+<pre><code>=MONTH(A4) &lt;&gt; MONTH($B$1)
+</code></pre>
+<p>and highlight today with <code>=A4 = TODAY()</code>.</p>
+<ol>
+<li>In each posts-row cell (starting at <code>A5</code>), list that day's posts with <code>FILTER</code> and <code>TEXTJOIN</code>, referring to the date cell directly above:</li>
+</ol>
+<pre><code>=IFERROR(TEXTJOIN(CHAR(10), TRUE,
+  FILTER(Posts!$C$2:$C &amp; &quot;: &quot; &amp; Posts!$F$2:$F,
+         Posts!$A$2:$A = A4,
+         ($D$1 = &quot;All&quot;) + (Posts!$B$2:$B = $D$1))), &quot;&quot;)
+</code></pre>
+<p>Turn on text wrapping for those cells. Each day shows lines like "LinkedIn: Q4 recap carousel". The <code>($D$1="All") + (...)</code> part acts as an OR, so the client filter works with a single dropdown. Change <code>B1</code> and the whole grid moves to another month.</p>
+<h2>Monthly counts and balance</h2>
+<p>Below the grid, or on a Dashboard tab, count posts in the selected month by status:</p>
+<pre><code>=COUNTIFS(Posts!A:A, &quot;&gt;=&quot;&amp;$B$1, Posts!A:A, &quot;&lt;&quot;&amp;EDATE($B$1,1), Posts!G:G, A30)
+</code></pre>
+<p>Use the same pattern with the channel column and the pillar column. Two quick checks:</p>
+<ul>
+<li><strong>Channel balance</strong>: are you neglecting a channel you promised a client?</li>
+<li><strong>Pillar balance</strong>: is one theme crowding out the rest?</li>
+</ul>
+<p>If you manage several clients, add the client condition to each <code>COUNTIFS</code> (<code>Posts!B:B, $D$1</code>), wrapped in an <code>IF</code> for the "All" case.</p>
+<h2>A workflow that keeps the sheet honest</h2>
+<ul>
+<li><strong>Ideas go in immediately</strong>, with a rough date or no date at all. A sheet full of ideas makes planning faster.</li>
+<li><strong>Status changes are part of the job.</strong> Moving a post to In review is when you send it for approval, not something you tidy up later.</li>
+<li><strong>When a post goes live, paste the live link</strong> into the Link column and set Published. That builds a searchable archive of everything you've posted.</li>
+<li><strong>Weekly planning session</strong>: filter to next week, fill gaps, check pillar balance, assign owners.</li>
+<li><strong>For agencies</strong>: share a filtered view (or a separate client-facing copy) rather than the whole master sheet, so clients see only their own posts.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] Posts tab, one row per post, real dates</li>
+<li>[ ] Dropdowns for client, channel, format, pillar and status</li>
+<li>[ ] OVERDUE and DUE SOON flags with colour</li>
+<li>[ ] Month grid driven by a single month cell and client filter</li>
+<li>[ ] Monthly counts by status, channel and pillar</li>
+<li>[ ] A weekly planning habit</li>
+</ul>
+<p>If you'd like the grid, filters and flags already working, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/content-calendar-template.html">Content Calendar Template</a> includes a Monday-to-Sunday month grid with today highlighted, a client filter, a five-stage status pipeline with monthly counts, OVERDUE flags, channel and pillar balance, and editable lists, for Google Sheets or Excel. Agencies can get it alongside a CRM, retainer tracker and invoice tools in the <a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle</a>.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/content-calendar-template.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-content-thumb.png" alt="Content Calendar Template for Google Sheets &amp; Excel (Multi-Client)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/content-calendar-template.html">Content Calendar Template for Google Sheets &amp; Excel (Multi-Client)</a></h3><p>Plan every channel and client in one sheet, with a real month view and overdue flags.</p>
+<div class="row"><span class="price">$14</span><a class="btn" href="https://buy.polar.sh/polar_cl_BErkoum4bpff9sbGjpMhidH8SPCwPVrm4Omx92tB4QD">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-agency-bundle-thumb.png" alt="Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices</a></h3><p>Run a small agency from Google Sheets: hours, deals, content, form replies and invoices.</p>
+<div class="row"><span class="price">$45</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_ID4zhaQ7fjBuvXf3sMOL9y0bxIhRCSdvnZTXT0IkfbO">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

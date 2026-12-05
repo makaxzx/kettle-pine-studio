@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create Invoices From Google Sheets (and Save as PDF) | Kettle &amp; Pine Studio</title><meta name="description" content="Build an invoice log in Google Sheets with numbering, line items, totals and due dates, then turn rows into PDF invoices manually or with Apps Script.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/create-invoices-from-google-sheets.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Create Invoices From Google Sheets (and Save as PDF) | Kettle &amp; Pine Studio"><meta property="og:description" content="Build an invoice log in Google Sheets with numbering, line items, totals and due dates, then turn rows into PDF invoices manually or with Apps Script.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Create Invoices From Google Sheets (and Save as PDF)", "description": "Build an invoice log in Google Sheets with numbering, line items, totals and due dates, then turn rows into PDF invoices manually or with Apps Script.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Create Invoices From Google Sheets (and Save as PDF)</h1><p>For a freelancer or small business sending a handful of invoices a month, Google Sheets is a perfectly good invoicing tool. You get a record of every invoice, totals that calculate themselves, and a PDF to send. This guide covers both halves: building an invoice log with correct formulas, and turning it into PDF invoices, first by hand and then with a script.</p>
+<p>One note up front: a spreadsheet creates invoices. It doesn't take payments, and it isn't tax or accounting software. Check what your invoices must show (business details, tax registration numbers, tax amounts) with an accountant or your local tax authority.</p>
+<h2>Structure: two tabs, not one</h2>
+<p>The most common mistake is designing a pretty invoice and duplicating the tab for every customer. After a year you have 80 tabs and no way to see what's outstanding. Instead, keep the data in two tabs and generate the invoice from it.</p>
+<h3>Invoices tab (one row per invoice)</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Formula / entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Invoice #</td>
+<td><code>="INV-"&amp;TEXT(ROW()-1,"0000")</code> or entered</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Client</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Client email</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Issue date</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Terms (days)</td>
+<td>entered, e.g. 14 or 30</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Due date</td>
+<td><code>=IF(D2="", "", D2 + E2)</code></td>
+</tr>
+<tr>
+<td>G</td>
+<td>Subtotal</td>
+<td><code>=SUMIF('Line Items'!A:A, A2, 'Line Items'!F:F)</code></td>
+</tr>
+<tr>
+<td>H</td>
+<td>Tax rate</td>
+<td>entered, e.g. 0.2 (or 0)</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Tax</td>
+<td><code>=ROUND(G2 * H2, 2)</code></td>
+</tr>
+<tr>
+<td>J</td>
+<td>Total</td>
+<td><code>=G2 + I2</code></td>
+</tr>
+<tr>
+<td>K</td>
+<td>Status</td>
+<td>dropdown: Draft, Ready, Sent, Paid</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Paid date</td>
+<td>entered</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>ROW()-1</code> numbering is quick but changes if you sort or delete rows. Many people prefer to type invoice numbers, or to freeze them by copying and pasting values once an invoice is sent. Whatever you choose, never reuse a number.</p>
+<h3>Line Items tab (one row per line)</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Formula / entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Invoice #</td>
+<td>entered, matches Invoices!A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Description</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Qty</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Unit</td>
+<td>e.g. hours, items</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Rate</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Line total</td>
+<td><code>=ROUND(C2 * E2, 2)</code></td>
+</tr>
+</tbody>
+</table>
+<p>This lets an invoice have any number of lines while the Invoices tab stays one row per invoice.</p>
+<h2>Tracking what's overdue</h2>
+<p>Add a column M on the Invoices tab:</p>
+<pre><code>=IF(K2=&quot;Paid&quot;, &quot;Paid&quot;,
+  IF(F2=&quot;&quot;, &quot;&quot;,
+  IF(TODAY() &gt; F2, &quot;OVERDUE &quot; &amp; (TODAY() - F2) &amp; &quot; days&quot;, &quot;Due in &quot; &amp; (F2 - TODAY()) &amp; &quot; days&quot;)))
+</code></pre>
+<p>And a summary at the top of another tab:</p>
+<pre><code>Outstanding:  =SUMIFS(Invoices!J:J, Invoices!K:K, &quot;Sent&quot;)
+Overdue:      =SUMPRODUCT((Invoices!K2:K1000=&quot;Sent&quot;) * (Invoices!F2:F1000&lt;TODAY()) * (Invoices!F2:F1000&lt;&gt;&quot;&quot;), Invoices!J2:J1000)
+</code></pre>
+<p>Conditional formatting on column M (Text contains "OVERDUE", red fill) makes chasing simple.</p>
+<h2>Making the PDF by hand</h2>
+<p>Create an <strong>Invoice</strong> tab laid out like a printed invoice: your logo and business details at the top, then client details, invoice number, dates, the line items and totals.</p>
+<p>Put the invoice number you want to print in one cell, say <code>B3</code>. Everything else looks it up:</p>
+<pre><code>Client:    =VLOOKUP($B$3, Invoices!A:L, 2, FALSE)
+Issue:     =VLOOKUP($B$3, Invoices!A:L, 4, FALSE)
+Due:       =VLOOKUP($B$3, Invoices!A:L, 6, FALSE)
+Lines:     =FILTER('Line Items'!B2:F1000, 'Line Items'!A2:A1000=$B$3)
+Subtotal:  =VLOOKUP($B$3, Invoices!A:L, 7, FALSE)
+Tax:       =VLOOKUP($B$3, Invoices!A:L, 9, FALSE)
+Total:     =VLOOKUP($B$3, Invoices!A:L, 10, FALSE)
+</code></pre>
+<p>Leave enough empty rows below the <code>FILTER</code> for your longest invoice, or it will show a <code>#REF!</code> error when it can't expand.</p>
+<p>To export: File &gt; Download &gt; PDF, choose "Current sheet", set page size and margins, and untick gridlines. Name the file with the invoice number and client so it's easy to find later.</p>
+<p>This works well for a few invoices a month. Beyond that, the repeated change-cell, export, rename, attach, write-email loop is where mistakes creep in.</p>
+<h2>Automating PDFs and emails with Apps Script</h2>
+<p>Apps Script (Extensions &gt; Apps Script) can do the loop for you. The usual approach is:</p>
+<ol>
+<li>Keep a Google Doc as the invoice template, with placeholders such as <code>{{InvoiceNumber}}</code>, <code>{{Client}}</code>, <code>{{Total}}</code>.</li>
+<li>For each Invoices row with Status "Ready", copy the template, replace the placeholders, fill a table with the matching line items, and export the copy as PDF into a Drive folder.</li>
+<li>Write the PDF link back into the row and change the status.</li>
+<li>Create a Gmail draft to the client with the PDF attached, using <code>GmailApp.createDraft(recipient, subject, body, {attachments: [pdfBlob]})</code>.</li>
+</ol>
+<p>Creating drafts rather than sending directly is a deliberate choice: you get to review each email before it goes, which catches a wrong amount or recipient before the client does.</p>
+<p>Things a reliable version should handle:</p>
+<ul>
+<li><strong>Validation</strong>: skip rows with a missing email, date or line items, and mark them "Error" with a reason instead of producing a broken invoice.</li>
+<li><strong>No double processing</strong>: only rows marked Ready are picked up, and the status changes once done.</li>
+<li><strong>Number formatting</strong>: currency formatting is lost when values are inserted into a Doc as plain text, so format with <code>Utilities.formatString</code> or <code>toFixed(2)</code> first.</li>
+</ul>
+<h2>Invoice content checklist</h2>
+<ul>
+<li>[ ] Your business name and contact details</li>
+<li>[ ] Client name and billing details</li>
+<li>[ ] Unique invoice number</li>
+<li>[ ] Issue date and due date (or payment terms)</li>
+<li>[ ] Line items with quantity, rate and line total</li>
+<li>[ ] Subtotal, any tax shown separately, and total</li>
+<li>[ ] How to pay (method and reference to quote)</li>
+<li>[ ] Any details your local rules require</li>
+</ul>
+<p>If you want the automated version ready to go, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/google-sheets-invoice-generator.html">Google Sheets Invoice Generator</a> builds the Invoices and Line Items tabs, a styled template Doc and an output folder in one setup click; each row marked Ready becomes a PDF in Drive plus a Gmail draft with it attached, and rows with problems are marked Error with the reason. You review and click Send. It's included in the <a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle</a> and the <a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html">Small Business Spreadsheet Bundle</a>.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/google-sheets-invoice-generator.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-invoice-thumb.png" alt="Google Sheets Invoice Generator: PDF Invoices + Gmail Drafts"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/google-sheets-invoice-generator.html">Google Sheets Invoice Generator: PDF Invoices + Gmail Drafts</a></h3><p>Mark rows Ready and get a PDF invoice in Drive plus a Gmail draft for each. You click Send.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_fhwm4Cu0novTyJat2RKJnIzQ6Pt1rGGSTQEHk1AZkGX">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-agency-bundle-thumb.png" alt="Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices</a></h3><p>Run a small agency from Google Sheets: hours, deals, content, form replies and invoices.</p>
+<div class="row"><span class="price">$45</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_ID4zhaQ7fjBuvXf3sMOL9y0bxIhRCSdvnZTXT0IkfbO">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-complete-thumb.png" alt="Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html">Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations</a></h3><p>Everything SheetSmith makes: 6 tested templates and 3 Google automations, one download.</p>
+<div class="row"><span class="price">$64</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_i9x6LAplEAjyuyfa9XFEzCwmStIbTNsIV6viQ2C30YB">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

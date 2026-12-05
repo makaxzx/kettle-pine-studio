@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Build a Sales KPI Dashboard in Google Sheets | Kettle &amp; Pine Studio</title><meta name="description" content="Build a sales KPI dashboard in Google Sheets: the orders layout, formulas for revenue, AOV, gross margin and monthly trend, plus a best-seller leaderboard.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/sales-kpi-dashboard-google-sheets.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Build a Sales KPI Dashboard in Google Sheets | Kettle &amp; Pine Studio"><meta property="og:description" content="Build a sales KPI dashboard in Google Sheets: the orders layout, formulas for revenue, AOV, gross margin and monthly trend, plus a best-seller leaderboard.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Build a Sales KPI Dashboard in Google Sheets", "description": "Build a sales KPI dashboard in Google Sheets: the orders layout, formulas for revenue, AOV, gross margin and monthly trend, plus a best-seller leaderboard.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Build a Sales KPI Dashboard in Google Sheets</h1><p>A sales dashboard answers a few questions quickly: how much did we sell, how much did we keep, which channels and products are doing the work, and is this month better or worse than last. You don't need a paid analytics tool for that. A well-structured Google Sheet with one orders tab and a handful of formulas does the job for most small shops. This guide shows the layout and the exact formulas.</p>
+<h2>Start with one clean orders tab</h2>
+<p>Every number on a dashboard comes from raw data, so get that right first. Create a tab called <strong>Orders</strong> with one row per order line (one product in one order):</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Date</td>
+<td>2026-11-14</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Order ID</td>
+<td>1042</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Channel</td>
+<td>Shopify</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Region</td>
+<td>US</td>
+</tr>
+<tr>
+<td>E</td>
+<td>SKU</td>
+<td>CANDLE-OAK</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Qty</td>
+<td>2</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Unit price</td>
+<td>24.00</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Unit cost</td>
+<td>9.50</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Revenue</td>
+<td><code>=F2*G2</code></td>
+</tr>
+<tr>
+<td>J</td>
+<td>Cost</td>
+<td><code>=F2*H2</code></td>
+</tr>
+</tbody>
+</table>
+<p>Rules that save you pain later:</p>
+<ul>
+<li><strong>Real dates, not text.</strong> If dates came from a CSV and are left-aligned, they're probably text. Use Format &gt; Number &gt; Date, or <code>=DATEVALUE()</code> to convert.</li>
+<li><strong>Consistent channel names.</strong> "Etsy", "etsy" and "Etsy " are three different values to a formula. A dropdown (Data &gt; Data validation) prevents this.</li>
+<li><strong>No subtotals or blank rows inside the data.</strong> Dashboards break when there are gaps.</li>
+</ul>
+<p>Put product costs on a separate <strong>Products</strong> tab and pull them in with a lookup so you only maintain them once:</p>
+<pre><code>=IFERROR(VLOOKUP(E2, Products!A:C, 3, FALSE), 0)
+</code></pre>
+<h2>The headline KPIs</h2>
+<p>Create a <strong>Dashboard</strong> tab. These are the core numbers, assuming the Orders data runs to row 5000:</p>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td><code>=SUM(Orders!I2:I5000)</code></td>
+</tr>
+<tr>
+<td>Orders</td>
+<td><code>=COUNTUNIQUE(Orders!B2:B5000)</code></td>
+</tr>
+<tr>
+<td>Units</td>
+<td><code>=SUM(Orders!F2:F5000)</code></td>
+</tr>
+<tr>
+<td>Average order value (AOV)</td>
+<td><code>=IFERROR(Revenue / Orders, 0)</code></td>
+</tr>
+<tr>
+<td>Gross profit</td>
+<td><code>=SUM(Orders!I2:I5000) - SUM(Orders!J2:J5000)</code></td>
+</tr>
+<tr>
+<td>Gross margin %</td>
+<td><code>=IFERROR(GrossProfit / Revenue, 0)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Replace the words "Revenue", "Orders" and "GrossProfit" with the cells that hold those numbers, or give those cells named ranges (Data &gt; Named ranges) so the formulas read cleanly.</p>
+<p>Note that orders use <code>COUNTUNIQUE</code> on the Order ID, not <code>COUNTA</code> on rows. An order with three products has three rows but is one order; counting rows would understate your AOV.</p>
+<h2>Filtering by period, channel or region</h2>
+<p>A dashboard is more useful when you can change one cell and see a different slice. Add filter cells at the top of the Dashboard, for example <code>B1</code> for a start date, <code>B2</code> for an end date and <code>B3</code> for a channel (with "All" as an option).</p>
+<p>Revenue for the selected period and channel:</p>
+<pre><code>=IF(B3=&quot;All&quot;,
+  SUMIFS(Orders!I:I, Orders!A:A, &quot;&gt;=&quot;&amp;B1, Orders!A:A, &quot;&lt;=&quot;&amp;B2),
+  SUMIFS(Orders!I:I, Orders!A:A, &quot;&gt;=&quot;&amp;B1, Orders!A:A, &quot;&lt;=&quot;&amp;B2, Orders!C:C, B3))
+</code></pre>
+<p>Use the same pattern with <code>COUNTIFS</code> and other columns for the remaining KPIs. For orders under a filter, a <code>COUNTUNIQUE</code> over a <code>FILTER</code> works:</p>
+<pre><code>=IFERROR(COUNTUNIQUE(FILTER(Orders!B2:B5000, Orders!A2:A5000&gt;=B1, Orders!A2:A5000&lt;=B2)), 0)
+</code></pre>
+<h2>The 12-month trend</h2>
+<p>List the first day of each month in column A of a trend table (for example <code>2026-01-01</code> in A10, then <code>=EDATE(A10, 1)</code> in A11 and fill down). Monthly revenue in B10:</p>
+<pre><code>=SUMIFS(Orders!I:I, Orders!A:A, &quot;&gt;=&quot;&amp;A10, Orders!A:A, &quot;&lt;&quot;&amp;EDATE(A10, 1))
+</code></pre>
+<p>Month-over-month change in C11 (starting on the second month):</p>
+<pre><code>=IFERROR(B11/B10 - 1, &quot;&quot;)
+</code></pre>
+<p>Format column C as a percentage, then add conditional formatting: green when greater than 0, red when less than 0. Insert a line or column chart over A10:B21 and you have a trend view.</p>
+<p>A good integrity check: the sum of your 12 monthly figures should equal headline revenue for the same year. Put that comparison in a cell (<code>=SUM(B10:B21)=YearRevenue</code>) so you notice when dates are mistyped or fall outside the range.</p>
+<h2>Revenue by channel</h2>
+<p>List your channels in a small table and use <code>SUMIFS</code>:</p>
+<pre><code>=SUMIFS(Orders!I:I, Orders!C:C, A30)
+</code></pre>
+<p>Then a share column: <code>=IFERROR(B30 / SUM($B$30:$B$34), 0)</code>. A pie chart is fine here if you have five or fewer channels; otherwise a sorted bar chart is easier to read.</p>
+<h2>A best-seller leaderboard</h2>
+<p><code>QUERY</code> builds a ranked product list in one formula:</p>
+<pre><code>=QUERY(Orders!A1:J5000,
+  &quot;select E, sum(F), sum(I) where E is not null group by E order by sum(I) desc limit 10
+   label sum(F) 'Units', sum(I) 'Revenue'&quot;, 1)
+</code></pre>
+<p>That returns the top 10 SKUs by revenue with their units. To highlight the top three, select the result range and add a conditional formatting rule with the custom formula <code>=ROW()&lt;=ROW($A$41)+3</code>, adjusting <code>$A$41</code> to the header row of your output.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Mixing gross and net.</strong> Decide whether revenue includes shipping, tax and discounts, and keep it consistent. Refunds should either be negative rows or a separate column you subtract.</li>
+<li><strong>Counting rows as orders</strong>, which makes AOV look smaller than it is.</li>
+<li><strong>Hard-coding ranges that are too short.</strong> If your data passes row 5000, totals silently stop growing. Leave plenty of room, or use whole columns in <code>SUMIFS</code>.</li>
+<li><strong>Ignoring channel pricing.</strong> If wholesale sells at a discount to list price, your unit price column needs to reflect that, or wholesale revenue will be overstated.</li>
+<li><strong>No cost data.</strong> Revenue alone hides whether you are making money. Even rough unit costs make the margin view worthwhile.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] One Orders tab, one row per order line, real dates</li>
+<li>[ ] Product costs maintained once on a Products tab</li>
+<li>[ ] Revenue, orders (unique IDs), units, AOV, gross profit, margin %</li>
+<li>[ ] Filter cells for date range and channel</li>
+<li>[ ] 12-month trend with month-over-month change</li>
+<li>[ ] Channel split and top-10 product leaderboard</li>
+<li>[ ] An integrity check that monthly totals match the headline</li>
+</ul>
+<p>If you'd rather paste your orders into something already built, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html">Sales KPI Dashboard Template</a> covers headline KPIs, a 12-month trend with month-over-month change, revenue by channel, a ranked product leaderboard, filters by channel, region and year, and a built-in integrity check, in Google Sheets or Excel. The <a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html">E-commerce Spreadsheet Bundle</a> pairs it with inventory reorder, cash-flow and daily CSV import tools.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-sales-kpi-thumb.png" alt="Sales KPI Dashboard Template for Google Sheets &amp; Excel (E-commerce)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html">Sales KPI Dashboard Template for Google Sheets &amp; Excel (E-commerce)</a></h3><p>Paste your orders; revenue, margin, AOV, channel split and best sellers update instantly.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_ykNxvkAL9ttQu0YIRPX4i2Ne2BpHr1BaZwWeq1I0RMb">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-ecom-bundle-thumb.png" alt="E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow &amp; CSV Import"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html">E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow &amp; CSV Import</a></h3><p>The four spreadsheets a small online store runs on, for less than the price of three.</p>
+<div class="row"><span class="price">$42</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_60z1Q70N2bMjHzSpOlhBW9nUpQ4WdRVtDchcn14UQtK">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

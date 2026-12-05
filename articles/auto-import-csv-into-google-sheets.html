@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Auto-Import a CSV into Google Sheets Every Day | Kettle &amp; Pine Studio</title><meta name="description" content="Three ways to auto-import a CSV into Google Sheets: IMPORTDATA, a scheduled Apps Script, and an upsert that updates rows with no duplicates.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/auto-import-csv-into-google-sheets.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Auto-Import a CSV into Google Sheets Every Day | Kettle &amp; Pine Studio"><meta property="og:description" content="Three ways to auto-import a CSV into Google Sheets: IMPORTDATA, a scheduled Apps Script, and an upsert that updates rows with no duplicates.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Auto-Import a CSV into Google Sheets Every Day", "description": "Three ways to auto-import a CSV into Google Sheets: IMPORTDATA, a scheduled Apps Script, and an upsert that updates rows with no duplicates.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Auto-Import a CSV into Google Sheets Every Day</h1><p>Plenty of small businesses start the day the same way: download a CSV (a supplier stock feed, a sales report, a booking export), open it, copy, paste into the master sheet, fix the duplicates. It's ten minutes of work that a computer should do. Google Sheets has two built-in routes to automate it, and one more robust pattern if your data changes row by row. This guide covers all three and when to use each.</p>
+<h2>Before you start: you need a link, not a file</h2>
+<p>Automation needs a URL that returns the CSV directly when fetched. Good sources:</p>
+<ul>
+<li>A supplier or platform "export URL" or feed link (often with a key or token in it)</li>
+<li>A report that your software can publish to a fixed link</li>
+<li>Another Google Sheet published with File &gt; Share &gt; Publish to web, choosing CSV as the format</li>
+</ul>
+<p>If the only way to get the file is to log in and click Download, Sheets can't fetch it on its own. Ask your supplier whether they offer a feed URL, or whether the export can be emailed or dropped in cloud storage.</p>
+<p>Treat any link that contains a key or token like a password. Don't paste it into a shared sheet where everyone can read it.</p>
+<h2>Option 1: IMPORTDATA (no code)</h2>
+<p>The simplest route is a single formula in an empty tab:</p>
+<pre><code>=IMPORTDATA(&quot;https://example.com/feed.csv&quot;)
+</code></pre>
+<p>Sheets fetches the file and spills it into the grid. You can then reference that tab from other formulas.</p>
+<p><strong>Good for:</strong> small, public feeds where you always want the latest full copy.</p>
+<p><strong>Limitations to know about:</strong></p>
+<ul>
+<li>Google decides when to refresh it (its help pages describe periodic refreshes, roughly hourly), and you can't set an exact time.</li>
+<li>The URL sits in the formula, visible to everyone with access.</li>
+<li>It replaces the whole range every time. You can't add your own notes in columns next to the data and expect them to stay aligned if row order changes.</li>
+<li>Large files can hit size limits or time out.</li>
+<li>It has no history: yesterday's numbers are gone once the feed changes.</li>
+</ul>
+<p>If any of those matter, use a script.</p>
+<h2>Option 2: A scheduled Apps Script that replaces the data</h2>
+<p>Apps Script is built into Google Sheets (Extensions &gt; Apps Script) and can run on a timer. This minimal script fetches a CSV and overwrites a tab called <strong>Import</strong>:</p>
+<pre><code class="language-javascript">function importCsv() {
+  const url = PropertiesService.getScriptProperties().getProperty('CSV_URL');
+  const response = UrlFetchApp.fetch(url);
+  const rows = Utilities.parseCsv(response.getContentText());
+
+  const sheet = SpreadsheetApp.getActive().getSheetByName('Import');
+  sheet.clearContents();
+  sheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+}
+</code></pre>
+<p>Setup:</p>
+<ol>
+<li>In the Apps Script editor, go to Project Settings &gt; Script Properties and add <code>CSV_URL</code> with your link. Storing it there keeps the link out of the code and the sheet.</li>
+<li>Run <code>importCsv</code> once from the editor and approve the permissions it asks for.</li>
+<li>Go to Triggers (the clock icon) &gt; Add Trigger &gt; <code>importCsv</code> &gt; Time-driven &gt; Day timer, and choose an hour.</li>
+</ol>
+<p>Now the import runs every day without the sheet being open.</p>
+<p>This still has the "whole range replaced" problem. If your CSV only contains <em>new or changed</em> records, or if you keep extra columns of your own next to the data, you need an upsert.</p>
+<h2>Option 3: Upsert, the pattern that avoids duplicates</h2>
+<p>"Upsert" means: for each row in the CSV, if a row with the same key already exists in the sheet, update it; if not, add it. Nothing is duplicated, nothing is deleted. The key is a column that uniquely identifies a record: SKU, order ID, booking reference.</p>
+<p>The logic in outline:</p>
+<pre><code class="language-javascript">function upsertCsv() {
+  const url = PropertiesService.getScriptProperties().getProperty('CSV_URL');
+  const csv = Utilities.parseCsv(UrlFetchApp.fetch(url).getContentText());
+  const header = csv[0];
+  const keyCol = header.indexOf('SKU');
+
+  const sheet = SpreadsheetApp.getActive().getSheetByName('Data');
+  const data = sheet.getDataRange().getValues();
+
+  const index = {};
+  for (let i = 1; i &lt; data.length; i++) index[data[i][keyCol]] = i;
+
+  csv.slice(1).forEach(row =&gt; {
+    const key = row[keyCol];
+    if (key in index) data[index[key]] = row;
+    else data.push(row);
+  });
+
+  sheet.getRange(1, 1, data.length, header.length).setValues(data);
+}
+</code></pre>
+<p>This sketch assumes the sheet already has the same header row as the CSV, in the same order, and that the key values are stored as text. A production version should also handle:</p>
+<ul>
+<li><strong>New columns</strong> appearing in the CSV (map by header name, not position)</li>
+<li><strong>Number and date formats</strong> (a SKU like <code>00123</code> can lose its leading zeros if Sheets treats it as a number)</li>
+<li><strong>Failed fetches</strong>, with <code>muteHttpExceptions: true</code> and a check of the response code, so a temporary outage doesn't wipe or corrupt data</li>
+<li><strong>A log tab</strong> recording when each import ran and how many rows were read, updated and added</li>
+<li><strong>An email alert</strong> when an import fails, so you find out the same morning rather than a week later</li>
+</ul>
+<h2>Which option should you pick?</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>IMPORTDATA</th>
+<th>Scheduled replace</th>
+<th>Upsert script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No code</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Choose the run time</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Link hidden from sheet users</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Keep your own columns alongside</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Feed only sends changes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Log and failure alerts</td>
+<td>No</td>
+<td>Add yourself</td>
+<td>Add yourself</td>
+</tr>
+</tbody>
+</table>
+<h2>Common problems</h2>
+<ul>
+<li><strong>"Exception: Request failed... returned code 401/403"</strong>: the link needs authentication or has expired.</li>
+<li><strong>Garbled characters</strong>: the file isn't UTF-8. <code>response.getContentText('ISO-8859-1')</code> or another charset may help.</li>
+<li><strong>Semicolon-separated files</strong>: <code>Utilities.parseCsv(text, ';')</code> takes a delimiter argument.</li>
+<li><strong>Trigger stopped running</strong>: check Executions in the Apps Script editor. Triggers belong to the account that created them.</li>
+<li><strong>Quotas</strong>: Google limits how much a script can fetch and how long it can run each day. Small daily imports are well within normal use, but very large files may need splitting.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] A direct CSV link (or a sheet published to the web as CSV)</li>
+<li>[ ] Link stored in Script Properties, not in a visible cell</li>
+<li>[ ] A unique key column chosen if you need upsert</li>
+<li>[ ] Daily time-driven trigger set</li>
+<li>[ ] Log of each run and an alert on failure</li>
+<li>[ ] One test run checked by hand before relying on it</li>
+</ul>
+<p>If you'd rather not maintain the script yourself, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/auto-import-csv-google-sheets.html">Auto-Import CSV into Google Sheets kit</a> fetches a CSV daily at the hour you choose, upserts by key without duplicating or deleting, adds new columns automatically, logs every run, emails you if an import fails, and keeps API keys in Script Properties. It includes a non-coder install guide. It's also part of the <a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html">E-commerce Spreadsheet Bundle</a>.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/auto-import-csv-google-sheets.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-csv-thumb.png" alt="Auto-Import CSV into Google Sheets Daily (Apps Script Kit)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/auto-import-csv-google-sheets.html">Auto-Import CSV into Google Sheets Daily (Apps Script Kit)</a></h3><p>Your supplier feed or report export lands in your sheet every morning, with no duplicates.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_Pw0iasSM4bmTY6gnC7UVxKwf93NGrImbcLtYM0hm0tu">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-ecom-bundle-thumb.png" alt="E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow &amp; CSV Import"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html">E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow &amp; CSV Import</a></h3><p>The four spreadsheets a small online store runs on, for less than the price of three.</p>
+<div class="row"><span class="price">$42</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_60z1Q70N2bMjHzSpOlhBW9nUpQ4WdRVtDchcn14UQtK">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

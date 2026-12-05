@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Send a Google Forms Auto-Reply Email With Apps Script | Kettle &amp; Pine Studio</title><meta name="description" content="Send a personalised confirmation email to everyone who fills in your Google Form, plus a team alert, using a short Apps Script and a form-submit trigger.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/google-forms-auto-reply-email.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Send a Google Forms Auto-Reply Email With Apps Script | Kettle &amp; Pine Studio"><meta property="og:description" content="Send a personalised confirmation email to everyone who fills in your Google Form, plus a team alert, using a short Apps Script and a form-submit trigger.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Send a Google Forms Auto-Reply Email With Apps Script", "description": "Send a personalised confirmation email to everyone who fills in your Google Form, plus a team alert, using a short Apps Script and a form-submit trigger.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Send a Google Forms Auto-Reply Email With Apps Script</h1><p>Google Forms can collect enquiries, bookings and orders for free, but out of the box the person who fills it in gets little more than a generic "your response has been recorded" (or, if you turn it on, a plain copy of their own answers). A personalised confirmation ("Thanks, we've received your request and will reply within one business day") looks more professional and cuts down on "did you get my message?" follow-ups. With a short Apps Script you can send that email automatically, and alert your team at the same time, without Zapier or a paid add-on.</p>
+<h2>What you need</h2>
+<ul>
+<li>A Google Form that collects the respondent's email address. Either turn on "Collect email addresses" in the form settings, or add a required short-answer question with response validation set to "Email".</li>
+<li>The form linked to a Google Sheet (Responses tab &gt; Link to Sheets).</li>
+<li>A free Google account. The script runs under that account and sends from its Gmail.</li>
+</ul>
+<h2>Step 1: Open the script editor from the response sheet</h2>
+<p>Open the linked sheet and go to Extensions &gt; Apps Script. Working from the sheet (rather than the form) means each submission arrives as a row you can also stamp with a status.</p>
+<h2>Step 2: Paste a minimal script</h2>
+<pre><code class="language-javascript">function onFormSubmitHandler(e) {
+  const answers = e.namedValues;          // { &quot;Question title&quot;: [&quot;answer&quot;] }
+  const email = (answers['Email address'] || [''])[0].trim();
+  const name  = (answers['Name'] || ['there'])[0].trim();
+
+  if (!email) return;
+
+  const subject = 'We received your request';
+  const body =
+    'Hi ' + name + ',\n\n' +
+    'Thanks for getting in touch. We have your request and will reply within one business day.\n\n' +
+    'Kind regards,\nThe team';
+
+  MailApp.sendEmail(email, subject, body);
+}
+</code></pre>
+<p>Change <code>'Email address'</code> and <code>'Name'</code> to match your form's question titles exactly, including capitals and punctuation. <code>e.namedValues</code> is an object keyed by question title, and each value is an array, which is why the code takes <code>[0]</code>.</p>
+<h2>Step 3: Add an installable trigger</h2>
+<p>A function called by name on form submit has to be connected with a trigger:</p>
+<ol>
+<li>In the Apps Script editor, click Triggers (the clock icon) &gt; Add Trigger.</li>
+<li>Function: <code>onFormSubmitHandler</code>. Event source: From spreadsheet. Event type: On form submit.</li>
+<li>Save and approve the permissions. Google will warn that the app isn't verified, because it's your own script; review what it asks for before continuing.</li>
+</ol>
+<p>Submit a test response with your own email address. You should get the confirmation within a minute or so.</p>
+<h2>Step 4: Add a team alert</h2>
+<p>Most businesses also want someone notified. Add this inside the function, after the confirmation:</p>
+<pre><code class="language-javascript">  const rows = Object.keys(answers)
+    .map(q =&gt; q + ': ' + answers[q].join(', '))
+    .join('\n');
+
+  MailApp.sendEmail('team@yourdomain.example', 'New form submission', rows);
+</code></pre>
+<p>Replace the address with your own team inbox. For a neater alert, <code>MailApp.sendEmail</code> also accepts an options object with <code>htmlBody</code>, so you can build an HTML table of question and answer pairs.</p>
+<h2>Step 5: Make it safe to run for real</h2>
+<p>The minimal script works, but a few additions prevent the problems that show up later.</p>
+<h3>Never send twice</h3>
+<p>Triggers occasionally fire more than once, and if you ever re-run the function by hand you don't want duplicates. Stamp each row when it's handled. The event object includes <code>e.range</code>, the row just added:</p>
+<pre><code class="language-javascript">  const sheet = e.range.getSheet();
+  const row = e.range.getRow();
+  const STATUS_COL = 10; // the column you headed &quot;Status&quot;
+  if (sheet.getRange(row, STATUS_COL).getValue()) return; // already handled
+  // ... send emails ...
+  sheet.getRange(row, STATUS_COL).setValue('Sent ' + new Date().toISOString());
+</code></pre>
+<p>Pick a column to the right of all your form answers and give it a "Status" header. If you later add questions to the form, Google inserts new answer columns, so check the status column is still clear of them.</p>
+<h3>Respect the daily sending limit</h3>
+<p>Google limits how many recipients a script can email per day. At the time of writing, Google's published quotas are 100 recipients a day for consumer accounts and 1,500 for Workspace, and they can change. Check before sending:</p>
+<pre><code class="language-javascript">  if (MailApp.getRemainingDailyQuota() &lt; 2) {
+    // mark the row 'Queued' and send it tomorrow from a daily trigger
+    return;
+  }
+</code></pre>
+<p>A second, time-driven trigger can then sweep up any rows marked "Queued" the next day.</p>
+<h3>Keep a log</h3>
+<p>Write a line to a <strong>Log</strong> tab each run (time, row, result, any error message) inside a <code>try...catch</code>. When someone says they never got their confirmation, you can check in seconds.</p>
+<h2>Writing a confirmation that works</h2>
+<ul>
+<li><strong>Use their name</strong> and repeat back one key detail (the date they requested, the service they chose) so they know it's really about their submission.</li>
+<li><strong>Set expectations</strong>: when they'll hear from you and how.</li>
+<li><strong>Give one next step</strong> if there is one: "Reply to this email with any photos."</li>
+<li><strong>Keep it plain.</strong> A short text or simple HTML email is less likely to look like marketing.</li>
+<li><strong>Don't promise anything automated you can't deliver</strong> ("We'll call you in 10 minutes").</li>
+</ul>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No email arrives</td>
+<td>Trigger not created, or question title in the code doesn't match exactly</td>
+</tr>
+<tr>
+<td><code>TypeError: Cannot read properties of undefined</code></td>
+<td>Running the function from the editor; <code>e</code> only exists when a real submission triggers it</td>
+</tr>
+<tr>
+<td>Email lands in spam</td>
+<td>Recipient filtering; ask them to add your address, avoid all-caps subjects and lots of links</td>
+</tr>
+<tr>
+<td>Works, then stops</td>
+<td>Daily quota reached, or the trigger owner's account lost access to the sheet</td>
+</tr>
+</tbody>
+</table>
+<p>Check Executions in the Apps Script editor to see each run and any error.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] Form collects a validated email address</li>
+<li>[ ] Form linked to a Sheet; script created from the Sheet</li>
+<li>[ ] Question titles in code match the form exactly</li>
+<li>[ ] Installable "On form submit" trigger</li>
+<li>[ ] Confirmation to respondent plus team alert</li>
+<li>[ ] Status stamp per row so nothing sends twice</li>
+<li>[ ] Quota check and a log tab</li>
+</ul>
+<p>If you'd like this done without writing code, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/google-forms-auto-reply-script.html">Google Forms Auto-Reply Email &amp; Team Alert Script</a> sends a personalised confirmation and a team alert with every answer in a table, stamps each row so it never sends twice, checks the daily email quota and catches up the next day, and logs every run. It comes with a 10-minute install guide. It's also included in the <a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle</a>.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/google-forms-auto-reply-script.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-form-thumb.png" alt="Google Forms Auto-Reply Email &amp; Team Alert Script (Apps Script Kit)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/google-forms-auto-reply-script.html">Google Forms Auto-Reply Email &amp; Team Alert Script (Apps Script Kit)</a></h3><p>Every form submission gets a personalised confirmation email, and your team gets an instant alert.</p>
+<div class="row"><span class="price">$17</span><a class="btn" href="https://buy.polar.sh/polar_cl_runQRQKV3ps0UiooxJpH2wz5JSLqSAe4VJqDH1xr0D1">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-agency-bundle-thumb.png" alt="Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices</a></h3><p>Run a small agency from Google Sheets: hours, deals, content, form replies and invoices.</p>
+<div class="row"><span class="price">$45</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_ID4zhaQ7fjBuvXf3sMOL9y0bxIhRCSdvnZTXT0IkfbO">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

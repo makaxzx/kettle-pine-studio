@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Build a Simple CRM in Google Sheets (No Subscription) | Kettle &amp; Pine Studio</title><meta name="description" content="Set up a simple CRM and sales pipeline in Google Sheets with stages, follow-up flags, a weighted forecast and win rate, using formulas you can copy today.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/simple-crm-in-google-sheets.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Build a Simple CRM in Google Sheets (No Subscription) | Kettle &amp; Pine Studio"><meta property="og:description" content="Set up a simple CRM and sales pipeline in Google Sheets with stages, follow-up flags, a weighted forecast and win rate, using formulas you can copy today.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Build a Simple CRM in Google Sheets (No Subscription)", "description": "Set up a simple CRM and sales pipeline in Google Sheets with stages, follow-up flags, a weighted forecast and win rate, using formulas you can copy today.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Build a Simple CRM in Google Sheets (No Subscription)</h1><p>If you have a few dozen leads and deals at a time, a full CRM subscription can be more system than you need. What most small businesses actually need is simpler: a list of every deal, what stage it's at, when you last spoke, and a nudge when something is going cold. A Google Sheet does all of that. This guide shows the columns, dropdowns and formulas.</p>
+<h2>What a small-business CRM has to do</h2>
+<p>Before building, be clear on the jobs:</p>
+<ol>
+<li><strong>Record every deal</strong> in one place, not across inboxes and sticky notes.</li>
+<li><strong>Show the pipeline</strong>: how many deals, and how much value, sit at each stage.</li>
+<li><strong>Flag follow-ups</strong> so no warm lead goes silent because you forgot.</li>
+<li><strong>Forecast</strong>: a realistic estimate of what will close, and roughly when.</li>
+<li><strong>Learn</strong>: which lead sources produce deals that actually close.</li>
+</ol>
+<p>Anything beyond that (email sync, call logging, automation) is where paid CRMs earn their keep. Start with the basics and upgrade only if you outgrow them.</p>
+<h2>The Deals tab</h2>
+<p>One row per deal:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Deal</td>
+<td>Short name, e.g. "Website refresh"</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Company</td>
+<td></td>
+</tr>
+<tr>
+<td>C</td>
+<td>Contact</td>
+<td>Role or first name only if you share the sheet</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Source</td>
+<td>Dropdown: Referral, Website, Social, Event, Outbound</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Stage</td>
+<td>Dropdown: Lead, Qualified, Proposal, Negotiation, Won, Lost</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Value</td>
+<td>Expected deal value</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Probability</td>
+<td>Formula (below)</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Last contact</td>
+<td>Date</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Expected close</td>
+<td>Date</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Next step</td>
+<td>Free text</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Follow-up</td>
+<td>Formula (below)</td>
+</tr>
+</tbody>
+</table>
+<p>Create the dropdowns with Data &gt; Data validation &gt; Dropdown (from a range), pointing to a <strong>Settings</strong> tab that lists your stages and sources. Keeping the lists on their own tab means you can rename a stage once without editing every rule.</p>
+<h2>Automatic win probability</h2>
+<p>On the Settings tab, put stages in A2:A7 and a probability next to each in B2:B7, for example:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lead</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Qualified</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Proposal</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>Negotiation</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>Won</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Lost</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table>
+<p>These are starting assumptions, not facts. Adjust them once you have your own history. Then in G2 on Deals:</p>
+<pre><code>=IFERROR(VLOOKUP(E2, Settings!$A$2:$B$7, 2, FALSE), 0)
+</code></pre>
+<p>Returning 0 rather than a blank when the stage is empty keeps the column numeric, which matters for the forecast formulas below.</p>
+<h2>Follow-up flags</h2>
+<p>Set your follow-up window in a single cell, say <code>Settings!D2</code> = 7 (days). In K2:</p>
+<pre><code>=IF(OR(E2=&quot;&quot;, E2=&quot;Won&quot;, E2=&quot;Lost&quot;), &quot;&quot;,
+  IF(H2=&quot;&quot;, &quot;FOLLOW UP&quot;,
+  IF(TODAY() - H2 &gt; Settings!$D$2, &quot;FOLLOW UP&quot;, &quot;&quot;)))
+</code></pre>
+<p>An open deal with no contact date, or one not touched within the window, gets flagged. Add conditional formatting to column K (Text is exactly "FOLLOW UP", orange fill) and a filter view that shows only flagged rows. That filter view becomes your daily call list.</p>
+<p>The habit that makes this work: every time you speak to a contact, update column H. It takes two seconds (Ctrl + ; enters today's date).</p>
+<h2>The pipeline dashboard</h2>
+<p>On a <strong>Dashboard</strong> tab, list stages in A2:A5 (the open ones only). Count and value per stage:</p>
+<pre><code>=COUNTIF(Deals!E:E, A2)
+=SUMIF(Deals!E:E, A2, Deals!F:F)
+</code></pre>
+<h3>Weighted forecast</h3>
+<p>A weighted forecast multiplies each open deal's value by its probability. It's a better guess than the raw pipeline total, which assumes everything closes.</p>
+<pre><code>=SUMPRODUCT((Deals!E2:E1000&lt;&gt;&quot;Won&quot;)*(Deals!E2:E1000&lt;&gt;&quot;Lost&quot;)*(Deals!E2:E1000&lt;&gt;&quot;&quot;), Deals!F2:F1000, Deals!G2:G1000)
+</code></pre>
+<h3>Win rate</h3>
+<p>Win rate is won deals divided by closed deals (won plus lost), not by all deals, because open deals haven't been decided yet:</p>
+<pre><code>=IFERROR(COUNTIF(Deals!E:E, &quot;Won&quot;) / (COUNTIF(Deals!E:E, &quot;Won&quot;) + COUNTIF(Deals!E:E, &quot;Lost&quot;)), 0)
+</code></pre>
+<h3>Average won deal</h3>
+<pre><code>=IFERROR(AVERAGEIF(Deals!E:E, &quot;Won&quot;, Deals!F:F), 0)
+</code></pre>
+<h3>Follow-ups due</h3>
+<pre><code>=COUNTIF(Deals!K:K, &quot;FOLLOW UP&quot;)
+</code></pre>
+<h2>Forecast by close month</h2>
+<p>To see when money is likely to land, list the first day of the next six months in A12:A17 (<code>=EOMONTH(TODAY(), -1) + 1</code> for this month, then <code>=EDATE(A12, 1)</code> below). Weighted value closing in each month:</p>
+<pre><code>=SUMPRODUCT(
+  (Deals!I2:I1000&gt;=A12) * (Deals!I2:I1000&lt;EDATE(A12,1)) *
+  (Deals!E2:E1000&lt;&gt;&quot;Won&quot;) * (Deals!E2:E1000&lt;&gt;&quot;Lost&quot;),
+  Deals!F2:F1000, Deals!G2:G1000)
+</code></pre>
+<h2>Which lead sources work</h2>
+<p>For each source in a small table, count closed-won deals and won value:</p>
+<pre><code>=COUNTIFS(Deals!D:D, A20, Deals!E:E, &quot;Won&quot;)
+=SUMIFS(Deals!F:F, Deals!D:D, A20, Deals!E:E, &quot;Won&quot;)
+</code></pre>
+<p>Add a per-source win rate with the same won / (won + lost) logic using <code>COUNTIFS</code>. After a few months this tells you where to spend your marketing time.</p>
+<h2>Keeping it clean</h2>
+<ul>
+<li><strong>Never delete lost deals.</strong> Mark them Lost. They're what makes your win rate honest, and they're worth revisiting later.</li>
+<li><strong>One owner per sheet.</strong> If several people edit, agree who updates stage and last-contact dates, and use the sheet's version history if something goes wrong.</li>
+<li><strong>Be careful with personal data.</strong> Keep only what you need, restrict sharing, and follow the privacy rules that apply where you do business.</li>
+<li><strong>Review weekly.</strong> Ten minutes on Monday: clear the follow-up list, move stale deals to Lost, update expected close dates.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] Deals tab with stage and source dropdowns fed from a Settings tab</li>
+<li>[ ] Probability looked up from the stage</li>
+<li>[ ] FOLLOW UP flag based on last contact date and your window</li>
+<li>[ ] Pipeline count and value by stage</li>
+<li>[ ] Weighted forecast, win rate, average won deal</li>
+<li>[ ] Forecast by expected close month</li>
+<li>[ ] Lead-source performance table</li>
+<li>[ ] A weekly review habit</li>
+</ul>
+<p>If you'd prefer it ready to use, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/simple-crm-sales-pipeline.html">Simple CRM &amp; Sales Pipeline template</a> has a Deals tab with stage and source dropdowns, automatic win probability, FOLLOW UP flags, a dashboard with weighted forecast and win rate, a six-month close forecast and lead-source performance, for Google Sheets or Excel. Agencies can get it with a retainer tracker, content calendar and invoice tools in the <a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle</a>.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/simple-crm-sales-pipeline.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-crm-thumb.png" alt="Simple CRM &amp; Sales Pipeline Template for Google Sheets &amp; Excel"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/simple-crm-sales-pipeline.html">Simple CRM &amp; Sales Pipeline Template for Google Sheets &amp; Excel</a></h3><p>A no-subscription CRM: deals, automatic follow-up flags, weighted forecast and win rate.</p>
+<div class="row"><span class="price">$17</span><a class="btn" href="https://buy.polar.sh/polar_cl_Qlzqb4g87wObQJ9F3cYyYPXuR0Pujdkm7kjxP02h7SK">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-agency-bundle-thumb.png" alt="Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices</a></h3><p>Run a small agency from Google Sheets: hours, deals, content, form replies and invoices.</p>
+<div class="row"><span class="price">$45</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_ID4zhaQ7fjBuvXf3sMOL9y0bxIhRCSdvnZTXT0IkfbO">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

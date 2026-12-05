@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airbnb Occupancy, ADR, RevPAR and Break-Even: How to Calculate | Kettle &amp; Pine Studio</title><meta name="description" content="How to calculate occupancy rate, ADR, RevPAR, net profit and break-even occupancy for an Airbnb or short-term rental, with formulas and a worked example.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/airbnb-occupancy-adr-revpar-break-even.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Airbnb Occupancy, ADR, RevPAR and Break-Even: How to Calculate | Kettle &amp; Pine Studio"><meta property="og:description" content="How to calculate occupancy rate, ADR, RevPAR, net profit and break-even occupancy for an Airbnb or short-term rental, with formulas and a worked example.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Airbnb Occupancy, ADR, RevPAR and Break-Even: How to Calculate", "description": "How to calculate occupancy rate, ADR, RevPAR, net profit and break-even occupancy for an Airbnb or short-term rental, with formulas and a worked example.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>Airbnb Occupancy, ADR, RevPAR and Break-Even: How to Calculate</h1><p>Whether you're deciding to buy a property, list one you already own, or re-price an existing rental, a few numbers tell you most of what you need to know. Occupancy, average daily rate (ADR) and revenue per available night (RevPAR) describe how the listing performs. Net profit and break-even occupancy tell you whether that performance actually pays. This guide defines each one, gives the spreadsheet formulas, and works through an example.</p>
+<p>All figures in this article are made up for illustration. Use your own costs and your own market research, and treat the result as a planning estimate, not financial advice.</p>
+<h2>The three performance metrics</h2>
+<h3>Occupancy rate</h3>
+<p><strong>Occupancy = nights booked ÷ nights available</strong></p>
+<p>"Available" means nights the listing was open for booking. If you block two weeks for your own use or for repairs, take those out. Otherwise you'll understate how well the listing sells when it's actually on offer.</p>
+<p>If 30 nights were available in a month and 21 were booked, occupancy is 21 ÷ 30 = <strong>70%</strong>.</p>
+<h3>Average daily rate (ADR)</h3>
+<p><strong>ADR = nightly room revenue ÷ nights booked</strong></p>
+<p>Use the nightly price revenue only. Leave cleaning fees out: they're usually charged per stay and passed to the cleaner, so including them inflates ADR, especially for short stays. Be consistent about whether you measure before or after platform fees.</p>
+<p>If those 21 nights brought in $3,150 of nightly revenue, ADR is $3,150 ÷ 21 = <strong>$150</strong>.</p>
+<h3>RevPAR (revenue per available night)</h3>
+<p><strong>RevPAR = nightly room revenue ÷ nights available</strong>, which is the same as <strong>occupancy × ADR</strong>.</p>
+<p>$3,150 ÷ 30 = <strong>$105</strong> (and 70% × $150 = $105).</p>
+<p>RevPAR is the most useful single number for comparing pricing strategies, because it balances rate against occupancy. Dropping your price might raise occupancy but lower RevPAR; raising it might lose a few nights but lift RevPAR. Watching ADR or occupancy alone can mislead you.</p>
+<h2>Spreadsheet formulas</h2>
+<p>With one row per month and these columns:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Month</td>
+<td>first day of month</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Nights in month</td>
+<td><code>=DAY(EOMONTH(A2, 0))</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td>Blocked nights</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Available nights</td>
+<td><code>=B2 - C2</code></td>
+</tr>
+<tr>
+<td>E</td>
+<td>Booked nights</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Nightly revenue</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Occupancy</td>
+<td><code>=IFERROR(E2 / D2, 0)</code></td>
+</tr>
+<tr>
+<td>H</td>
+<td>ADR</td>
+<td><code>=IFERROR(F2 / E2, 0)</code></td>
+</tr>
+<tr>
+<td>I</td>
+<td>RevPAR</td>
+<td><code>=IFERROR(F2 / D2, 0)</code></td>
+</tr>
+</tbody>
+</table>
+<p>For annual figures, don't average the monthly percentages. Sum the nights and revenue first, then divide: annual occupancy is <code>=SUM(E2:E13) / SUM(D2:D13)</code>. Averaging percentages gives a short month the same weight as a long one.</p>
+<h2>From revenue to profit</h2>
+<p>Revenue isn't profit. A realistic model separates costs into three kinds.</p>
+<p><strong>Percentage costs</strong> scale with revenue:
+- Platform or host service fees
+- Co-host or management fees, if any
+- Lodging or occupancy taxes, if you collect and remit them yourself (in many places the platform collects some of these; check your local rules)</p>
+<p><strong>Per-stay costs</strong> happen every turnover:
+- Cleaning paid to your cleaner (offset by any cleaning fee you collect)
+- Laundry and consumables (toiletries, coffee, paper goods)</p>
+<p><strong>Fixed costs</strong> happen whether or not anyone books:
+- Mortgage or rent, insurance, utilities, internet, streaming
+- Software, licences and permits
+- A maintenance and replacement reserve</p>
+<p>Monthly net profit is:</p>
+<pre><code>= Nightly revenue + Cleaning fees collected
+  - (Nightly revenue × percentage cost rate)
+  - (Stays × cost per stay)
+  - Fixed costs
+</code></pre>
+<h2>Break-even occupancy</h2>
+<p>Break-even occupancy is the occupancy at which profit is exactly zero. Below it, you're paying to run the listing.</p>
+<p>Working per night (illustrative numbers):</p>
+<ul>
+<li>ADR: $150</li>
+<li>Percentage costs: 18% of nightly revenue → $27 per night</li>
+<li>Average stay: 3 nights; net cost per stay after the cleaning fee collected: $30 → $10 per night</li>
+<li>Consumables: $5 per night</li>
+<li><strong>Contribution per booked night</strong> = 150 − 27 − 10 − 5 = <strong>$108</strong></li>
+<li>Fixed costs: $2,160 per month</li>
+<li><strong>Break-even nights</strong> = 2,160 ÷ 108 = <strong>20 nights</strong></li>
+<li>With 30 available nights, <strong>break-even occupancy</strong> = 20 ÷ 30 ≈ <strong>67%</strong></li>
+</ul>
+<p>In Sheets, with ADR in <code>B2</code>, percentage cost rate in <code>B3</code>, per-night variable costs in <code>B4</code>, fixed monthly costs in <code>B5</code> and available nights in <code>B6</code>:</p>
+<pre><code>Contribution per night:   =B2 * (1 - B3) - B4
+Break-even nights:        =IFERROR(B5 / (B2 * (1 - B3) - B4), &quot;n/a&quot;)
+Break-even occupancy:     =IFERROR(B5 / (B2 * (1 - B3) - B4) / B6, &quot;n/a&quot;)
+</code></pre>
+<p>If contribution per night is zero or negative, there is no break-even: every booking loses money, and you need a higher rate or lower costs.</p>
+<p>You can flip the question too. <strong>Break-even ADR</strong> at an expected occupancy:</p>
+<pre><code>=(B5 / (B6 * ExpectedOccupancy) + B4) / (1 - B3)
+</code></pre>
+<h2>Test the downside with a sensitivity grid</h2>
+<p>A single forecast hides risk. Build a small grid with occupancy down the side (50%, 60%, 70%, 80%) and ADR across the top ($120, $135, $150, $165), and compute annual profit in each cell. If most of the grid is red, the plan depends on everything going right.</p>
+<p>Seasonality matters as well. A beach property might run near full in summer and well below break-even in winter. Model each month separately rather than applying one annual occupancy figure.</p>
+<h2>Track actuals against the plan</h2>
+<p>Once you're live, record actual booked nights, revenue and costs each month next to your plan. The gap tells you what to fix: low occupancy points to pricing, photos or listing copy; low ADR points to discounting or competition; costs over plan point to the operations side.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] Available nights exclude owner and maintenance blocks</li>
+<li>[ ] ADR excludes cleaning fees</li>
+<li>[ ] Annual metrics calculated from totals, not averaged percentages</li>
+<li>[ ] Costs split into percentage, per-stay and fixed</li>
+<li>[ ] Maintenance reserve included</li>
+<li>[ ] Break-even occupancy and break-even ADR calculated</li>
+<li>[ ] Sensitivity grid for a weaker year</li>
+<li>[ ] Monthly actuals tracked against plan</li>
+</ul>
+<p>To skip the build, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-profit-calculator.html">Airbnb Profit &amp; Occupancy Calculator</a> models 12 months of seasonal rates and occupancy, platform fees, cleaning fees collected versus paid, consumables, co-host fees, a maintenance reserve, lodging tax and fixed costs, and outputs net profit, margin, RevPAR, break-even occupancy and break-even nightly rate, with a sensitivity grid and actuals tracker. It's also in the <a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-host-templates-bundle.html">Airbnb Host Templates Bundle</a>.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-profit-calculator.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/hk-profit-thumb.png" alt="Airbnb Profit &amp; Occupancy Calculator Spreadsheet (Excel &amp; Sheets)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-profit-calculator.html">Airbnb Profit &amp; Occupancy Calculator Spreadsheet (Excel &amp; Sheets)</a></h3><p>Break-even occupancy and nightly rate, 12-month model, sensitivity table and actuals tracker.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_Y5xTnbW9yzZ8G8ieHWZCEeiXYc3pVZSDP0tOj3d8IQs">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-host-templates-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/hk-complete-thumb.png" alt="Airbnb Host Templates Bundle: Welcome Book, Checklists, Calculator"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-host-templates-bundle.html">Airbnb Host Templates Bundle: Welcome Book, Checklists, Calculator</a></h3><p>Every operating template a self-managing host needs, in Word, Excel and printable formats.</p>
+<div class="row"><span class="price">$42</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_HewRHKYewimPpNdYKHcxd4jkHka4Hmrey6srx4KwuE7">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>
