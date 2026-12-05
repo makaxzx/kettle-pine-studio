@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://makaxzx.github.io/kettle-pine-studio/sitemap.xml
