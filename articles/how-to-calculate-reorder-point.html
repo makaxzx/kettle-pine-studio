@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Calculate a Reorder Point With Safety Stock in Sheets | Kettle &amp; Pine Studio</title><meta name="description" content="Learn the reorder point formula, two ways to set safety stock, and the exact Google Sheets formulas to flag items to reorder, with a worked example.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/how-to-calculate-reorder-point.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Calculate a Reorder Point With Safety Stock in Sheets | Kettle &amp; Pine Studio"><meta property="og:description" content="Learn the reorder point formula, two ways to set safety stock, and the exact Google Sheets formulas to flag items to reorder, with a worked example.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Calculate a Reorder Point With Safety Stock in Sheets", "description": "Learn the reorder point formula, two ways to set safety stock, and the exact Google Sheets formulas to flag items to reorder, with a worked example.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Calculate a Reorder Point With Safety Stock in Sheets</h1><p>A reorder point is the stock level that tells you "order now." If you reorder at that level, the new stock should arrive before you run out, even if sales run a little hot or the supplier runs a little late. This guide walks through the formula, two ways to set safety stock, and the exact Google Sheets formulas to automate it.</p>
+<h2>The reorder point formula</h2>
+<p><strong>Reorder point = (average daily usage × lead time in days) + safety stock</strong></p>
+<ul>
+<li><strong>Average daily usage</strong> is how many units you sell or consume per day, on average.</li>
+<li><strong>Lead time</strong> is the number of days from placing an order to having the stock on your shelf and ready to sell. Include the supplier's processing time, shipping, and your own receiving time.</li>
+<li><strong>Safety stock</strong> is a buffer for variation: days when demand is higher than average, or deliveries that arrive late.</li>
+</ul>
+<p>The first part (usage × lead time) covers what you expect to sell while you wait for the order. Safety stock covers what you didn't expect.</p>
+<h2>Worked example</h2>
+<p>Say you sell a candle that moves about 12 units a day. Your supplier usually delivers in 10 days.</p>
+<ul>
+<li>Lead time demand = 12 × 10 = <strong>120 units</strong></li>
+<li>You decide on a safety stock of <strong>36 units</strong> (we'll show how to calculate this below)</li>
+<li>Reorder point = 120 + 36 = <strong>156 units</strong></li>
+</ul>
+<p>When on-hand stock drops to 156 or below, you place an order.</p>
+<h2>Step 1: Calculate average daily usage</h2>
+<p>Use real sales data, not a guess. Pull at least 30 days of sales, more if your product sells slowly. Put dates in column A and units sold in column B.</p>
+<pre><code>=AVERAGE(B2:B91)
+</code></pre>
+<p>If your data is in a single total over a period instead, divide:</p>
+<pre><code>=SUM(B2:B91) / 90
+</code></pre>
+<p>Watch out for seasonality. If you sell twice as much in December, an annual average will understate your December needs. Either use a recent window that reflects the current season or keep separate averages by month.</p>
+<p>Also exclude days you were out of stock. A day with zero sales because the shelf was empty isn't a day of zero demand, and including it will pull your average down.</p>
+<h2>Step 2: Measure your real lead time</h2>
+<p>Look at your last several purchase orders and record the order date and the date stock was ready to sell. In Sheets, subtracting two dates gives days:</p>
+<pre><code>=C2 - B2
+</code></pre>
+<p>Then average the results. Note the longest lead time too; you'll need it for one of the safety stock methods.</p>
+<h2>Step 3: Set safety stock</h2>
+<p>There are two common approaches. Pick the one that matches the data you have.</p>
+<h3>Method A: Max-minus-average (simple)</h3>
+<p><strong>Safety stock = (max daily usage × max lead time) − (average daily usage × average lead time)</strong></p>
+<p>Using the candle example, suppose your busiest day in the last 90 days was 15 units and your slowest delivery took 12 days:</p>
+<ul>
+<li>(15 × 12) − (12 × 10) = 180 − 120 = <strong>60 units</strong></li>
+</ul>
+<p>In Sheets, with usage in B2:B91 and lead times in D2:D20:</p>
+<pre><code>=MAX(B2:B91)*MAX(D2:D20) - AVERAGE(B2:B91)*AVERAGE(D2:D20)
+</code></pre>
+<p>This method is easy to explain and needs no statistics. Its weakness is that it assumes your worst sales day and your worst delivery happen together, so it can hold more stock than you need.</p>
+<h3>Method B: Service-level formula (statistical)</h3>
+<p>If your lead time is fairly consistent and demand varies day to day, a standard formula is:</p>
+<p><strong>Safety stock = Z × standard deviation of daily demand × √(lead time)</strong></p>
+<p>Z is a factor tied to how often you're willing to run out during a replenishment cycle:</p>
+<table>
+<thead>
+<tr>
+<th>Target service level</th>
+<th>Z (approx.)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90%</td>
+<td>1.28</td>
+</tr>
+<tr>
+<td>95%</td>
+<td>1.65</td>
+</tr>
+<tr>
+<td>98%</td>
+<td>2.05</td>
+</tr>
+<tr>
+<td>99%</td>
+<td>2.33</td>
+</tr>
+</tbody>
+</table>
+<p>In Google Sheets, you don't need the table. <code>NORM.S.INV</code> returns Z for any service level:</p>
+<pre><code>=NORM.S.INV(0.95) * STDEV.S(B2:B91) * SQRT(10)
+</code></pre>
+<p>If the standard deviation of daily sales were 7 units with a 10-day lead time, that gives 1.65 × 7 × 3.16 ≈ <strong>36 units</strong>, which is the figure used in the example above. Round up to whole units with <code>ROUNDUP(..., 0)</code>.</p>
+<p>Higher service levels cost more inventory, and the cost climbs steeply as you approach 100%. Many small shops use 95% for best-sellers and 90% for slower lines, but the right choice depends on your margins and how much a stockout hurts you.</p>
+<h2>Step 4: Build the reorder sheet</h2>
+<p>A simple tracker needs one row per SKU with these columns:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Formula / value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>SKU</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>B</td>
+<td>On hand</td>
+<td>entered (or linked)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Avg daily usage</td>
+<td><code>=AVERAGEIFS(Sales!C:C, Sales!B:B, A2)</code> style lookup, or entered</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Lead time (days)</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Safety stock</td>
+<td>Method A or B</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Reorder point</td>
+<td><code>=ROUNDUP(C2*D2 + E2, 0)</code></td>
+</tr>
+<tr>
+<td>G</td>
+<td>Status</td>
+<td><code>=IF(B2&lt;=F2, "REORDER", "OK")</code></td>
+</tr>
+</tbody>
+</table>
+<p>Add conditional formatting to column G (Format &gt; Conditional formatting &gt; Text is exactly "REORDER") and give it a red fill so items needing action stand out.</p>
+<h3>Including stock already on order</h3>
+<p>If you've already placed an order that hasn't arrived, you shouldn't reorder again. Add a column H for "On order" and compare inventory position instead:</p>
+<pre><code>=IF(B2 + H2 &lt;= F2, &quot;REORDER&quot;, &quot;OK&quot;)
+</code></pre>
+<h3>How much to order</h3>
+<p>The reorder point tells you <em>when</em>. For <em>how much</em>, a simple approach is to order enough to cover a set number of days plus get back above your safety stock:</p>
+<pre><code>=MAX(0, ROUNDUP(C2 * 30 + E2 - (B2 + H2), 0))
+</code></pre>
+<p>That orders roughly 30 days of supply. Adjust the 30 to match your supplier's minimums and how often you want to place orders.</p>
+<h2>Common mistakes to avoid</h2>
+<ul>
+<li><strong>Using a lead time from the supplier's website instead of your own records.</strong> Quoted lead times are often the best case.</li>
+<li><strong>Forgetting receiving time.</strong> If it takes you two days to count, label, and shelve stock, that's part of lead time.</li>
+<li><strong>Never updating the numbers.</strong> Recalculate usage and lead time monthly or quarterly. A reorder point set last spring may be wrong now.</li>
+<li><strong>One safety stock for every product.</strong> Fast, steady sellers and slow, lumpy sellers need different buffers.</li>
+<li><strong>Counting stockout days as zero demand</strong>, which makes your average too low.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] At least 30 days of sales data per SKU, stockout days excluded</li>
+<li>[ ] Lead time measured from your own past orders, including receiving</li>
+<li>[ ] Safety stock method chosen (max-minus-average or service level)</li>
+<li>[ ] Reorder point formula rounded up to whole units</li>
+<li>[ ] Status column with conditional formatting</li>
+<li>[ ] "On order" quantity included so you don't double-order</li>
+<li>[ ] A recurring reminder to refresh the numbers</li>
+</ul>
+<p>If you'd like to skip the setup, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/free-reorder-point-calculator.html">Free Reorder Point Calculator</a> applies this formula to up to 25 SKUs with a REORDER NOW / OK status column. For a larger catalog, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html">Inventory Reorder Point Tracker</a> adds service-level safety stock, suggested order quantities that respect supplier minimums, and estimated stockout dates, in Google Sheets or Excel.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-inventory-thumb.png" alt="Inventory Reorder Point Tracker for Google Sheets &amp; Excel"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html">Inventory Reorder Point Tracker for Google Sheets &amp; Excel</a></h3><p>Safety stock, reorder points and suggested order quantities: see what to reorder today and how many.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_PTbKlmR7iDMqhgN7mvDgzH5jYuR0dZFjeDeDw411nN9">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/free-reorder-point-calculator.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-free-reorder-thumb.png" alt="Free Reorder Point Calculator for Google Sheets &amp; Excel"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/free-reorder-point-calculator.html">Free Reorder Point Calculator for Google Sheets &amp; Excel</a></h3><p>A free reorder point and safety stock calculator for up to 25 SKUs. Pay what you want, $0 is fine.</p>
+<div class="row"><span class="price">Free</span><a class="btn" href="https://buy.polar.sh/polar_cl_vtsGTe6MN1ophhuVR4bnBsTrP9Dj3JVbZ7weD2TEqIU">Get it free</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

@@ -1,0 +1,51 @@
+# Kettle & Pine Studio
+
+Spreadsheet templates for small businesses, Airbnb host templates and large-print printables.
+
+**Shop and free guides:** https://makaxzx.github.io/kettle-pine-studio/
+
+## Products
+
+### Small-business spreadsheets & automations
+- [Sales KPI Dashboard Template for Google Sheets & Excel (E-commerce)](https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html)
+- [Inventory Reorder Point Tracker for Google Sheets & Excel](https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html)
+- [Client Retainer & Billable Hours Tracker (Google Sheets & Excel)](https://makaxzx.github.io/kettle-pine-studio/p/retainer-hours-tracker.html)
+- [12-Month Cash Flow Forecast Template for Small Business (Sheets & Excel)](https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html)
+- [Simple CRM & Sales Pipeline Template for Google Sheets & Excel](https://makaxzx.github.io/kettle-pine-studio/p/simple-crm-sales-pipeline.html)
+- [Content Calendar Template for Google Sheets & Excel (Multi-Client)](https://makaxzx.github.io/kettle-pine-studio/p/content-calendar-template.html)
+- [Google Forms Auto-Reply Email & Team Alert Script (Apps Script Kit)](https://makaxzx.github.io/kettle-pine-studio/p/google-forms-auto-reply-script.html)
+- [Auto-Import CSV into Google Sheets Daily (Apps Script Kit)](https://makaxzx.github.io/kettle-pine-studio/p/auto-import-csv-google-sheets.html)
+- [Google Sheets Invoice Generator: PDF Invoices + Gmail Drafts](https://makaxzx.github.io/kettle-pine-studio/p/google-sheets-invoice-generator.html)
+- [E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow & CSV Import](https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html)
+- [Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar & Invoices](https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html)
+- [Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations](https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html)
+
+### Airbnb host templates
+- [Airbnb Welcome Book & House Manual Template (Word, Google Docs)](https://makaxzx.github.io/kettle-pine-studio/p/airbnb-welcome-book-template.html)
+- [Airbnb Cleaning Checklist & Cleaner SOP Template (Turnover)](https://makaxzx.github.io/kettle-pine-studio/p/airbnb-cleaning-checklist-sop.html)
+- [Airbnb Profit & Occupancy Calculator Spreadsheet (Excel & Sheets)](https://makaxzx.github.io/kettle-pine-studio/p/airbnb-profit-calculator.html)
+- [Airbnb Listing Description Templates + 22 AI Prompts for Hosts](https://makaxzx.github.io/kettle-pine-studio/p/airbnb-listing-description-prompts.html)
+- [Airbnb Guest Message Templates & Review Response Scripts (26)](https://makaxzx.github.io/kettle-pine-studio/p/airbnb-guest-message-templates.html)
+- [Airbnb Co-Host Starter Kit: Owner Onboarding & Owner Report Template](https://makaxzx.github.io/kettle-pine-studio/p/airbnb-cohost-starter-kit.html)
+- [Airbnb Host Templates Bundle: Welcome Book, Checklists, Calculator](https://makaxzx.github.io/kettle-pine-studio/p/airbnb-host-templates-bundle.html)
+- [HostKit Pro: Airbnb Host + Co-Host Template Bundle (6 Kits)](https://makaxzx.github.io/kettle-pine-studio/p/hostkit-pro-cohost-bundle.html)
+
+### Printables
+- [Printable Puzzle and Logbook Bundle: Large Print Sudoku, Word Search, Mileage Log and Hive Log (8 PDFs)](https://makaxzx.github.io/kettle-pine-studio/p/bundle-starter-printables.html)
+- [Printable Beekeeping Hive Inspection Log: Inspection, Mite, Treatment, Feeding and Harvest Sheets (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/beekeeping-hive-inspection-log.html)
+- [Printable Vehicle Mileage Log: Trip, Odometer and Monthly Summary Sheets (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/vehicle-mileage-log-book.html)
+- [Large Print Sudoku Printable: 100 Easy to Medium Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-1.html)
+- [Large Print Word Search Printable: 60 Themed Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-1.html)
+
+### Free downloads
+- [Free Reorder Point Calculator for Google Sheets & Excel](https://makaxzx.github.io/kettle-pine-studio/p/free-reorder-point-calculator.html)
+- [Free Airbnb Turnover Checklist: 48-Hour Host Timeline (Printable)](https://makaxzx.github.io/kettle-pine-studio/p/free-airbnb-turnover-checklist.html)
+
+## Guides
+
+- [How to Build a 12-Month Cash Flow Forecast for a Small Business](https://makaxzx.github.io/kettle-pine-studio/articles/12-month-cash-flow-forecast-guide.html)
+- [Airbnb Turnover Cleaning Checklist: Room-by-Room Guide](https://makaxzx.github.io/kettle-pine-studio/articles/airbnb-turnover-cleaning-checklist.html)
+- [What to Put in an Airbnb Welcome Book: A Complete Checklist](https://makaxzx.github.io/kettle-pine-studio/articles/airbnb-welcome-book-checklist.html)
+- [How to Calculate a Reorder Point With Safety Stock in Sheets](https://makaxzx.github.io/kettle-pine-studio/articles/how-to-calculate-reorder-point.html)
+- [Large Print Puzzles for Seniors: Choosing Easy-to-Read Puzzles](https://makaxzx.github.io/kettle-pine-studio/articles/large-print-puzzles-for-seniors.html)
+- [How to Track Billable Hours and Retainer Usage for Clients](https://makaxzx.github.io/kettle-pine-studio/articles/track-billable-hours-retainer-clients.html)

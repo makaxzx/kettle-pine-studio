@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Build a 12-Month Cash Flow Forecast for a Small Business | Kettle &amp; Pine Studio</title><meta name="description" content="A step-by-step guide to building a 12-month cash flow forecast in a spreadsheet, with layout, formulas, timing tips, and a worked example you can copy.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/12-month-cash-flow-forecast-guide.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Build a 12-Month Cash Flow Forecast for a Small Business | Kettle &amp; Pine Studio"><meta property="og:description" content="A step-by-step guide to building a 12-month cash flow forecast in a spreadsheet, with layout, formulas, timing tips, and a worked example you can copy.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Build a 12-Month Cash Flow Forecast for a Small Business", "description": "A step-by-step guide to building a 12-month cash flow forecast in a spreadsheet, with layout, formulas, timing tips, and a worked example you can copy.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Build a 12-Month Cash Flow Forecast for a Small Business</h1><p>A cash flow forecast answers one question: will there be enough money in the bank each month to pay what's due? Profit and cash are not the same thing, and a profitable business can still come up short if customers pay late or a big bill lands in a slow month. Here's how to build a 12-month forecast in Google Sheets or Excel, step by step.</p>
+<h2>Cash flow vs. profit</h2>
+<p>Your profit and loss statement records revenue when you earn it and expenses when you incur them. A cash flow forecast records money when it actually <strong>moves in or out of your bank account</strong>.</p>
+<p>Examples of where the two differ:</p>
+<ul>
+<li>You invoice a client in March with 30-day terms. Revenue is March; cash arrives in April.</li>
+<li>You pay an annual insurance premium in January. The expense covers 12 months; the cash leaves all at once.</li>
+<li>A loan repayment reduces cash but the principal portion isn't an expense on your P&amp;L.</li>
+<li>Sales tax you collect sits in your account but belongs to the tax authority.</li>
+</ul>
+<p>The forecast follows the bank balance, so always ask "when does the money move?"</p>
+<h2>The basic structure</h2>
+<p>Every cash flow forecast uses the same logic for each month:</p>
+<p><strong>Opening balance + cash in − cash out = closing balance</strong></p>
+<p>Next month's opening balance equals this month's closing balance. Lay it out with months across the top (columns B to M) and categories down the side.</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>Opening balance</td>
+</tr>
+<tr>
+<td>5–9</td>
+<td>Cash in (sales collected, other income, loans received, owner contributions)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Total cash in</td>
+</tr>
+<tr>
+<td>12–24</td>
+<td>Cash out (supplies, rent, payroll, software, loan repayments, taxes, owner draws, etc.)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Total cash out</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Net cash flow</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Closing balance</td>
+</tr>
+</tbody>
+</table>
+<h3>Core formulas</h3>
+<p>Assuming January is column B:</p>
+<ul>
+<li>Total cash in: <code>=SUM(B5:B9)</code></li>
+<li>Total cash out: <code>=SUM(B12:B24)</code></li>
+<li>Net cash flow: <code>=B10 - B25</code></li>
+<li>Closing balance: <code>=B3 + B27</code></li>
+<li>February opening balance (C3): <code>=B28</code></li>
+</ul>
+<p>Fill C3 across to M3 and every month links to the one before. Enter your actual bank balance in B3 once and the rest flows.</p>
+<h2>Step 1: Forecast cash coming in</h2>
+<p>Start with sales, because everything else depends on it.</p>
+<ol>
+<li><strong>Estimate sales by month.</strong> Use last year's monthly figures as a base if you have them. Adjust for known changes: a new product, a lost client, a price increase.</li>
+<li><strong>Convert sales to collections.</strong> If customers pay at the point of sale, sales and cash are the same month. If you invoice, spread collections based on how customers actually pay.</li>
+</ol>
+<p>Suppose you've noticed that 60% of invoices are paid in the month after invoicing and 40% two months after. With invoiced sales in row 40, collections in March (column D) would be:</p>
+<pre><code>=0.6*C40 + 0.4*B40
+</code></pre>
+<p>Use your own payment history to set these percentages. Look at the last 20 or so paid invoices and note how many days each took.</p>
+<ol>
+<li><strong>Add other cash in</strong>: loan proceeds, grants actually received, owner investment, interest. Only include money you're confident will arrive.</li>
+</ol>
+<h2>Step 2: Forecast cash going out</h2>
+<p>Go through three months of bank statements and list every outgoing payment. Group them into categories and decide which kind each one is:</p>
+<ul>
+<li><strong>Fixed and monthly</strong>: rent, software subscriptions, loan payments. Same amount, same month.</li>
+<li><strong>Variable</strong>: materials, shipping, payment processing fees. Tie these to sales with a formula. If materials run about 30% of sales, use <code>=0.3*B40</code>. If card fees are about 3% of card sales, use the same approach with your actual rate.</li>
+<li><strong>Irregular</strong>: quarterly estimated taxes, annual renewals, insurance, equipment replacement. These are the ones that cause surprises, so put each in its exact month.</li>
+</ul>
+<p>Don't forget owner draws or salary, debt principal, and sales tax remittances. They're easy to miss because some don't show up on a P&amp;L.</p>
+<h2>Step 3: Worked example</h2>
+<p>Here's a simplified first quarter for a small service business with a starting bank balance of 8,000.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Jan</th>
+<th>Feb</th>
+<th>Mar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening balance</td>
+<td>8,000</td>
+<td>6,900</td>
+<td>10,150</td>
+</tr>
+<tr>
+<td>Collections from clients</td>
+<td>9,500</td>
+<td>14,000</td>
+<td>12,500</td>
+</tr>
+<tr>
+<td>Total cash in</td>
+<td>9,500</td>
+<td>14,000</td>
+<td>12,500</td>
+</tr>
+<tr>
+<td>Rent</td>
+<td>1,800</td>
+<td>1,800</td>
+<td>1,800</td>
+</tr>
+<tr>
+<td>Contractor payments</td>
+<td>4,200</td>
+<td>5,600</td>
+<td>5,000</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>350</td>
+<td>350</td>
+<td>350</td>
+</tr>
+<tr>
+<td>Annual insurance</td>
+<td>1,250</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Owner draw</td>
+<td>3,000</td>
+<td>3,000</td>
+<td>3,000</td>
+</tr>
+<tr>
+<td>Quarterly estimated tax</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Total cash out</td>
+<td>10,600</td>
+<td>10,750</td>
+<td>10,150</td>
+</tr>
+<tr>
+<td>Net cash flow</td>
+<td>−1,100</td>
+<td>3,250</td>
+<td>2,350</td>
+</tr>
+<tr>
+<td>Closing balance</td>
+<td>6,900</td>
+<td>10,150</td>
+<td>12,500</td>
+</tr>
+</tbody>
+</table>
+<p>Notice January: the annual insurance payment and a slower collections month pushed cash down by 1,100. That's the kind of dip a P&amp;L hides. Each opening balance is linked to the previous closing balance with a formula like <code>=C28</code>, so changing any number updates every later month automatically. If a 4,000 estimated tax payment is due in April, you can see now whether April's opening balance of 12,500 covers it along with normal costs.</p>
+<h2>Step 4: Set a minimum cash line</h2>
+<p>Pick a minimum balance you never want to drop below, such as one month of fixed costs. Put it in a cell (say B30) and add a check row:</p>
+<pre><code>=IF(B28 &lt; $B$30, &quot;BELOW MINIMUM&quot;, &quot;&quot;)
+</code></pre>
+<p>Add conditional formatting to make it stand out. Any month that triggers the flag is a month you need to plan for now: chase invoices earlier, delay a purchase, arrange a line of credit, or reduce draws.</p>
+<h2>Step 5: Compare forecast to actual every month</h2>
+<p>A forecast gets useful when you check it. At the end of each month:</p>
+<ol>
+<li>Enter actual figures in a parallel "Actual" section or sheet.</li>
+<li>Calculate the variance: <code>=Actual - Forecast</code>.</li>
+<li>Ask why any large variance happened. Late payment? An expense you forgot?</li>
+<li>Update the remaining months with what you learned.</li>
+<li>Roll the forecast forward one month, so you always see 12 months ahead.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Forecasting sales instead of collections.</strong> Invoices don't pay bills.</li>
+<li><strong>Forgetting annual and quarterly costs.</strong> Put them in their actual months.</li>
+<li><strong>Hard-coding opening balances</strong> instead of linking them to the prior month's close.</li>
+<li><strong>Being optimistic on every line.</strong> If unsure, forecast income a little low and costs a little high.</li>
+<li><strong>Building it once and never updating it.</strong> A stale forecast is worse than none because it gives false confidence.</li>
+</ul>
+<h2>Checklist</h2>
+<ul>
+<li>[ ] Starting balance matches your actual bank balance</li>
+<li>[ ] Sales converted to collections using your real payment timing</li>
+<li>[ ] Every recurring payment from three months of statements included</li>
+<li>[ ] Annual, quarterly, and tax payments in their exact months</li>
+<li>[ ] Owner draws and loan principal included</li>
+<li>[ ] Opening balances linked to the prior month's closing</li>
+<li>[ ] Minimum cash flag set up</li>
+<li>[ ] Monthly forecast-vs-actual review on the calendar</li>
+</ul>
+<p>If you'd rather start from a ready-made layout, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html">Cash Flow Forecast Template</a> lets you enter each item once as monthly, quarterly, annual, or one-off, then shows opening and closing cash for every month with LOW CASH alerts and an actuals-vs-forecast row. It works in Google Sheets and Excel, and it's also included in the <a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html">Small Business Spreadsheet Bundle</a> alongside other planning sheets.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-cashflow-thumb.png" alt="12-Month Cash Flow Forecast Template for Small Business (Sheets &amp; Excel)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html">12-Month Cash Flow Forecast Template for Small Business (Sheets &amp; Excel)</a></h3><p>List regular income and bills once; see your cash for the next 12 months with low-cash alerts.</p>
+<div class="row"><span class="price">$17</span><a class="btn" href="https://buy.polar.sh/polar_cl_U1l9i095IVeCaxsq9vlLluWJhoURYtKwXq0AT0AIrsQ">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-complete-thumb.png" alt="Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html">Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations</a></h3><p>Everything SheetSmith makes: 6 tested templates and 3 Google automations, one download.</p>
+<div class="row"><span class="price">$64</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_i9x6LAplEAjyuyfa9XFEzCwmStIbTNsIV6viQ2C30YB">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

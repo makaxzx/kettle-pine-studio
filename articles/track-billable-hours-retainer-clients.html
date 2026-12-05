@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Track Billable Hours and Retainer Usage for Clients | Kettle &amp; Pine Studio</title><meta name="description" content="Set up a simple spreadsheet to log billable hours, calculate retainer usage and remaining balance, flag overages, and send clear monthly client reports.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/track-billable-hours-retainer-clients.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="How to Track Billable Hours and Retainer Usage for Clients | Kettle &amp; Pine Studio"><meta property="og:description" content="Set up a simple spreadsheet to log billable hours, calculate retainer usage and remaining balance, flag overages, and send clear monthly client reports.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Track Billable Hours and Retainer Usage for Clients", "description": "Set up a simple spreadsheet to log billable hours, calculate retainer usage and remaining balance, flag overages, and send clear monthly client reports.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>How to Track Billable Hours and Retainer Usage for Clients</h1><p>Retainers are good for cash flow, but only if you know where the hours are going. Without tracking, it's easy to quietly give away extra work every month, or to have a client surprised by an overage bill. Here's how to set up a time log and retainer tracker in Google Sheets or Excel, with the formulas that do the math for you.</p>
+<h2>Decide your retainer rules first</h2>
+<p>Before building anything, write down the terms you'll track against. Ambiguity here causes more disputes than any spreadsheet error.</p>
+<ul>
+<li><strong>Hours included per period</strong> (for example, 20 hours per month)</li>
+<li><strong>What counts as billable</strong>: meetings, internal admin, revisions, travel?</li>
+<li><strong>Billing increment</strong>: whole minutes, 6-minute (0.1 hour), or 15-minute (0.25 hour) blocks</li>
+<li><strong>Overage rate</strong>: the hourly rate for hours beyond the retainer</li>
+<li><strong>Rollover</strong>: whether unused hours carry forward, for how long, and whether there's a cap</li>
+<li><strong>Notice point</strong>: when you'll alert the client (for example, at 80% used)</li>
+</ul>
+<p>Put these in the contract and on a <code>Settings</code> tab in your spreadsheet. The formulas below assume the overage rate is in <code>Settings!B3</code>, the notice threshold (for example 0.8) in <code>Settings!B4</code>, and the rollover cap in <code>Settings!B5</code>.</p>
+<h2>Step 1: Build the time log</h2>
+<p>One row per work session. Keep it on its own sheet called <code>Log</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Date</td>
+<td>date format</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Client</td>
+<td>use a dropdown so names are consistent</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Project / task</td>
+<td>short description</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Start</td>
+<td>time format</td>
+</tr>
+<tr>
+<td>E</td>
+<td>End</td>
+<td>time format</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Hours</td>
+<td>formula</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Billable?</td>
+<td>dropdown: Yes / No</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Billed hours</td>
+<td>formula</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Notes</td>
+<td>what was delivered</td>
+</tr>
+</tbody>
+</table>
+<h3>Calculating hours from start and end times</h3>
+<p>Spreadsheets store times as fractions of a day, so subtracting gives a fraction. Multiply by 24 to get hours:</p>
+<pre><code>=(E2-D2)*24
+</code></pre>
+<p>If work can cross midnight, use <code>MOD</code> so the result doesn't go negative:</p>
+<pre><code>=MOD(E2-D2, 1)*24
+</code></pre>
+<h3>Rounding to your billing increment</h3>
+<p>To round up to the nearest 0.1 hour (6 minutes):</p>
+<pre><code>=IF(G2=&quot;Yes&quot;, CEILING(F2, 0.1), 0)
+</code></pre>
+<p>For 15-minute increments, use <code>0.25</code> instead of <code>0.1</code>. Rounding each entry up is common, but it adds up over many short entries; whatever you choose, state it in your contract and apply it consistently.</p>
+<h3>Use dropdowns to prevent typos</h3>
+<p>Select column B, then <strong>Data &gt; Data validation</strong> and choose "Dropdown (from a range)" pointing at your client list. A client named "Acme" in one row and "Acme Inc" in another will break your totals.</p>
+<h2>Step 2: Build the retainer summary</h2>
+<p>Create a <code>Summary</code> sheet with one row per client per month.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Header</th>
+<th>Formula (row 2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Client</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Month start</td>
+<td>entered, e.g. 2026-12-01</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Included hours</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Rollover in</td>
+<td>entered or linked</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Available</td>
+<td><code>=C2+D2</code></td>
+</tr>
+<tr>
+<td>F</td>
+<td>Used</td>
+<td>see below</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Remaining</td>
+<td><code>=E2-F2</code></td>
+</tr>
+<tr>
+<td>H</td>
+<td>% used</td>
+<td><code>=IF(E2=0, 0, F2/E2)</code></td>
+</tr>
+<tr>
+<td>I</td>
+<td>Overage hours</td>
+<td><code>=MAX(0, F2-E2)</code></td>
+</tr>
+<tr>
+<td>J</td>
+<td>Overage amount</td>
+<td><code>=I2*Settings!$B$3</code></td>
+</tr>
+<tr>
+<td>K</td>
+<td>Status</td>
+<td>see below</td>
+</tr>
+</tbody>
+</table>
+<h3>Summing hours used per client per month</h3>
+<p><code>SUMIFS</code> adds up billed hours that match the client and fall within the month:</p>
+<pre><code>=SUMIFS(Log!H:H, Log!B:B, A2, Log!A:A, &quot;&gt;=&quot;&amp;B2, Log!A:A, &quot;&lt;=&quot;&amp;EOMONTH(B2, 0))
+</code></pre>
+<p><code>EOMONTH(B2, 0)</code> returns the last day of the month in B2, so the formula works for any month without editing.</p>
+<h3>A status flag</h3>
+<p>With your notice threshold (say 0.8) on the settings tab:</p>
+<pre><code>=IF(H2&gt;1, &quot;OVER&quot;, IF(H2&gt;=Settings!$B$4, &quot;NEAR LIMIT&quot;, &quot;OK&quot;))
+</code></pre>
+<p>Add conditional formatting: red for "OVER," amber for "NEAR LIMIT." Now you can see at a glance which clients to contact.</p>
+<h2>Worked example</h2>
+<p>A client has a 20-hour monthly retainer, 3 hours rolled over from last month, and an overage rate of 120 per hour.</p>
+<ul>
+<li>Available: 20 + 3 = <strong>23 hours</strong></li>
+<li>Logged billed hours this month: <strong>25.4</strong></li>
+<li>Remaining: 23 − 25.4 = <strong>−2.4</strong></li>
+<li>% used: 25.4 / 23 = <strong>110%</strong></li>
+<li>Overage: <strong>2.4 hours</strong> × 120 = <strong>288</strong></li>
+<li>Status: <strong>OVER</strong></li>
+</ul>
+<p>If your notice point is 80%, you should have contacted the client once usage passed 18.4 hours, before the overage happened. That conversation is far easier before the work is done than after the invoice is sent.</p>
+<h2>Step 3: Handle rollover</h2>
+<p>If unused hours roll forward, next month's "Rollover in" is this month's remaining hours, floored at zero and capped if your contract sets a limit:</p>
+<pre><code>=MIN(MAX(0, G2), Settings!$B$5)
+</code></pre>
+<p>Here <code>Settings!B5</code> holds the rollover cap. If hours expire instead, leave rollover at zero. If rollover hours expire after a set number of months, track them in a separate column with their expiry month so you don't carry them indefinitely.</p>
+<h2>Step 4: Track utilization (optional but useful)</h2>
+<p>To see whether retainers are profitable, compare billable hours to total hours worked:</p>
+<pre><code>=SUMIFS(Log!F:F, Log!G:G, &quot;Yes&quot;) / SUM(Log!F:F)
+</code></pre>
+<p>You can also calculate an <strong>effective hourly rate</strong> per client: retainer fee divided by all hours actually spent (billable or not). If a 2,000 retainer consistently takes 28 hours, your effective rate is about 71 per hour, which may be well below what you think you're charging.</p>
+<h2>Step 5: Report to clients monthly</h2>
+<p>A short monthly report builds trust and heads off disputes. Include:</p>
+<ul>
+<li>[ ] Hours available, used, and remaining</li>
+<li>[ ] Rollover in and out</li>
+<li>[ ] A list of tasks with hours (filter the log for that client and month)</li>
+<li>[ ] Any overage, with the rate and amount</li>
+<li>[ ] Any notable work planned for next month</li>
+</ul>
+<p>In Google Sheets, a <code>FILTER</code> formula on a report tab pulls a client's entries for a month automatically:</p>
+<pre><code>=FILTER(Log!A:I, Log!B:B=B1, Log!A:A&gt;=B2, Log!A:A&lt;=EOMONTH(B2,0))
+</code></pre>
+<p>Here B1 holds the client name and B2 the month start. Export the tab to PDF and send it with your invoice.</p>
+<h2>Habits that keep the data reliable</h2>
+<ul>
+<li><strong>Log time daily</strong>, not from memory at the end of the week.</li>
+<li><strong>Write useful notes.</strong> "Homepage copy revisions, round 2" is defensible; "work" isn't.</li>
+<li><strong>Log non-billable time too</strong>, marked "No." It shows you the real cost of each client.</li>
+<li><strong>Lock formula columns</strong> (Data &gt; Protect sheets and ranges) so they don't get overwritten.</li>
+<li><strong>Review the summary weekly</strong>, so you catch near-limit clients mid-month.</li>
+</ul>
+<p>If you'd rather not build this from scratch, the <a href="https://makaxzx.github.io/kettle-pine-studio/p/retainer-hours-tracker.html">Retainer Hours Tracker</a> shows hours used, remaining hours, % used with an 80% warning, overage to bill, and effective hourly rate for every client and month, in Google Sheets or Excel. Agencies that also want a CRM, content calendar, and invoice generator can get it in the <a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle</a>.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/retainer-hours-tracker.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-retainer-thumb.png" alt="Client Retainer &amp; Billable Hours Tracker (Google Sheets &amp; Excel)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/retainer-hours-tracker.html">Client Retainer &amp; Billable Hours Tracker (Google Sheets &amp; Excel)</a></h3><p>See which clients are over their retainer before the month ends, with overage $ to bill.</p>
+<div class="row"><span class="price">$17</span><a class="btn" href="https://buy.polar.sh/polar_cl_OsJkmVS2DKGyiKWsZcPB3TkGEAHLZnft7mpet1TWZOR">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-agency-bundle-thumb.png" alt="Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices</a></h3><p>Run a small agency from Google Sheets: hours, deals, content, form replies and invoices.</p>
+<div class="row"><span class="price">$45</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_ID4zhaQ7fjBuvXf3sMOL9y0bxIhRCSdvnZTXT0IkfbO">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>
