@@ -31,11 +31,13 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 - [HostKit Pro: Airbnb Host + Co-Host Template Bundle (6 Kits)](https://makaxzx.github.io/kettle-pine-studio/p/hostkit-pro-cohost-bundle.html)
 
 ### Printables
+- [Large Print Address Book Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-address-book-printable.html)
 - [Large Print Medical Appointment Log Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/medical-appointment-log-printable.html)
 - [Large Print Blood Pressure Log Printable: Weekly and Monthly BP and Pulse Sheets (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/blood-pressure-log-printable.html)
 - [Large Print Blood Sugar Log Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/blood-sugar-log-printable.html)
 - [Monthly Budget Planner Printable, Undated (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/monthly-budget-planner-printable.html)
 - [Printable Puzzle and Logbook Bundle: Large Print Sudoku, Word Search, Mileage Log and Hive Log (8 PDFs)](https://makaxzx.github.io/kettle-pine-studio/p/bundle-starter-printables.html)
+- [Large Print Caregiver Daily Log Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/caregiver-daily-log-printable.html)
 - [Garden Planner and Log Book Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/garden-planner-log-printable.html)
 - [Printable Habit Tracker: Undated Monthly and Weekly Trackers with Reviews (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/habit-tracker-printable.html)
 - [Printable Beekeeping Hive Inspection Log: Inspection, Mite, Treatment, Feeding and Harvest Sheets (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/beekeeping-hive-inspection-log.html)
@@ -44,10 +46,12 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 - [Large Print Medication Log Printable: Daily Medication Checklist and Medicine List (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/medication-log-printable.html)
 - [Printable Vehicle Mileage Log: Trip, Odometer and Monthly Summary Sheets (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/vehicle-mileage-log-book.html)
 - [Large Print Password Log Book Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-password-log-printable.html)
+- [Pet Health Record Book Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/pet-health-record-printable.html)
 - [Large Print Reading Log Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-reading-log-printable.html)
 - [Large Print Easy Sudoku Printable Vol. 3 (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-easy-sudoku-vol-3.html)
 - [Large Print Sudoku Printable: 100 Easy to Medium Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-1.html)
 - [Large Print Sudoku Printable Vol. 2: 100 Medium to Hard Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-2.html)
+- [Undated Weekly Planner Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/undated-weekly-planner-printable.html)
 - [Large Print Word Search Printable: 60 Themed Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-1.html)
 - [Large Print Word Search Printable Vol. 2: 60 New Themed Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-2.html)
 
