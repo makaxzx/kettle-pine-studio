@@ -25,7 +25,7 @@ section{padding:28px 0}h2{font-size:23px;margin:0 0 4px}.sub{color:var(--muted);
 footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--muted);font-size:14px}
 .article{max-width:760px;margin:0 auto;padding:28px 20px}.article h1{font-size:30px;line-height:1.25}.article table{border-collapse:collapse;margin:14px 0}.article td,.article th{border:1px solid var(--line);padding:6px 10px}.article code{background:#efece4;padding:1px 5px;border-radius:4px}.article pre{background:#efece4;padding:12px;border-radius:8px;overflow:auto}.alist a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}.alist a b{color:var(--ink)}.alist a span{display:block;color:var(--muted);font-size:14px}
 @media(max-width:760px){.prod{grid-template-columns:1fr}.hero h1{font-size:27px}nav{display:none}}
-
+.freecols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}.freecols ul{padding-left:18px;margin:8px 0}.freecols li{margin:6px 0}
 .calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
 .calc .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .calc label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:14px;font-weight:600}
