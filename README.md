@@ -49,6 +49,7 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 
 ## Guides
 
+- [Free Large Print Sudoku, Word Search and Log Printables (PDF)](https://makaxzx.github.io/kettle-pine-studio/articles/free-large-print-printables.html)
 - [How to Build a 12-Month Cash Flow Forecast for a Small Business](https://makaxzx.github.io/kettle-pine-studio/articles/12-month-cash-flow-forecast-guide.html)
 - [How to Build a 13-Week Cash Flow Forecast in a Spreadsheet](https://makaxzx.github.io/kettle-pine-studio/articles/13-week-cash-flow-forecast.html)
 - [Airbnb Guest Message Templates: Check-In, Checkout and Reviews](https://makaxzx.github.io/kettle-pine-studio/articles/airbnb-guest-message-templates-guide.html)
@@ -79,3 +80,12 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 - [Sudoku Tips for Beginners: 7 Techniques to Solve Without Guessing](https://makaxzx.github.io/kettle-pine-studio/articles/sudoku-tips-for-beginners.html)
 - [How to Track Billable Hours and Retainer Usage for Clients](https://makaxzx.github.io/kettle-pine-studio/articles/track-billable-hours-retainer-clients.html)
 - [Vehicle Mileage Log: What to Record for Business Mileage](https://makaxzx.github.io/kettle-pine-studio/articles/vehicle-mileage-log-what-to-record.html)
+
+## Free tools
+
+- [Airbnb Co-Host Fee Calculator: Income and Hourly Rate](https://makaxzx.github.io/kettle-pine-studio/tools/cohost-fee-calculator.html)
+- [Airbnb Occupancy Calculator: ADR, RevPAR and Break-Even](https://makaxzx.github.io/kettle-pine-studio/tools/airbnb-occupancy-calculator.html)
+- [Cash Runway Calculator: Net Burn and Months Left](https://makaxzx.github.io/kettle-pine-studio/tools/cash-runway-calculator.html)
+- [Inventory Turnover Calculator and Days of Inventory](https://makaxzx.github.io/kettle-pine-studio/tools/inventory-turnover-calculator.html)
+- [Reorder Point Calculator with Safety Stock](https://makaxzx.github.io/kettle-pine-studio/tools/reorder-point-calculator.html)
+- [Retainer Hours Calculator: Overage and Effective Rate](https://makaxzx.github.io/kettle-pine-studio/tools/retainer-hours-calculator.html)

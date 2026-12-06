@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory Turnover Calculator and Days of Inventory</title><meta name="description" content="Free inventory turnover calculator: enter COGS and beginning and ending inventory to get average inventory, turnover ratio and days of inventory.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/inventory-turnover-calculator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Inventory Turnover Calculator and Days of Inventory"><meta property="og:description" content="Free inventory turnover calculator: enter COGS and beginning and ending inventory to get average inventory, turnover ratio and days of inventory.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good inventory turnover ratio?", "acceptedAnswer": {"@type": "Answer", "text": "It varies widely by product type. Fresh food and fast-moving consumables turn many times a year, while furniture, jewelry or spare parts turn far fewer. Compare against your own past periods and similar businesses rather than one target number."}}, {"@type": "Question", "name": "Why use COGS instead of sales revenue?", "acceptedAnswer": {"@type": "Answer", "text": "Inventory is recorded at cost, so dividing cost of goods sold by inventory at cost compares like with like. Using sales revenue includes your markup and makes turnover look higher than it really is."}}, {"@type": "Question", "name": "What does a high number of days of inventory mean?", "acceptedAnswer": {"@type": "Answer", "text": "Your stock sits on the shelf for a long time before it sells. That ties up cash and raises the risk of dead stock. Reviewing reorder points and slow movers SKU by SKU is usually the fastest way to bring it down."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Inventory Turnover Calculator and Days of Inventory", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/inventory-turnover-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Inventory Turnover Calculator and Days of Inventory</h1><p>Inventory turnover tells you how many times you sell through your average stock in a period, and days of inventory tells you how long that stock lasts. Enter cost of goods sold (COGS) and your inventory value at the start and end of the period. Use cost values for both, in the same currency. Nothing you type leaves your browser.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="fields">
+<label for="cogs">Cost of goods sold (COGS) for the period<input id="cogs" type="number" inputmode="decimal" min="0" step="any" value="120000"></label>
+<label for="bi">Beginning inventory (at cost)<input id="bi" type="number" inputmode="decimal" min="0" step="any" value="25000"></label>
+<label for="ei">Ending inventory (at cost)<input id="ei" type="number" inputmode="decimal" min="0" step="any" value="35000"></label>
+<label for="days">Days in the period<input id="days" type="number" inputmode="decimal" min="0" step="any" value="365"></label>
+</div>
+<div class="out" aria-live="polite">
+<div><span>Average inventory</span><b id="o-avg">-</b></div>
+<div><span>Inventory turnover</span><b id="o-to">-</b></div>
+<div><span>Days of inventory</span><b id="o-dio">-</b></div>
+</div>
+</form>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function set(id,t){document.getElementById(id).textContent=t;}
+function calc(){
+  var cogs=v('cogs'),avg=(v('bi')+v('ei'))/2,days=v('days');
+  set('o-avg',n(avg,2));
+  var to=avg>0?cogs/avg:0;
+  set('o-to',avg>0?n(to,2)+'×':'-');
+  set('o-dio',to>0?n(days/to,1)+' days':'-');
+}
+var f=document.getElementById('calc');f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+})();
+</script>
+<p class="note">General information, not financial advice.</p>
+
+<h2>How it's calculated</h2>
+<p class="formula">Average inventory = (beginning inventory + ending inventory) ÷ 2<br>Inventory turnover = COGS ÷ average inventory<br>Days of inventory = days in period ÷ inventory turnover (= average inventory ÷ COGS × days)</p>
+<p>With the defaults: average inventory is (25,000 + 35,000) ÷ 2 = 30,000, turnover is 120,000 ÷ 30,000 = 4.0 times a year, and days of inventory is 365 ÷ 4 = 91.25, shown as about 91.3 days. For a quarter, enter that quarter's COGS and about 91 days.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>What is a good inventory turnover ratio?</h3>
+<p>It varies widely by product type. Fresh food and fast-moving consumables turn many times a year, while furniture, jewelry or spare parts turn far fewer. Compare against your own past periods and similar businesses rather than one target number.</p>
+<h3>Why use COGS instead of sales revenue?</h3>
+<p>Inventory is recorded at cost, so dividing cost of goods sold by inventory at cost compares like with like. Using sales revenue includes your markup and makes turnover look higher than it really is.</p>
+<h3>What does a high number of days of inventory mean?</h3>
+<p>Your stock sits on the shelf for a long time before it sells. That ties up cash and raises the risk of dead stock. Reviewing reorder points and slow movers SKU by SKU is usually the fastest way to bring it down.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-inventory-thumb.png" alt="Inventory Reorder Point Tracker for Google Sheets &amp; Excel"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html">Inventory Reorder Point Tracker for Google Sheets &amp; Excel</a></h3><p>Safety stock, reorder points and suggested order quantities: see what to reorder today and how many.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_PTbKlmR7iDMqhgN7mvDgzH5jYuR0dZFjeDeDw411nN9">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-ecom-bundle-thumb.png" alt="E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow &amp; CSV Import"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/ecommerce-spreadsheet-bundle.html">E-commerce Spreadsheet Bundle: Sales, Inventory, Cash Flow &amp; CSV Import</a></h3><p>The four spreadsheets a small online store runs on, for less than the price of three.</p>
+<div class="row"><span class="price">$42</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_60z1Q70N2bMjHzSpOlhBW9nUpQ4WdRVtDchcn14UQtK">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

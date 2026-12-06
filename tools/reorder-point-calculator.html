@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reorder Point Calculator with Safety Stock | Kettle &amp; Pine Studio</title><meta name="description" content="Free reorder point calculator: enter daily demand, lead time and safety stock (or a service level) to find when to reorder. Runs in your browser.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/reorder-point-calculator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Reorder Point Calculator with Safety Stock | Kettle &amp; Pine Studio"><meta property="og:description" content="Free reorder point calculator: enter daily demand, lead time and safety stock (or a service level) to find when to reorder. Runs in your browser.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a reorder point?", "acceptedAnswer": {"@type": "Answer", "text": "It is the on-hand stock level that should trigger a new purchase order. It covers the sales you expect while waiting for the delivery (lead-time demand) plus a safety stock buffer for busier-than-usual days."}}, {"@type": "Question", "name": "What service level should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "95% is a common starting point: it means you expect to avoid a stockout in about 95 of 100 reorder cycles. Use 97.5% or 99% for best-sellers where running out is costly, and 90% for slow or cheap items where holding extra stock costs more."}}, {"@type": "Question", "name": "Should I count stock that is already on order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Compare the reorder point with your inventory position: units on hand plus units already ordered but not yet received. Reorder when that total falls to or below the reorder point."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Reorder Point Calculator with Safety Stock", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/reorder-point-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Reorder Point Calculator with Safety Stock</h1><p>The reorder point is the stock level at which you place a new purchase order, so the delivery arrives before you run out. Enter your average daily sales, your supplier's lead time and either a fixed safety stock or a target service level, and the calculator shows the reorder point instantly. Nothing you type leaves your browser.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="fields">
+<label for="d">Average daily demand (units/day)<input id="d" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+<label for="lt">Lead time (days)<input id="lt" type="number" inputmode="decimal" min="0" step="any" value="7"></label>
+<label for="mode">Safety stock method<select id="mode"><option value="sl" selected>From service level (z × σ × √LT)</option><option value="man">Enter manually</option></select></label>
+<label for="ss" data-show="man">Safety stock (units)<input id="ss" type="number" inputmode="decimal" min="0" step="any" value="30"></label>
+<label for="sl" data-show="sl">Service level<select id="sl"><option value="1.2816">90%</option><option value="1.6449" selected>95%</option><option value="1.9600">97.5%</option><option value="2.3263">99%</option></select></label>
+<label for="sd" data-show="sl">Std. deviation of daily demand (units)<input id="sd" type="number" inputmode="decimal" min="0" step="any" value="5"></label>
+</div>
+<div class="out" aria-live="polite">
+<div><span>Reorder point</span><b id="o-rop">-</b><span id="o-ropx"></span></div>
+<div><span>Lead-time demand</span><b id="o-ltd">-</b></div>
+<div><span>Safety stock</span><b id="o-ss">-</b></div>
+</div>
+</form>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function set(id,t){document.getElementById(id).textContent=t;}
+function calc(){
+  var d=v('d'),lt=v('lt'),mode=document.getElementById('mode').value,ss;
+  var rows=document.querySelectorAll('[data-show]');
+  for(var i=0;i<rows.length;i++){rows[i].style.display=rows[i].getAttribute('data-show')===mode?'':'none';}
+  if(mode==='sl'){ss=parseFloat(document.getElementById('sl').value)*v('sd')*Math.sqrt(lt);}else{ss=v('ss');}
+  var ltd=d*lt,rop=ltd+ss;
+  set('o-rop',n(Math.ceil(rop-1e-9),0)+' units');
+  set('o-ropx','exact: '+n(rop,2)+' (rounded up)');
+  set('o-ltd',n(ltd,1)+' units');
+  set('o-ss',n(ss,1)+' units');
+}
+var f=document.getElementById('calc');f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+})();
+</script>
+
+<h2>How it's calculated</h2>
+<p class="formula">Reorder point = (daily demand × lead time) + safety stock<br>Safety stock (service level) = z × σ<sub>daily</sub> × √(lead time)</p>
+<p>The z value comes from the normal distribution for the service level you choose: 90% = 1.2816, 95% = 1.6449, 97.5% = 1.9600, 99% = 2.3263. σ<sub>daily</sub> is the standard deviation of your daily sales (in a spreadsheet, <code>=STDEV.S()</code> over a few months of daily totals). With the defaults above: lead-time demand is 20 × 7 = 140 units, safety stock is 1.6449 × 5 × √7 ≈ 21.8 units, so the reorder point is about 161.8, rounded up to 162 units.</p>
+<p>This formula assumes a steady lead time. If your supplier's lead time also varies a lot, add extra safety stock on top.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>What is a reorder point?</h3>
+<p>It is the on-hand stock level that should trigger a new purchase order. It covers the sales you expect while waiting for the delivery (lead-time demand) plus a safety stock buffer for busier-than-usual days.</p>
+<h3>What service level should I choose?</h3>
+<p>95% is a common starting point: it means you expect to avoid a stockout in about 95 of 100 reorder cycles. Use 97.5% or 99% for best-sellers where running out is costly, and 90% for slow or cheap items where holding extra stock costs more.</p>
+<h3>Should I count stock that is already on order?</h3>
+<p>Yes. Compare the reorder point with your inventory position: units on hand plus units already ordered but not yet received. Reorder when that total falls to or below the reorder point.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-inventory-thumb.png" alt="Inventory Reorder Point Tracker for Google Sheets &amp; Excel"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html">Inventory Reorder Point Tracker for Google Sheets &amp; Excel</a></h3><p>Safety stock, reorder points and suggested order quantities: see what to reorder today and how many.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_PTbKlmR7iDMqhgN7mvDgzH5jYuR0dZFjeDeDw411nN9">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/free-reorder-point-calculator.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-free-reorder-thumb.png" alt="Free Reorder Point Calculator for Google Sheets &amp; Excel"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/free-reorder-point-calculator.html">Free Reorder Point Calculator for Google Sheets &amp; Excel</a></h3><p>A free reorder point and safety stock calculator for up to 25 SKUs. Pay what you want, $0 is fine.</p>
+<div class="row"><span class="price">Free</span><a class="btn" href="https://buy.polar.sh/polar_cl_vtsGTe6MN1ophhuVR4bnBsTrP9Dj3JVbZ7weD2TEqIU">Get it free</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash Runway Calculator: Net Burn and Months Left</title><meta name="description" content="Free cash runway calculator: enter cash on hand, monthly inflows and outflows to see net burn, runway in months and a 12-month balance table.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/cash-runway-calculator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Cash Runway Calculator: Net Burn and Months Left"><meta property="og:description" content="Free cash runway calculator: enter cash on hand, monthly inflows and outflows to see net burn, runway in months and a 12-month balance table.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between gross burn and net burn?", "acceptedAnswer": {"@type": "Answer", "text": "Gross burn is everything you spend in a month. Net burn subtracts the cash that comes in, so it shows how fast your balance actually falls. Runway is normally calculated from net burn."}}, {"@type": "Question", "name": "Should I use cash or profit numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Use cash: money that actually lands in and leaves your bank account, including loan repayments and tax payments. Profit includes non-cash items and timing differences, so it can make runway look longer or shorter than it really is."}}, {"@type": "Question", "name": "How much runway should a small business keep?", "acceptedAnswer": {"@type": "Answer", "text": "Many owners aim for at least 3 to 6 months of outflows in reserve, and more if revenue is seasonal or depends on a few large customers. The right buffer depends on how quickly you could cut costs or raise cash."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cash Runway Calculator: Net Burn and Months Left", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/cash-runway-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Cash Runway Calculator: Net Burn and Months Left</h1><p>Cash runway is how many months your business can keep operating before the bank balance reaches zero, if nothing changes. Enter your current cash and your typical monthly money in and money out to see your net burn, your runway and a simple month-by-month balance for the next year. Nothing you type leaves your browser.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="fields">
+<label for="cash">Cash on hand today<input id="cash" type="number" inputmode="decimal" min="0" step="any" value="60000"></label>
+<label for="inf">Monthly cash inflows<input id="inf" type="number" inputmode="decimal" min="0" step="any" value="18000"></label>
+<label for="outf">Monthly cash outflows<input id="outf" type="number" inputmode="decimal" min="0" step="any" value="24000"></label>
+</div>
+<div class="out" aria-live="polite">
+<div><span>Net monthly burn</span><b id="o-burn">-</b></div>
+<div><span>Runway</span><b id="o-run">-</b><span id="o-runx"></span></div>
+</div>
+<div class="tbl"><table><thead><tr><th>Month</th><th>Starting balance</th><th>Net change</th><th>Ending balance</th></tr></thead><tbody id="o-tbl"></tbody></table></div>
+</form>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function set(id,t){document.getElementById(id).textContent=t;}
+function calc(){
+  var cash=v('cash'),inf=v('inf'),outf=v('outf'),burn=outf-inf;
+  set('o-burn',n(burn,2));
+  if(burn>0){
+    var r=cash/burn;
+    set('o-run',n(r,1)+' months');
+    set('o-runx','cash runs out by the end of month '+Math.max(1,Math.ceil(r-1e-9)));
+  }else{set('o-run','Not limited');set('o-runx','inflows cover outflows: cash grows by '+n(-burn,2)+' a month');}
+  var tb=document.getElementById('o-tbl');tb.innerHTML='';var bal=cash;
+  for(var m=1;m<=12;m++){
+    var tr=document.createElement('tr'),end=bal-burn;
+    [String(m),n(bal,2),n(-burn,2),n(end,2)].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td);});
+    if(end<0){tr.className='neg';}
+    tb.appendChild(tr);bal=end;
+  }
+}
+var f=document.getElementById('calc');f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+})();
+</script>
+<p class="note">General information, not financial advice.</p>
+
+<h2>How it's calculated</h2>
+<p class="formula">Net burn = monthly outflows − monthly inflows<br>Runway (months) = cash on hand ÷ net burn<br>Ending balance (month m) = cash on hand − net burn × m</p>
+<p>With the defaults: net burn is 24,000 − 18,000 = 6,000 a month, so 60,000 of cash lasts 60,000 ÷ 6,000 = 10 months. If inflows are equal to or higher than outflows, net burn is zero or negative and the runway is not limited by these numbers. Rows that go below zero are highlighted in the table.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>What is the difference between gross burn and net burn?</h3>
+<p>Gross burn is everything you spend in a month. Net burn subtracts the cash that comes in, so it shows how fast your balance actually falls. Runway is normally calculated from net burn.</p>
+<h3>Should I use cash or profit numbers?</h3>
+<p>Use cash: money that actually lands in and leaves your bank account, including loan repayments and tax payments. Profit includes non-cash items and timing differences, so it can make runway look longer or shorter than it really is.</p>
+<h3>How much runway should a small business keep?</h3>
+<p>Many owners aim for at least 3 to 6 months of outflows in reserve, and more if revenue is seasonal or depends on a few large customers. The right buffer depends on how quickly you could cut costs or raise cash.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-cashflow-thumb.png" alt="12-Month Cash Flow Forecast Template for Small Business (Sheets &amp; Excel)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html">12-Month Cash Flow Forecast Template for Small Business (Sheets &amp; Excel)</a></h3><p>List regular income and bills once; see your cash for the next 12 months with low-cash alerts.</p>
+<div class="row"><span class="price">$17</span><a class="btn" href="https://buy.polar.sh/polar_cl_U1l9i095IVeCaxsq9vlLluWJhoURYtKwXq0AT0AIrsQ">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-complete-thumb.png" alt="Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html">Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations</a></h3><p>Everything SheetSmith makes: 6 tested templates and 3 Google automations, one download.</p>
+<div class="row"><span class="price">$64</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_i9x6LAplEAjyuyfa9XFEzCwmStIbTNsIV6viQ2C30YB">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

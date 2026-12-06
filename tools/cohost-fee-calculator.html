@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airbnb Co-Host Fee Calculator: Income and Hourly Rate</title><meta name="description" content="Free Airbnb co-host fee calculator: compare a percentage or flat fee and see co-host income, effective hourly rate and the owner&#x27;s payout per month.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/cohost-fee-calculator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Airbnb Co-Host Fee Calculator: Income and Hourly Rate"><meta property="og:description" content="Free Airbnb co-host fee calculator: compare a percentage or flat fee and see co-host income, effective hourly rate and the owner&#x27;s payout per month.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do Airbnb co-hosts usually charge?", "acceptedAnswer": {"@type": "Answer", "text": "Fees vary by market and by how much work is included. Percentage fees are common, with full-service arrangements usually charging more than ones covering only messaging and calendar management. Check local listings and co-host offers before setting your rate."}}, {"@type": "Question", "name": "Is a percentage fee or a flat fee better?", "acceptedAnswer": {"@type": "Answer", "text": "A percentage fee rewards you when the listing earns more and shares the risk in slow months. A flat fee gives you predictable income but can leave you underpaid in a busy season. Running both through the calculator shows where they cross over."}}, {"@type": "Question", "name": "Should the fee be based on revenue before or after cleaning fees?", "acceptedAnswer": {"@type": "Answer", "text": "Agree this in writing. Many co-hosts calculate their percentage on booking revenue excluding cleaning fees and taxes, because cleaning fees mostly pass straight through to the cleaner."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Airbnb Co-Host Fee Calculator: Income and Hourly Rate", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/cohost-fee-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Airbnb Co-Host Fee Calculator: Income and Hourly Rate</h1><p>Before you quote a property owner, check what a co-hosting deal is worth for your time. Enter the listing's monthly booking revenue, choose a percentage or flat monthly fee, and add the hours you expect to spend and your own costs. The calculator shows your income, your effective hourly rate and what the owner receives before their own costs. Nothing you type leaves your browser.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="fields">
+<label for="rev">Monthly booking revenue<input id="rev" type="number" inputmode="decimal" min="0" step="any" value="6000"></label>
+<label for="mode">Fee type<select id="mode"><option value="pct" selected>Percentage of revenue</option><option value="flat">Flat monthly fee</option></select></label>
+<label for="pct" data-show="pct">Fee percentage (%)<input id="pct" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+<label for="flat" data-show="flat">Flat fee per month<input id="flat" type="number" inputmode="decimal" min="0" step="any" value="800"></label>
+<label for="hrs">Your hours per month<input id="hrs" type="number" inputmode="decimal" min="0" step="any" value="25"></label>
+<label for="cost">Your own monthly costs (software, travel, phone)<input id="cost" type="number" inputmode="decimal" min="0" step="any" value="150"></label>
+</div>
+<div class="out" aria-live="polite">
+<div><span>Co-host fee</span><b id="o-fee">-</b><span id="o-feex"></span></div>
+<div><span>Your income after your costs</span><b id="o-inc">-</b></div>
+<div><span>Effective hourly rate</span><b id="o-hr">-</b></div>
+<div><span>Owner payout before owner costs</span><b id="o-own">-</b></div>
+</div>
+</form>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function set(id,t){document.getElementById(id).textContent=t;}
+function calc(){
+  var rev=v('rev'),mode=document.getElementById('mode').value,hrs=v('hrs'),cost=v('cost');
+  var rows=document.querySelectorAll('[data-show]');
+  for(var i=0;i<rows.length;i++){rows[i].style.display=rows[i].getAttribute('data-show')===mode?'':'none';}
+  var fee=mode==='pct'?rev*v('pct')/100:v('flat'),inc=fee-cost;
+  set('o-fee',n(fee,2));
+  set('o-feex',rev>0?n(fee/rev*100,1)+'% of revenue':'');
+  set('o-inc',n(inc,2));
+  set('o-hr',hrs>0?n(inc/hrs,2)+' / h':'-');
+  set('o-own',n(rev-fee,2));
+}
+var f=document.getElementById('calc');f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+})();
+</script>
+<p class="note">General information, not financial advice.</p>
+
+<h2>How it's calculated</h2>
+<p class="formula">Co-host fee = revenue × fee % (or the flat fee)<br>Co-host income = co-host fee − your own costs<br>Effective hourly rate = co-host income ÷ your hours<br>Owner payout before owner costs = revenue − co-host fee</p>
+<p>With the defaults: a 20% fee on 6,000 of bookings is 1,200. After 150 of your own costs you keep 1,050, which is 1,050 ÷ 25 = 42.00 per hour. The owner receives 6,000 − 1,200 = 4,800 before paying their own costs such as cleaning, utilities and the mortgage. Switch to a flat fee to compare the two models side by side.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>What do Airbnb co-hosts usually charge?</h3>
+<p>Fees vary by market and by how much work is included. Percentage fees are common, with full-service arrangements usually charging more than ones covering only messaging and calendar management. Check local listings and co-host offers before setting your rate.</p>
+<h3>Is a percentage fee or a flat fee better?</h3>
+<p>A percentage fee rewards you when the listing earns more and shares the risk in slow months. A flat fee gives you predictable income but can leave you underpaid in a busy season. Running both through the calculator shows where they cross over.</p>
+<h3>Should the fee be based on revenue before or after cleaning fees?</h3>
+<p>Agree this in writing. Many co-hosts calculate their percentage on booking revenue excluding cleaning fees and taxes, because cleaning fees mostly pass straight through to the cleaner.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-cohost-starter-kit.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/hk-cohost-thumb.png" alt="Airbnb Co-Host Starter Kit: Owner Onboarding &amp; Owner Report Template"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-cohost-starter-kit.html">Airbnb Co-Host Starter Kit: Owner Onboarding &amp; Owner Report Template</a></h3><p>Agreement-topics checklist, owner onboarding, property info sheet and an auto-calculating owner report.</p>
+<div class="row"><span class="price">$39</span><a class="btn" href="https://buy.polar.sh/polar_cl_V8KzK2NHFgXpG3Tmldr7EHPGVCKjq5rHUxVWa1d9Yec">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/hostkit-pro-cohost-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/hk-pro-thumb.png" alt="HostKit Pro: Airbnb Host + Co-Host Template Bundle (6 Kits)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/hostkit-pro-cohost-bundle.html">HostKit Pro: Airbnb Host + Co-Host Template Bundle (6 Kits)</a></h3><p>HostKit Complete plus the Co-host Starter Kit for managing properties for owners.</p>
+<div class="row"><span class="price">$79</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_qPf2ZlKlxZ2aGlcvs5gNalJh6GnPh1VD5qpaN1byyoq">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

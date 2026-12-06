@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retainer Hours Calculator: Overage and Effective Rate</title><meta name="description" content="Free retainer hours calculator for agencies and freelancers: see remaining hours, overage to bill and your effective hourly rate for the month.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/retainer-hours-calculator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Retainer Hours Calculator: Overage and Effective Rate"><meta property="og:description" content="Free retainer hours calculator for agencies and freelancers: see remaining hours, overage to bill and your effective hourly rate for the month.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an effective hourly rate on a retainer?", "acceptedAnswer": {"@type": "Answer", "text": "It is what you actually earned per hour worked: everything you billed for the month divided by the hours you logged. When a client uses fewer hours than included, the effective rate goes up; when hours run over and are not billed, it goes down."}}, {"@type": "Question", "name": "Should unused retainer hours roll over?", "acceptedAnswer": {"@type": "Answer", "text": "That is a contract decision. Many agencies use a use-it-or-lose-it rule or cap rollover at a small share of the monthly hours. Whatever you choose, write it in the agreement and track it every month."}}, {"@type": "Question", "name": "How should I set an overage rate?", "acceptedAnswer": {"@type": "Answer", "text": "A common approach is to charge overage at or slightly above your standard hourly rate, since the retainer price usually includes a discount for committed hours. Make sure the rate is agreed in writing before the work happens."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Retainer Hours Calculator: Overage and Effective Rate", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/retainer-hours-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Retainer Hours Calculator: Overage and Effective Rate</h1><p>Monthly retainers are simple to sell and easy to lose money on. Enter the hours included in a client's retainer, the monthly fee, the hours your team actually logged and your overage rate to see how many hours are left, what overage to bill and what you really earned per hour. Nothing you type leaves your browser.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="fields">
+<label for="rh">Retainer hours included per month<input id="rh" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+<label for="fee">Monthly retainer fee<input id="fee" type="number" inputmode="decimal" min="0" step="any" value="2000"></label>
+<label for="used">Hours used this month<input id="used" type="number" inputmode="decimal" min="0" step="any" value="24"></label>
+<label for="or">Overage rate per extra hour<input id="or" type="number" inputmode="decimal" min="0" step="any" value="120"></label>
+</div>
+<div class="out" aria-live="polite">
+<div><span>Hours remaining</span><b id="o-rem">-</b><span id="o-pct"></span></div>
+<div><span>Overage hours</span><b id="o-oh">-</b></div>
+<div><span>Overage amount to bill</span><b id="o-oa">-</b></div>
+<div><span>Total billed this month</span><b id="o-tot">-</b></div>
+<div><span>Effective hourly rate</span><b id="o-eff">-</b><span id="o-effx"></span></div>
+</div>
+</form>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function set(id,t){document.getElementById(id).textContent=t;}
+function calc(){
+  var rh=v('rh'),fee=v('fee'),used=v('used'),or=v('or');
+  var rem=Math.max(0,rh-used),oh=Math.max(0,used-rh),oa=oh*or,tot=fee+oa;
+  set('o-rem',n(rem,2)+' h');
+  set('o-pct',rh>0?n(used/rh*100,0)+'% of retainer used':'');
+  set('o-oh',n(oh,2)+' h');
+  set('o-oa',n(oa,2));
+  set('o-tot',n(tot,2));
+  set('o-eff',used>0?n(tot/used,2)+' / h':'-');
+  set('o-effx',rh>0?'retainer rate if fully used: '+n(fee/rh,2)+' / h':'');
+}
+var f=document.getElementById('calc');f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+})();
+</script>
+<p class="note">General information, not financial advice.</p>
+
+<h2>How it's calculated</h2>
+<p class="formula">Hours remaining = max(0, retainer hours − hours used)<br>Overage hours = max(0, hours used − retainer hours)<br>Overage amount = overage hours × overage rate<br>Total billed = monthly fee + overage amount<br>Effective hourly rate = total billed ÷ hours used</p>
+<p>With the defaults: the client used 24 of 20 hours, so there are 0 hours remaining and 4 overage hours. Overage is 4 × 120 = 480, total billed is 2,000 + 480 = 2,480, and the effective rate is 2,480 ÷ 24 ≈ 103.33 per hour. If you do not bill overage, set the overage rate to 0 to see how much the extra hours dilute your rate.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>What is an effective hourly rate on a retainer?</h3>
+<p>It is what you actually earned per hour worked: everything you billed for the month divided by the hours you logged. When a client uses fewer hours than included, the effective rate goes up; when hours run over and are not billed, it goes down.</p>
+<h3>Should unused retainer hours roll over?</h3>
+<p>That is a contract decision. Many agencies use a use-it-or-lose-it rule or cap rollover at a small share of the monthly hours. Whatever you choose, write it in the agreement and track it every month.</p>
+<h3>How should I set an overage rate?</h3>
+<p>A common approach is to charge overage at or slightly above your standard hourly rate, since the retainer price usually includes a discount for committed hours. Make sure the rate is agreed in writing before the work happens.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/retainer-hours-tracker.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-retainer-thumb.png" alt="Client Retainer &amp; Billable Hours Tracker (Google Sheets &amp; Excel)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/retainer-hours-tracker.html">Client Retainer &amp; Billable Hours Tracker (Google Sheets &amp; Excel)</a></h3><p>See which clients are over their retainer before the month ends, with overage $ to bill.</p>
+<div class="row"><span class="price">$17</span><a class="btn" href="https://buy.polar.sh/polar_cl_OsJkmVS2DKGyiKWsZcPB3TkGEAHLZnft7mpet1TWZOR">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-agency-bundle-thumb.png" alt="Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices</a></h3><p>Run a small agency from Google Sheets: hours, deals, content, form replies and invoices.</p>
+<div class="row"><span class="price">$45</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_ID4zhaQ7fjBuvXf3sMOL9y0bxIhRCSdvnZTXT0IkfbO">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>
