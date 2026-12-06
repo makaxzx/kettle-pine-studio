@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medium and Hard Sudoku Techniques: Pairs, Pointing and More | Kettle &amp; Pine Studio</title><meta name="description" content="Step up from easy sudoku: candidate marking, naked and hidden pairs, pointing pairs, box-line reduction and naked triples, explained with clear examples.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/articles/medium-hard-sudoku-techniques.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Medium and Hard Sudoku Techniques: Pairs, Pointing and More | Kettle &amp; Pine Studio"><meta property="og:description" content="Step up from easy sudoku: candidate marking, naked and hidden pairs, pointing pairs, box-line reduction and naked triples, explained with clear examples.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Medium and Hard Sudoku Techniques: Pairs, Pointing and More", "description": "Step up from easy sudoku: candidate marking, naked and hidden pairs, pointing pairs, box-line reduction and naked triples, explained with clear examples.", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "Kettle & Pine Studio"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a></div><h1>Medium and Hard Sudoku Techniques: Pairs, Pointing and More</h1><p>Easy sudoku puzzles can be solved by scanning alone: look for where each digit must go, fill it in, repeat. Medium and hard puzzles are different. At some point scanning stops producing answers, and the grid seems stuck. It isn't. The next step is still there; it's just hidden in the candidates rather than in the digits. This guide explains the techniques that move you from easy to medium to hard, in the order you'll usually need them, without any guessing.</p>
+<p>If you're new to sudoku, start with scanning, sole candidates and hidden singles. The techniques below build on those.</p>
+<h2>Step 1: Mark candidates properly</h2>
+<p>Every technique in this guide works on pencil marks, the small digits that show what could still go in each empty square. On medium and hard puzzles, careful candidate marking is the foundation.</p>
+<ul>
+<li>Fill in candidates for every empty square in one pass, rather than a few at a time.</li>
+<li>Put each digit in the same spot in the square, with 1 at the top left and 9 at the bottom right, so patterns jump out.</li>
+<li>Every time you place a digit, erase it straight away from the candidates in that row, column and box.</li>
+</ul>
+<p>Mistakes in pencil marks are the most common reason a hard puzzle seems impossible. If you get stuck, recheck the marks before looking for a cleverer technique.</p>
+<h2>Step 2: Look for naked pairs</h2>
+<p>A naked pair is two squares in the same row, column or box that both have exactly the same two candidates and nothing else.</p>
+<p>Say two squares in a row both show only 3 and 8. One of them must be 3 and the other 8. You don't know which way round yet, but you do know no other square in that row can be 3 or 8. Erase 3 and 8 from every other square in the row.</p>
+<p>If the two squares also sit in the same box, erase 3 and 8 from the rest of that box too. Removing those candidates often leaves another square with a single candidate.</p>
+<h2>Step 3: Find hidden pairs</h2>
+<p>A hidden pair is the mirror image. Look at a single row, column or box and check where each digit can go. If two digits, say 2 and 6, can each only go in the same two squares, those two squares must hold 2 and 6, even if they currently show other candidates as well.</p>
+<p>So erase every other candidate from those two squares. They become a naked pair, and the techniques above apply. Hidden pairs are harder to see because the pair is buried among other pencil marks; checking digit by digit within one unit is the reliable way to find them.</p>
+<h2>Step 4: Use pointing pairs</h2>
+<p>Pointing works between a box and a line. Look inside one box at a single digit. If every square in that box that could hold, say, 5 lies in the same row, then the 5 for that box must be in that row.</p>
+<p>That means no other square in that row, outside this box, can be 5. Erase 5 from those squares in the other two boxes along the row. The same works with columns. When there are exactly two such squares it's called a pointing pair; with three it's sometimes called a pointing triple, and it works the same way.</p>
+<h2>Step 5: Use box-line reduction</h2>
+<p>Box-line reduction, sometimes called claiming, is pointing in reverse. Look along a single row or column at one digit. If every square in that row that could hold 7 is inside the same box, then the 7 for that row must be in that box.</p>
+<p>So no other square in that box, outside that row, can be 7. Erase it from the rest of the box. Pointing goes from box to line; box-line reduction goes from line to box. Checking both directions finds eliminations you'd otherwise miss.</p>
+<h2>Step 6: Spot naked triples</h2>
+<p>A naked triple extends the pair idea to three squares. If three squares in the same unit contain, between them, only three different candidates, those three digits must fill those three squares. Erase them from the rest of the unit.</p>
+<p>The squares don't each need all three digits. For example, squares showing 1 and 4, 4 and 9, and 1 and 9 form a naked triple of 1, 4 and 9. This is less common than pairs but worth checking when nothing else works.</p>
+<h2>Step 7: Work in a reliable order</h2>
+<p>When you're stuck, run through the techniques from simplest to hardest:</p>
+<ol>
+<li>Rescan every digit for singles.</li>
+<li>Check every square for a sole candidate.</li>
+<li>Look for naked pairs, then hidden pairs.</li>
+<li>Check pointing in every box, then box-line reduction along every row and column.</li>
+<li>Look for naked triples.</li>
+</ol>
+<p>After each elimination, go back to step 1. Advanced techniques rarely place a digit directly; they remove candidates so that a simple single appears.</p>
+<h2>Step 8: Avoid guessing</h2>
+<p>On a well-made puzzle with one solution, there's always a logical step available. Guessing can lead you down a long wrong path that's hard to undo. If you can't find a move, take a break, recheck your pencil marks, and work through the order above again. Checking your answer against the solution afterwards, and finding the first square where you went wrong, is one of the best ways to improve.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>[ ] Full, tidy candidate marks in a consistent layout</li>
+<li>[ ] Erase candidates every time a digit is placed</li>
+<li>[ ] Naked pairs: same two candidates in two squares</li>
+<li>[ ] Hidden pairs: two digits limited to the same two squares</li>
+<li>[ ] Pointing: box candidates in one line clear that line</li>
+<li>[ ] Box-line reduction: line candidates in one box clear that box</li>
+<li>[ ] Naked triples when pairs run out</li>
+<li>[ ] Back to singles after every elimination</li>
+</ul>
+<p>To practise, you can download a free sample of <a href="https://makaxzx.github.io/kettle-pine-studio/free/hard-sudoku-sample.pdf">five medium puzzles</a>. <a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-2.html">Large Print Sudoku Vol. 2</a> has 50 medium and 50 hard puzzles, one per page on a 6.75-inch grid with bold 34-point numbers. The hard puzzles need techniques such as pairs and pointing but never guessing, each one solved step by step by a logic solver, with full solutions at the back in US Letter and A4 PDFs. If you'd like gentler practice first, <a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-1.html">Large Print Sudoku Vol. 1</a> has 50 easy and 50 medium puzzles in the same big print.</p><section><h2 style="margin-top:30px">Templates mentioned in this guide</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-2.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/lf-sudoku-lp-v2-thumb.png" alt="Large Print Sudoku Printable Vol. 2: 100 Medium to Hard Puzzles (US Letter + A4 PDF)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-2.html">Large Print Sudoku Printable Vol. 2: 100 Medium to Hard Puzzles (US Letter + A4 PDF)</a></h3><p>100 big-print medium and hard sudoku, one per page, with solutions. No guessing needed. US Letter and A4 PDFs.</p>
+<div class="row"><span class="price">$6</span><a class="btn" href="https://buy.polar.sh/polar_cl_O3NCPI7LC5pxvmLlYa3oAGueXqFtuHTYhLaDa494WRm">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-1.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/lf-sudoku-lp-v1-thumb.png" alt="Large Print Sudoku Printable: 100 Easy to Medium Puzzles (US Letter + A4 PDF)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-1.html">Large Print Sudoku Printable: 100 Easy to Medium Puzzles (US Letter + A4 PDF)</a></h3><p>100 big-print sudoku puzzles, one per page, with solutions. Instant PDF download in US Letter and A4.</p>
+<div class="row"><span class="price">$6</span><a class="btn" href="https://buy.polar.sh/polar_cl_VIhbT6K08KNnCuQkPReJOiOQs7eQiqYVMpoeo1Scaxu">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>
