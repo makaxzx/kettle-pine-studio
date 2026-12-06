@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safety Stock Calculator: Two Standard Methods</title><meta name="description" content="Free safety stock calculator: use the average-max method or a service level (z × σ × √LT) to size your buffer and reorder point. Runs in your browser.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/safety-stock-calculator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Safety Stock Calculator: Two Standard Methods"><meta property="og:description" content="Free safety stock calculator: use the average-max method or a service level (z × σ × √LT) to size your buffer and reorder point. Runs in your browser.">
+<meta property="og:url" content="https://makaxzx.github.io/kettle-pine-studio/tools/safety-stock-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Kettle &amp; Pine Studio">
+<meta property="og:image" content="https://makaxzx.github.io/kettle-pine-studio/pins/t-safety-stock-calculator.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is safety stock?", "acceptedAnswer": {"@type": "Answer", "text": "It is a buffer of inventory held on top of the stock you expect to sell while waiting for a delivery. It absorbs higher-than-usual sales and supplier delays so you do not run out before the next order arrives."}}, {"@type": "Question", "name": "Which safety stock method should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use average-max when you have little sales history or unreliable suppliers: it only needs four numbers you already know. Use the service-level method when you have a few months of daily sales data and want to choose how much stockout risk to accept for each product."}}, {"@type": "Question", "name": "How often should I recalculate safety stock?", "acceptedAnswer": {"@type": "Answer", "text": "Review it every quarter, and sooner when something changes: a new supplier, a longer shipping route, a seasonal peak or a product whose sales are trending up or down. Old maximums from a one-off spike can inflate the average-max result, so use a recent period."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Safety Stock Calculator: Two Standard Methods", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/safety-stock-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Safety Stock Calculator: Two Standard Methods</h1><p>Safety stock is the extra inventory you hold so a busy week or a late delivery does not empty the shelf. Enter your average and maximum daily sales and lead times to get safety stock by the average-max method, and add a service level and demand variability to compare it with the statistical method. Nothing you type leaves your browser.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="fields">
+<label for="ad">Average daily demand (units/day)<input id="ad" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+<label for="md">Maximum daily demand (units/day)<input id="md" type="number" inputmode="decimal" min="0" step="any" value="30"></label>
+<label for="alt">Average lead time (days)<input id="alt" type="number" inputmode="decimal" min="0" step="any" value="7"></label>
+<label for="mlt">Maximum lead time (days)<input id="mlt" type="number" inputmode="decimal" min="0" step="any" value="10"></label>
+<label for="sl">Service level (statistical method)<select id="sl"><option value="1.2816">90%</option><option value="1.6449" selected>95%</option><option value="1.9600">97.5%</option><option value="2.3263">99%</option></select></label>
+<label for="sd">Std. deviation of daily demand (units)<input id="sd" type="number" inputmode="decimal" min="0" step="any" value="5"></label>
+</div>
+<div class="out" aria-live="polite">
+<div><span>Safety stock (average-max)</span><b id="o-am">-</b><span id="o-amx"></span></div>
+<div><span>Safety stock (service level)</span><b id="o-sl">-</b><span id="o-slx"></span></div>
+<div><span>Lead-time demand</span><b id="o-ltd">-</b></div>
+<div><span>Reorder point (average-max)</span><b id="o-rop1">-</b></div>
+<div><span>Reorder point (service level)</span><b id="o-rop2">-</b></div>
+</div>
+<p class="note" id="o-warn"></p>
+</form>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function set(id,t){document.getElementById(id).textContent=t;}
+function up(x){return Math.ceil(x-1e-9);}
+function calc(){
+  var ad=v('ad'),md=v('md'),alt=v('alt'),mlt=v('mlt'),z=parseFloat(document.getElementById('sl').value),sd=v('sd');
+  var w=[];
+  if(md<ad){w.push('Maximum daily demand is lower than the average.');}
+  if(mlt<alt){w.push('Maximum lead time is shorter than the average.');}
+  set('o-warn',w.length?w.join(' ')+' Check your inputs.':'');
+  var ltd=ad*alt,am=Math.max(0,md*mlt-ltd),ss=z*sd*Math.sqrt(alt);
+  set('o-am',n(up(am),0)+' units');
+  set('o-amx',ad>0?'about '+n(am/ad,1)+' days of average sales':'');
+  set('o-sl',n(up(ss),0)+' units');
+  set('o-slx','exact: '+n(ss,2)+' (rounded up)');
+  set('o-ltd',n(ltd,1)+' units');
+  set('o-rop1',n(up(ltd+am),0)+' units');
+  set('o-rop2',n(up(ltd+ss),0)+' units');
+}
+var f=document.getElementById('calc');f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+})();
+</script>
+
+<h2>How it's calculated</h2>
+<p class="formula">Safety stock (average-max) = (max daily demand × max lead time) − (average daily demand × average lead time)<br>Safety stock (service level) = z × σ<sub>daily</sub> × √(average lead time)<br>Reorder point = (average daily demand × average lead time) + safety stock</p>
+<p>The z value comes from the normal distribution for the service level you choose: 90% = 1.2816, 95% = 1.6449, 97.5% = 1.9600, 99% = 2.3263. σ<sub>daily</sub> is the standard deviation of your daily sales (in a spreadsheet, <code>=STDEV.S()</code> over a few months of daily totals). With the defaults above: the average-max method gives (30 × 10) − (20 × 7) = 300 − 140 = 160 units, and the service-level method gives 1.6449 × 5 × √7 ≈ 21.76, rounded up to 22 units. Lead-time demand is 140 units, so the reorder points are 300 and 162 units.</p>
+<p>The two answers differ because they protect against different things. Average-max covers the worst case you have seen for both sales and delivery at the same time, so it is cautious and can tie up cash. The service-level formula here covers demand swings only and assumes a steady lead time; if your supplier is often late, treat its result as a floor.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>What is safety stock?</h3>
+<p>It is a buffer of inventory held on top of the stock you expect to sell while waiting for a delivery. It absorbs higher-than-usual sales and supplier delays so you do not run out before the next order arrives.</p>
+<h3>Which safety stock method should I use?</h3>
+<p>Use average-max when you have little sales history or unreliable suppliers: it only needs four numbers you already know. Use the service-level method when you have a few months of daily sales data and want to choose how much stockout risk to accept for each product.</p>
+<h3>How often should I recalculate safety stock?</h3>
+<p>Review it every quarter, and sooner when something changes: a new supplier, a longer shipping route, a seasonal peak or a product whose sales are trending up or down. Old maximums from a one-off spike can inflate the average-max result, so use a recent period.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-inventory-thumb.png" alt="Inventory Reorder Point Tracker for Google Sheets &amp; Excel"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/inventory-reorder-point-tracker.html">Inventory Reorder Point Tracker for Google Sheets &amp; Excel</a></h3><p>Safety stock, reorder points and suggested order quantities: see what to reorder today and how many.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_PTbKlmR7iDMqhgN7mvDgzH5jYuR0dZFjeDeDw411nN9">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/free-reorder-point-calculator.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-free-reorder-thumb.png" alt="Free Reorder Point Calculator for Google Sheets &amp; Excel"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/free-reorder-point-calculator.html">Free Reorder Point Calculator for Google Sheets &amp; Excel</a></h3><p>A free reorder point and safety stock calculator for up to 25 SKUs. Pay what you want, $0 is fine.</p>
+<div class="row"><span class="price">Free</span><a class="btn" href="https://buy.polar.sh/polar_cl_vtsGTe6MN1ophhuVR4bnBsTrP9Dj3JVbZ7weD2TEqIU">Get it free</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break-Even Calculator: Units, Revenue and Margin</title><meta name="description" content="Free break-even calculator: enter fixed costs, price and variable cost per unit to get break-even units, revenue and the units needed for a target profit.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/break-even-calculator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Break-Even Calculator: Units, Revenue and Margin"><meta property="og:description" content="Free break-even calculator: enter fixed costs, price and variable cost per unit to get break-even units, revenue and the units needed for a target profit.">
+<meta property="og:url" content="https://makaxzx.github.io/kettle-pine-studio/tools/break-even-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Kettle &amp; Pine Studio">
+<meta property="og:image" content="https://makaxzx.github.io/kettle-pine-studio/pins/t-break-even-calculator.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a fixed cost and what counts as a variable cost?", "acceptedAnswer": {"@type": "Answer", "text": "Fixed costs stay the same whether you sell one unit or a thousand in the period: rent, salaries, insurance, software subscriptions. Variable costs rise with every sale: materials, packaging, shipping, payment processing and marketplace fees."}}, {"@type": "Question", "name": "What is contribution margin?", "acceptedAnswer": {"@type": "Answer", "text": "It is what is left from each sale after paying that sale's variable costs. That amount first goes toward covering fixed costs, and once they are covered, every additional unit adds its contribution margin to profit."}}, {"@type": "Question", "name": "How can I lower my break-even point?", "acceptedAnswer": {"@type": "Answer", "text": "There are three levers: reduce fixed costs, raise the price, or cut the variable cost per unit. Try each one in the calculator; a small price increase often moves break-even more than a similar cut in fixed costs, as long as sales volume holds."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Break-Even Calculator: Units, Revenue and Margin", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/break-even-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Break-Even Calculator: Units, Revenue and Margin</h1><p>Your break-even point is the number of sales at which revenue exactly covers your costs. Enter your fixed costs for a period, the price you charge per unit and what each unit costs you to deliver, and the calculator shows break-even units and revenue. Add a target profit to see how many units that takes. Use the same currency and the same period (a month, for example) throughout. Nothing you type leaves your browser.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="fields">
+<label for="fc">Fixed costs for the period (rent, salaries, software)<input id="fc" type="number" inputmode="decimal" min="0" step="any" value="5000"></label>
+<label for="pr">Price per unit<input id="pr" type="number" inputmode="decimal" min="0" step="any" value="50"></label>
+<label for="vc">Variable cost per unit (materials, shipping, fees)<input id="vc" type="number" inputmode="decimal" min="0" step="any" value="30"></label>
+<label for="tp">Target profit (optional)<input id="tp" type="number" inputmode="decimal" min="0" step="any" value="2000"></label>
+</div>
+<div class="out" aria-live="polite">
+<div><span>Break-even units</span><b id="o-beu">-</b><span id="o-beux"></span></div>
+<div><span>Break-even revenue</span><b id="o-ber">-</b></div>
+<div><span>Contribution margin per unit</span><b id="o-cm">-</b></div>
+<div><span>Contribution margin %</span><b id="o-cmp">-</b></div>
+<div><span>Units for target profit</span><b id="o-tu">-</b><span id="o-tux"></span></div>
+</div>
+<p class="note" id="o-warn"></p>
+</form>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function set(id,t){document.getElementById(id).textContent=t;}
+function up(x){return Math.ceil(x-1e-9);}
+function calc(){
+  var fc=v('fc'),pr=v('pr'),vc=v('vc'),tp=v('tp'),cm=pr-vc;
+  set('o-cm',pr>0?n(cm,2):'-');
+  set('o-cmp',pr>0?n(cm/pr*100,1)+'%':'-');
+  if(pr>0&&cm>0){
+    var beu=fc/cm;
+    set('o-warn','');
+    set('o-beu',n(up(beu),0)+' units');
+    set('o-beux','exact: '+n(beu,2)+' (rounded up)');
+    set('o-ber',n(fc/(cm/pr),2));
+    if(tp>0){
+      var tu=(fc+tp)/cm;
+      set('o-tu',n(up(tu),0)+' units');
+      set('o-tux','revenue needed: '+n(tu*pr,2));
+    }else{set('o-tu','-');set('o-tux','enter a target profit');}
+  }else{
+    set('o-warn',pr>0?'The price does not cover the variable cost per unit, so there is no break-even point. Raise the price or cut the unit cost.':'Enter a price per unit.');
+    set('o-beu','-');set('o-beux','');set('o-ber','-');set('o-tu','-');set('o-tux','');
+  }
+}
+var f=document.getElementById('calc');f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+})();
+</script>
+<p class="note">General information, not financial advice.</p>
+
+<h2>How it's calculated</h2>
+<p class="formula">Contribution margin per unit = price − variable cost per unit<br>Contribution margin % = contribution margin ÷ price<br>Break-even units = fixed costs ÷ contribution margin per unit<br>Break-even revenue = fixed costs ÷ contribution margin %<br>Units for target profit = (fixed costs + target profit) ÷ contribution margin per unit</p>
+<p>With the defaults: each unit contributes 50 − 30 = 20.00, which is 40.0% of the price. Break-even is 5,000 ÷ 20 = 250 units, or 5,000 ÷ 0.40 = 12,500.00 in revenue. To earn a profit of 2,000 you need (5,000 + 2,000) ÷ 20 = 350 units, which is 17,500.00 in revenue. Unit results are rounded up, because selling a fraction of a unit short leaves you just under break-even.</p>
+<p>The model assumes one price, one variable cost and fixed costs that stay flat as volume changes. If you sell several products, use the average price and average variable cost per sale, weighted by how much of each you sell.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>What counts as a fixed cost and what counts as a variable cost?</h3>
+<p>Fixed costs stay the same whether you sell one unit or a thousand in the period: rent, salaries, insurance, software subscriptions. Variable costs rise with every sale: materials, packaging, shipping, payment processing and marketplace fees.</p>
+<h3>What is contribution margin?</h3>
+<p>It is what is left from each sale after paying that sale's variable costs. That amount first goes toward covering fixed costs, and once they are covered, every additional unit adds its contribution margin to profit.</p>
+<h3>How can I lower my break-even point?</h3>
+<p>There are three levers: reduce fixed costs, raise the price, or cut the variable cost per unit. Try each one in the calculator; a small price increase often moves break-even more than a similar cut in fixed costs, as long as sales volume holds.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-cashflow-thumb.png" alt="12-Month Cash Flow Forecast Template for Small Business (Sheets &amp; Excel)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/cash-flow-forecast-template.html">12-Month Cash Flow Forecast Template for Small Business (Sheets &amp; Excel)</a></h3><p>List regular income and bills once; see your cash for the next 12 months with low-cash alerts.</p>
+<div class="row"><span class="price">$17</span><a class="btn" href="https://buy.polar.sh/polar_cl_U1l9i095IVeCaxsq9vlLluWJhoURYtKwXq0AT0AIrsQ">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-sales-kpi-thumb.png" alt="Sales KPI Dashboard Template for Google Sheets &amp; Excel (E-commerce)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html">Sales KPI Dashboard Template for Google Sheets &amp; Excel (E-commerce)</a></h3><p>Paste your orders; revenue, margin, AOV, channel split and best sellers update instantly.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_ykNxvkAL9ttQu0YIRPX4i2Ne2BpHr1BaZwWeq1I0RMb">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

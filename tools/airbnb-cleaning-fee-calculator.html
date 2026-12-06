@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airbnb Cleaning Fee Calculator: What to Charge</title><meta name="description" content="Free Airbnb cleaning fee calculator: add up cleaner, supplies and laundry per turnover to get a suggested fee, its per-night cost and monthly spend.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/airbnb-cleaning-fee-calculator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Airbnb Cleaning Fee Calculator: What to Charge"><meta property="og:description" content="Free Airbnb cleaning fee calculator: add up cleaner, supplies and laundry per turnover to get a suggested fee, its per-night cost and monthly spend.">
+<meta property="og:url" content="https://makaxzx.github.io/kettle-pine-studio/tools/airbnb-cleaning-fee-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Kettle &amp; Pine Studio">
+<meta property="og:image" content="https://makaxzx.github.io/kettle-pine-studio/pins/t-airbnb-cleaning-fee-calculator.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should the cleaning fee cover the whole cleaning cost?", "acceptedAnswer": {"@type": "Answer", "text": "It does not have to. Many hosts recover the full cost; others charge a lower fee and fold the rest into the nightly rate so the listing looks better in search results and on short stays. What matters is that the cost is covered somewhere."}}, {"@type": "Question", "name": "What costs belong in a turnover?", "acceptedAnswer": {"@type": "Answer", "text": "Count what you spend every time a guest checks out: the cleaner's charge or the value of your own time, laundry for linens and towels, and the consumables you restock. Occasional deep cleans can be spread across the number of stays between them."}}, {"@type": "Question", "name": "Is a high cleaning fee bad for bookings?", "acceptedAnswer": {"@type": "Answer", "text": "Guests compare the total price, so a fee that is large relative to the nightly rate can put off short stays in particular. If your fee per night equivalent looks high, consider a longer minimum stay or moving part of the cost into the nightly rate."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Airbnb Cleaning Fee Calculator: What to Charge", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/airbnb-cleaning-fee-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Airbnb Cleaning Fee Calculator: What to Charge</h1><p>A cleaning fee should be based on what a turnover really costs you, not on a guess. Enter what you pay the cleaner, the supplies you restock and the laundry for each turnover, then choose how much of that cost you want guests to cover. The calculator suggests a fee, shows what it adds per night for a typical stay and totals your monthly turnover spend. Use the same currency for every money field. Nothing you type leaves your browser.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="fields">
+<label for="cl">Cleaner cost per turnover<input id="cl" type="number" inputmode="decimal" min="0" step="any" value="80"></label>
+<label for="su">Supplies per turnover (toiletries, coffee, paper goods)<input id="su" type="number" inputmode="decimal" min="0" step="any" value="10"></label>
+<label for="la">Laundry cost per turnover<input id="la" type="number" inputmode="decimal" min="0" step="any" value="15"></label>
+<label for="sl">Average stay length (nights)<input id="sl" type="number" inputmode="decimal" min="0" step="any" value="3"></label>
+<label for="sh">Share of the cost to recover from guests (%)<input id="sh" type="number" inputmode="decimal" min="0" step="any" value="100"></label>
+<label for="st">Stays per month<input id="st" type="number" inputmode="decimal" min="0" step="any" value="8"></label>
+</div>
+<div class="out" aria-live="polite">
+<div><span>Suggested cleaning fee</span><b id="o-fee">-</b><span id="o-feex"></span></div>
+<div><span>Fee per night equivalent</span><b id="o-pn">-</b><span id="o-pnx"></span></div>
+<div><span>Total cost per turnover</span><b id="o-tc">-</b></div>
+<div><span>Monthly turnover cost</span><b id="o-mc">-</b><span id="o-mcx"></span></div>
+</div>
+</form>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function set(id,t){document.getElementById(id).textContent=t;}
+function calc(){
+  var cl=v('cl'),su=v('su'),la=v('la'),sl=v('sl'),sh=v('sh'),st=v('st');
+  var tc=cl+su+la,fee=tc*sh/100,gap=tc-fee;
+  set('o-tc',n(tc,2));
+  set('o-fee',n(fee,2));
+  set('o-feex',gap>0.005?'you absorb '+n(gap,2)+' per stay':(gap<-0.005?n(-gap,2)+' above your cost per stay':'covers the full turnover cost'));
+  set('o-pn',sl>0?n(fee/sl,2):'-');
+  set('o-pnx',sl>0?'spread over '+n(sl,1)+' nights':'');
+  set('o-mc',n(tc*st,2));
+  set('o-mcx','fees collected: '+n(fee*st,2)+' at '+n(st,0)+' stays');
+}
+var f=document.getElementById('calc');f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+})();
+</script>
+<p class="note">General information, not financial advice.</p>
+
+<h2>How it's calculated</h2>
+<p class="formula">Total cost per turnover = cleaner + supplies + laundry<br>Suggested cleaning fee = total cost per turnover × share to recover<br>Fee per night equivalent = suggested cleaning fee ÷ average stay length<br>Monthly turnover cost = total cost per turnover × stays per month</p>
+<p>With the defaults: a turnover costs 80 + 10 + 15 = 105.00. Recovering 100% gives a suggested fee of 105.00, which works out to 105 ÷ 3 = 35.00 per night on a typical three-night stay. At 8 stays a month your turnover cost is 105 × 8 = 840.00, fully covered by the fees. Set the share to 70% and the fee drops to 73.50, with 31.50 per stay to recover through your nightly rate.</p>
+<p>The fee per night equivalent is what a guest effectively pays on top of your nightly rate. A fixed fee weighs much more on a one-night stay than on a week, so check it against your shortest allowed stay too. Your platform may also charge its service fee on the cleaning fee.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>Should the cleaning fee cover the whole cleaning cost?</h3>
+<p>It does not have to. Many hosts recover the full cost; others charge a lower fee and fold the rest into the nightly rate so the listing looks better in search results and on short stays. What matters is that the cost is covered somewhere.</p>
+<h3>What costs belong in a turnover?</h3>
+<p>Count what you spend every time a guest checks out: the cleaner's charge or the value of your own time, laundry for linens and towels, and the consumables you restock. Occasional deep cleans can be spread across the number of stays between them.</p>
+<h3>Is a high cleaning fee bad for bookings?</h3>
+<p>Guests compare the total price, so a fee that is large relative to the nightly rate can put off short stays in particular. If your fee per night equivalent looks high, consider a longer minimum stay or moving part of the cost into the nightly rate.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-cleaning-checklist-sop.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/hk-turnover-thumb.png" alt="Airbnb Cleaning Checklist &amp; Cleaner SOP Template (Turnover)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-cleaning-checklist-sop.html">Airbnb Cleaning Checklist &amp; Cleaner SOP Template (Turnover)</a></h3><p>Room-by-room turnover checklist, photo list, handoff report, restock sheet and a 12-section cleaner SOP.</p>
+<div class="row"><span class="price">$14</span><a class="btn" href="https://buy.polar.sh/polar_cl_JpxxGIGjEMoevom0qdVzDX2HSTLDhK4fGDHrh3PQgar">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-profit-calculator.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/hk-profit-thumb.png" alt="Airbnb Profit &amp; Occupancy Calculator Spreadsheet (Excel &amp; Sheets)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/airbnb-profit-calculator.html">Airbnb Profit &amp; Occupancy Calculator Spreadsheet (Excel &amp; Sheets)</a></h3><p>Break-even occupancy and nightly rate, 12-month model, sensitivity table and actuals tracker.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_Y5xTnbW9yzZ8G8ieHWZCEeiXYc3pVZSDP0tOj3d8IQs">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

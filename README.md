@@ -93,9 +93,14 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 
 ## Free tools
 
+- [Airbnb Cleaning Fee Calculator: What to Charge](https://makaxzx.github.io/kettle-pine-studio/tools/airbnb-cleaning-fee-calculator.html)
 - [Airbnb Co-Host Fee Calculator: Income and Hourly Rate](https://makaxzx.github.io/kettle-pine-studio/tools/cohost-fee-calculator.html)
 - [Airbnb Occupancy Calculator: ADR, RevPAR and Break-Even](https://makaxzx.github.io/kettle-pine-studio/tools/airbnb-occupancy-calculator.html)
+- [Billable Rate Calculator: Hourly and Day Rate](https://makaxzx.github.io/kettle-pine-studio/tools/billable-rate-calculator.html)
+- [Break-Even Calculator: Units, Revenue and Margin](https://makaxzx.github.io/kettle-pine-studio/tools/break-even-calculator.html)
 - [Cash Runway Calculator: Net Burn and Months Left](https://makaxzx.github.io/kettle-pine-studio/tools/cash-runway-calculator.html)
 - [Inventory Turnover Calculator and Days of Inventory](https://makaxzx.github.io/kettle-pine-studio/tools/inventory-turnover-calculator.html)
+- [Profit Margin Calculator: Margin, Markup and Price](https://makaxzx.github.io/kettle-pine-studio/tools/profit-margin-calculator.html)
 - [Reorder Point Calculator with Safety Stock](https://makaxzx.github.io/kettle-pine-studio/tools/reorder-point-calculator.html)
 - [Retainer Hours Calculator: Overage and Effective Rate](https://makaxzx.github.io/kettle-pine-studio/tools/retainer-hours-calculator.html)
+- [Safety Stock Calculator: Two Standard Methods](https://makaxzx.github.io/kettle-pine-studio/tools/safety-stock-calculator.html)

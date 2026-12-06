@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billable Rate Calculator: Hourly and Day Rate</title><meta name="description" content="Free billable rate calculator for freelancers and agencies: turn target income, business costs, time off and billable hours into an hourly and day rate.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/billable-rate-calculator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Billable Rate Calculator: Hourly and Day Rate"><meta property="og:description" content="Free billable rate calculator for freelancers and agencies: turn target income, business costs, time off and billable hours into an hourly and day rate.">
+<meta property="og:url" content="https://makaxzx.github.io/kettle-pine-studio/tools/billable-rate-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Kettle &amp; Pine Studio">
+<meta property="og:image" content="https://makaxzx.github.io/kettle-pine-studio/pins/t-billable-rate-calculator.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many billable hours per week is realistic?", "acceptedAnswer": {"@type": "Answer", "text": "Fewer than the hours you work. Sales calls, proposals, admin, invoicing and learning are real work that no client pays for directly. Many solo freelancers bill somewhere around half to two thirds of their working week, so track a few typical weeks before you trust a number."}}, {"@type": "Question", "name": "What belongs in annual business costs?", "acceptedAnswer": {"@type": "Answer", "text": "Everything the business pays so you can do the work: software and subscriptions, equipment, insurance, accounting, coworking or office costs, professional fees, training and any self-funded benefits such as retirement contributions or health cover."}}, {"@type": "Question", "name": "Should I charge by the hour or by the day?", "acceptedAnswer": {"@type": "Answer", "text": "Hourly billing suits open-ended or reactive work where scope is unclear. A day rate is simpler for on-site or blocked-out time and avoids arguments over small increments. Either way, the rate has to clear the minimum shown here across the hours you can really bill."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Billable Rate Calculator: Hourly and Day Rate", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/billable-rate-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Billable Rate Calculator: Hourly and Day Rate</h1><p>The lowest rate you can charge is set by simple arithmetic: the money you need to bring in, divided by the hours you can actually bill. Enter the income you want, what the business costs to run, your weeks off and your billable hours in a normal week to see your minimum hourly rate and a day rate. Nothing you type leaves your browser.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="fields">
+<label for="inc">Target annual income (before personal tax)<input id="inc" type="number" inputmode="decimal" min="0" step="any" value="80000"></label>
+<label for="bc">Annual business costs (software, insurance, equipment)<input id="bc" type="number" inputmode="decimal" min="0" step="any" value="12000"></label>
+<label for="wo">Weeks off per year (holiday, sick days, public holidays)<input id="wo" type="number" inputmode="decimal" min="0" max="52" step="any" value="6"></label>
+<label for="bh">Billable hours per working week<input id="bh" type="number" inputmode="decimal" min="0" step="any" value="25"></label>
+<label for="hd">Hours billed in a full day (for the day rate)<input id="hd" type="number" inputmode="decimal" min="0" step="any" value="8"></label>
+</div>
+<div class="out" aria-live="polite">
+<div><span>Minimum hourly rate</span><b id="o-hr">-</b></div>
+<div><span>Day rate</span><b id="o-dr">-</b><span id="o-drx"></span></div>
+<div><span>Revenue needed per year</span><b id="o-rev">-</b><span id="o-revx"></span></div>
+<div><span>Billable hours per year</span><b id="o-hrs">-</b><span id="o-hrsx"></span></div>
+</div>
+<p class="note" id="o-warn"></p>
+</form>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function set(id,t){document.getElementById(id).textContent=t;}
+function calc(){
+  var inc=v('inc'),bc=v('bc'),wo=v('wo'),bh=v('bh'),hd=v('hd');
+  var wk=Math.max(0,52-wo),hrs=wk*bh,rev=inc+bc;
+  set('o-rev',n(rev,2));
+  set('o-revx','about '+n(rev/12,2)+' per month');
+  set('o-hrs',n(hrs,0)+' h');
+  set('o-hrsx',n(wk,1)+' working weeks');
+  if(hrs>0){
+    var hr=rev/hrs;
+    set('o-warn',bh>60?'More than 60 billable hours a week is rarely sustainable. Check your inputs.':'');
+    set('o-hr',n(hr,2)+' / h');
+    set('o-dr',hd>0?n(hr*hd,2):'-');
+    set('o-drx',hd>0?'for '+n(hd,1)+' billed hours':'');
+  }else{
+    set('o-warn',wo>=52?'Weeks off must be fewer than 52.':'Enter your billable hours per week.');
+    set('o-hr','-');set('o-dr','-');set('o-drx','');
+  }
+}
+var f=document.getElementById('calc');f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+})();
+</script>
+<p class="note">General information, not financial advice.</p>
+
+<h2>How it's calculated</h2>
+<p class="formula">Revenue needed = target annual income + annual business costs<br>Working weeks = 52 − weeks off<br>Billable hours per year = working weeks × billable hours per week<br>Minimum hourly rate = revenue needed ÷ billable hours per year<br>Day rate = minimum hourly rate × hours billed in a full day</p>
+<p>With the defaults: revenue needed is 80,000 + 12,000 = 92,000.00. Working weeks are 52 − 6 = 46, so billable hours are 46 × 25 = 1,150 a year. The minimum hourly rate is 92,000 ÷ 1,150 = 80.00, and a day rate for 8 billed hours is 80 × 8 = 640.00.</p>
+<p>Treat the result as a floor, not a quote. It has no allowance for quiet months, late payers or unpaid revisions, and the target income is before your personal income tax. Many freelancers add a buffer on top and round up.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>How many billable hours per week is realistic?</h3>
+<p>Fewer than the hours you work. Sales calls, proposals, admin, invoicing and learning are real work that no client pays for directly. Many solo freelancers bill somewhere around half to two thirds of their working week, so track a few typical weeks before you trust a number.</p>
+<h3>What belongs in annual business costs?</h3>
+<p>Everything the business pays so you can do the work: software and subscriptions, equipment, insurance, accounting, coworking or office costs, professional fees, training and any self-funded benefits such as retirement contributions or health cover.</p>
+<h3>Should I charge by the hour or by the day?</h3>
+<p>Hourly billing suits open-ended or reactive work where scope is unclear. A day rate is simpler for on-site or blocked-out time and avoids arguments over small increments. Either way, the rate has to clear the minimum shown here across the hours you can really bill.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/retainer-hours-tracker.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-retainer-thumb.png" alt="Client Retainer &amp; Billable Hours Tracker (Google Sheets &amp; Excel)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/retainer-hours-tracker.html">Client Retainer &amp; Billable Hours Tracker (Google Sheets &amp; Excel)</a></h3><p>See which clients are over their retainer before the month ends, with overage $ to bill.</p>
+<div class="row"><span class="price">$17</span><a class="btn" href="https://buy.polar.sh/polar_cl_OsJkmVS2DKGyiKWsZcPB3TkGEAHLZnft7mpet1TWZOR">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-agency-bundle-thumb.png" alt="Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/agency-operations-bundle.html">Agency Operations Bundle: Retainer Tracker, CRM, Content Calendar &amp; Invoices</a></h3><p>Run a small agency from Google Sheets: hours, deals, content, form replies and invoices.</p>
+<div class="row"><span class="price">$45</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_ID4zhaQ7fjBuvXf3sMOL9y0bxIhRCSdvnZTXT0IkfbO">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

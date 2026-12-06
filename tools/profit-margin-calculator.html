@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit Margin Calculator: Margin, Markup and Price</title><meta name="description" content="Free profit margin calculator: enter cost and price to get gross margin, markup and profit, or enter cost and a target margin to find the selling price.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/profit-margin-calculator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Profit Margin Calculator: Margin, Markup and Price"><meta property="og:description" content="Free profit margin calculator: enter cost and price to get gross margin, markup and profit, or enter cost and a target margin to find the selling price.">
+<meta property="og:url" content="https://makaxzx.github.io/kettle-pine-studio/tools/profit-margin-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Kettle &amp; Pine Studio">
+<meta property="og:image" content="https://makaxzx.github.io/kettle-pine-studio/pins/t-profit-margin-calculator.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between margin and markup?", "acceptedAnswer": {"@type": "Answer", "text": "Both start from the same profit. Margin divides it by the selling price; markup divides it by the cost. Because the price is larger than the cost, margin is always the smaller percentage: a 50% markup is a 33.3% margin, and a 100% markup is a 50% margin."}}, {"@type": "Question", "name": "What should I include in cost?", "acceptedAnswer": {"@type": "Answer", "text": "Include everything you pay to get one unit to the customer: the product or materials, packaging, inbound shipping, and per-sale fees such as payment processing or marketplace commission. Leave out overheads that do not change with each sale."}}, {"@type": "Question", "name": "What is a good profit margin?", "acceptedAnswer": {"@type": "Answer", "text": "It varies widely by industry, so compare against businesses like yours rather than one benchmark. Whatever the number, your gross margin has to be high enough to cover overheads and still leave a net profit, so check it against your fixed costs."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Profit Margin Calculator: Margin, Markup and Price", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/profit-margin-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Profit Margin Calculator: Margin, Markup and Price</h1><p>Margin and markup describe the same profit in two different ways, and mixing them up leads to underpricing. Enter what an item costs you and what you sell it for to see gross margin, markup and profit per unit. Or switch the mode to enter a cost and the margin you want, and get the price to charge. Nothing you type leaves your browser.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="fields">
+<label for="mode">What do you want to find?<select id="mode"><option value="fwd" selected>Margin and markup from cost and price</option><option value="rev">Price from cost and target margin</option></select></label>
+<label for="cost">Cost per unit<input id="cost" type="number" inputmode="decimal" min="0" step="any" value="12"></label>
+<label for="price" data-show="fwd">Selling price per unit<input id="price" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+<label for="tm" data-show="rev">Target gross margin (%)<input id="tm" type="number" inputmode="decimal" min="0" max="99.9" step="any" value="40"></label>
+</div>
+<div class="out" aria-live="polite">
+<div><span>Selling price</span><b id="o-pr">-</b></div>
+<div><span>Gross margin</span><b id="o-gm">-</b></div>
+<div><span>Markup</span><b id="o-mu">-</b></div>
+<div><span>Profit per unit</span><b id="o-pf">-</b></div>
+</div>
+<p class="note" id="o-warn"></p>
+</form>
+<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function set(id,t){document.getElementById(id).textContent=t;}
+function calc(){
+  var mode=document.getElementById('mode').value,cost=v('cost'),price,warn='';
+  var rows=document.querySelectorAll('[data-show]');
+  for(var i=0;i<rows.length;i++){rows[i].style.display=rows[i].getAttribute('data-show')===mode?'':'none';}
+  if(mode==='rev'){
+    var tm=v('tm');
+    if(tm>=100){price=0;warn='A gross margin of 100% or more is not possible when the item has a cost. Enter a margin below 100.';}
+    else{price=cost/(1-tm/100);}
+  }else{
+    price=v('price');
+    if(price>0&&price<cost){warn='The price is below cost, so each sale loses money.';}
+  }
+  set('o-warn',warn);
+  if(price>0){
+    var pf=price-cost;
+    set('o-pr',n(price,2));
+    set('o-gm',n(pf/price*100,1)+'%');
+    set('o-mu',cost>0?n(pf/cost*100,1)+'%':'-');
+    set('o-pf',n(pf,2));
+  }else{set('o-pr','-');set('o-gm','-');set('o-mu','-');set('o-pf','-');}
+}
+var f=document.getElementById('calc');f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+})();
+</script>
+<p class="note">General information, not financial advice.</p>
+
+<h2>How it's calculated</h2>
+<p class="formula">Profit = price − cost<br>Gross margin % = profit ÷ price<br>Markup % = profit ÷ cost<br>Price for a target margin = cost ÷ (1 − target margin)</p>
+<p>With the defaults: profit is 20 − 12 = 8.00, gross margin is 8 ÷ 20 = 40.0% and markup is 8 ÷ 12 ≈ 66.7%. In the reverse mode, a cost of 12 and a target margin of 40% gives 12 ÷ (1 − 0.40) = 20.00, the same price. Notice that adding 40% to the cost would only give 16.80, which is a 28.6% margin: that gap is the usual pricing mistake.</p>
+<p>This is gross margin on a single item. It does not include overheads such as rent, salaries or advertising, so your net profit margin will be lower.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>What is the difference between margin and markup?</h3>
+<p>Both start from the same profit. Margin divides it by the selling price; markup divides it by the cost. Because the price is larger than the cost, margin is always the smaller percentage: a 50% markup is a 33.3% margin, and a 100% markup is a 50% margin.</p>
+<h3>What should I include in cost?</h3>
+<p>Include everything you pay to get one unit to the customer: the product or materials, packaging, inbound shipping, and per-sale fees such as payment processing or marketplace commission. Leave out overheads that do not change with each sale.</p>
+<h3>What is a good profit margin?</h3>
+<p>It varies widely by industry, so compare against businesses like yours rather than one benchmark. Whatever the number, your gross margin has to be high enough to cover overheads and still leave a net profit, so check it against your fixed costs.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-sales-kpi-thumb.png" alt="Sales KPI Dashboard Template for Google Sheets &amp; Excel (E-commerce)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/sales-kpi-dashboard-template.html">Sales KPI Dashboard Template for Google Sheets &amp; Excel (E-commerce)</a></h3><p>Paste your orders; revenue, margin, AOV, channel split and best sellers update instantly.</p>
+<div class="row"><span class="price">$19</span><a class="btn" href="https://buy.polar.sh/polar_cl_ykNxvkAL9ttQu0YIRPX4i2Ne2BpHr1BaZwWeq1I0RMb">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/ss-complete-thumb.png" alt="Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/small-business-spreadsheet-bundle.html">Small Business Spreadsheet Bundle: 6 Google Sheets Templates + 3 Automations</a></h3><p>Everything SheetSmith makes: 6 tested templates and 3 Google automations, one download.</p>
+<div class="row"><span class="price">$64</span><span class="tag">Bundle</span><a class="btn" href="https://buy.polar.sh/polar_cl_i9x6LAplEAjyuyfa9XFEzCwmStIbTNsIV6viQ2C30YB">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>
