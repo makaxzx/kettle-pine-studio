@@ -37,6 +37,7 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 - [Large Print Blood Sugar Log Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/blood-sugar-log-printable.html)
 - [Monthly Budget Planner Printable, Undated (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/monthly-budget-planner-printable.html)
 - [Printable Puzzle and Logbook Bundle: Large Print Sudoku, Word Search, Mileage Log and Hive Log (8 PDFs)](https://makaxzx.github.io/kettle-pine-studio/p/bundle-starter-printables.html)
+- [Large Print 2027 Monthly Calendar Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-2027-calendar-printable.html)
 - [Large Print Caregiver Daily Log Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/caregiver-daily-log-printable.html)
 - [Garden Planner and Log Book Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/garden-planner-log-printable.html)
 - [Printable Habit Tracker: Undated Monthly and Weekly Trackers with Reviews (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/habit-tracker-printable.html)
@@ -63,6 +64,8 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 ## Guides
 
 - [How to Set Up a Christmas Puzzle Table for Family Gatherings and Care Home Visits](https://makaxzx.github.io/kettle-pine-studio/articles/christmas-puzzle-table-ideas.html)
+- [Free Printable 2027 Calendar in Large Print: January to March (PDF)](https://makaxzx.github.io/kettle-pine-studio/articles/free-printable-2027-calendar.html)
+- [Free Printable Christmas Word Search PDF: 4 Large Print Puzzles](https://makaxzx.github.io/kettle-pine-studio/articles/free-printable-christmas-word-search.html)
 - [How to Build a 12-Month Cash Flow Forecast for a Small Business](https://makaxzx.github.io/kettle-pine-studio/articles/12-month-cash-flow-forecast-guide.html)
 - [How to Build a 13-Week Cash Flow Forecast in a Spreadsheet](https://makaxzx.github.io/kettle-pine-studio/articles/13-week-cash-flow-forecast.html)
 - [30-Day Challenge Ideas: 40 Simple Challenges and How to Finish](https://makaxzx.github.io/kettle-pine-studio/articles/30-day-challenge-ideas.html)
