@@ -188,6 +188,8 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 - [Billable Rate Calculator: Hourly and Day Rate](https://makaxzx.github.io/kettle-pine-studio/tools/billable-rate-calculator.html)
 - [Break-Even Calculator: Units, Revenue and Margin](https://makaxzx.github.io/kettle-pine-studio/tools/break-even-calculator.html)
 - [Cash Runway Calculator: Net Burn and Months Left](https://makaxzx.github.io/kettle-pine-studio/tools/cash-runway-calculator.html)
+- [Free Large Print Sudoku Generator (Printable)](https://makaxzx.github.io/kettle-pine-studio/tools/large-print-sudoku-generator.html)
+- [Free Large Print Word Search Maker (Printable)](https://makaxzx.github.io/kettle-pine-studio/tools/large-print-word-search-maker.html)
 - [Inventory Turnover Calculator and Days of Inventory](https://makaxzx.github.io/kettle-pine-studio/tools/inventory-turnover-calculator.html)
 - [Profit Margin Calculator: Margin, Markup and Price](https://makaxzx.github.io/kettle-pine-studio/tools/profit-margin-calculator.html)
 - [Reorder Point Calculator with Safety Stock](https://makaxzx.github.io/kettle-pine-studio/tools/reorder-point-calculator.html)
