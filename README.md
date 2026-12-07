@@ -54,6 +54,7 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 - [Undated Weekly Planner Printable (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/undated-weekly-planner-printable.html)
 - [Large Print Word Search Printable: 60 Themed Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-1.html)
 - [Large Print Word Search Printable Vol. 2: 60 New Themed Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-2.html)
+- [Large Print Christmas Word Search Printable: 40 Holiday and Winter Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-christmas-word-search.html)
 
 ### Free downloads
 - [Free Reorder Point Calculator for Google Sheets & Excel](https://makaxzx.github.io/kettle-pine-studio/p/free-reorder-point-calculator.html)
@@ -61,6 +62,7 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 
 ## Guides
 
+- [How to Set Up a Christmas Puzzle Table for Family Gatherings and Care Home Visits](https://makaxzx.github.io/kettle-pine-studio/articles/christmas-puzzle-table-ideas.html)
 - [How to Build a 12-Month Cash Flow Forecast for a Small Business](https://makaxzx.github.io/kettle-pine-studio/articles/12-month-cash-flow-forecast-guide.html)
 - [How to Build a 13-Week Cash Flow Forecast in a Spreadsheet](https://makaxzx.github.io/kettle-pine-studio/articles/13-week-cash-flow-forecast.html)
 - [30-Day Challenge Ideas: 40 Simple Challenges and How to Finish](https://makaxzx.github.io/kettle-pine-studio/articles/30-day-challenge-ideas.html)
