@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Large Print Sudoku Generator (Printable)</title><meta name="description" content="Free large print sudoku generator. Easy, medium or hard puzzles with big 30 pt digits and 3/4 inch squares. Print the puzzle and its solution. No sign-up.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/large-print-sudoku-generator.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Free Large Print Sudoku Generator (Printable)"><meta property="og:description" content="Free large print sudoku generator. Easy, medium or hard puzzles with big 30 pt digits and 3/4 inch squares. Print the puzzle and its solution. No sign-up.">
+<meta property="og:url" content="https://makaxzx.github.io/kettle-pine-studio/tools/large-print-sudoku-generator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Kettle &amp; Pine Studio">
+<meta property="og:image" content="https://makaxzx.github.io/kettle-pine-studio/pins/t-large-print-sudoku-generator.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the sudoku generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, with no sign-up and no limit on how many puzzles you make or print."}}, {"@type": "Question", "name": "Does it save my puzzles?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and nothing is sent anywhere. A puzzle is gone when you press New puzzle or reload the page, so print it first if you want to keep it."}}, {"@type": "Question", "name": "Can I print puzzles for a group?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Puzzles you make here are yours to print and share with a class, a club, a care home or your family."}}, {"@type": "Question", "name": "Does every puzzle have only one answer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A built-in solver checks each puzzle and only keeps it if there is exactly one way to finish it."}}, {"@type": "Question", "name": "Can I print two puzzles on one sheet?", "acceptedAnswer": {"@type": "Answer", "text": "No. Two grids on one sheet would make the squares smaller than 3/4 inch, which is no longer large print. Choose 2 puzzles and each one prints on its own sheet."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Large Print Sudoku Generator (Printable)", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/large-print-sudoku-generator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Free Large Print Sudoku Generator (Printable)</h1><style>
+.sdg-form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+.sdg-form .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.sdg-form label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:600}
+.sdg-form select{font:inherit;font-weight:400;font-size:17px;padding:9px 10px;border:1px solid #8a8f8b;border-radius:8px;background:#fff;color:#111;width:100%}
+.sdg-form select:focus,.pz-btns button:focus{outline:3px solid #1a4fd6;outline-offset:2px}
+.pz-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.pz-btns button{font:inherit;font-size:17px;font-weight:600;padding:11px 16px;border-radius:8px;border:2px solid var(--accent2);background:var(--accent2);color:#fff;cursor:pointer}
+.pz-btns button.alt{background:#fff;color:var(--accent2)}
+.pz-btns button:hover{filter:brightness(1.1)}
+.sdg-msg{font-size:16px;font-weight:600;min-height:1.2em}
+.sd-sheet{--c:min(52px,calc((100vw - 62px) / 9));--thin:1px;--thick:3px}
+.sd-page{background:#fff;color:#000;border:1px solid var(--line);border-radius:12px;padding:14px 0 18px;margin:10px 0 24px;text-align:center}
+.sd-page h2{font-size:20pt;line-height:1.2;margin:0 8px 0.18in;color:#000}
+.sd-grid{display:inline-grid;grid-template-columns:repeat(9,auto);border-top:var(--thick) solid #000;border-left:var(--thick) solid #000;font-family:Arial,Helvetica,sans-serif;font-size:calc(var(--c) * 0.62);line-height:1}
+.sd-grid span{box-sizing:content-box;width:var(--c);height:var(--c);display:flex;align-items:center;justify-content:center;border-right:var(--thin) solid #000;border-bottom:var(--thin) solid #000;font-weight:700;color:#000}
+.sd-grid span.br{border-right-width:var(--thick)}
+.sd-grid span.bb{border-bottom-width:var(--thick)}
+.sd-grid span.ans{font-weight:400;font-style:italic;color:#555}
+@media print{
+@page{margin:0.5in}
+header,footer,.crumb,.article>*:not(.sd-sheet){display:none!important}
+html,body{background:#fff!important}
+.article{max-width:none!important;margin:0!important;padding:0!important}
+.sd-sheet{--c:0.75in;--thin:0.75pt;--thick:2.5pt}
+.sd-page{border:0;border-radius:0;margin:0;padding:0;break-inside:avoid;page-break-inside:avoid}
+.sd-page+.sd-page{break-before:page;page-break-before:always}
+.sd-grid{font-size:30pt}
+}
+</style>
+
+<p>Make a fresh large print sudoku in one click. Pick a level, press <b>New puzzle</b>, and print it. Every puzzle has exactly one answer, and you can show or print the solution. Nothing is saved or sent anywhere.</p>
+
+<form class="sdg-form" id="sdg-form" onsubmit="return false">
+<div class="fields">
+<label for="sdg-level">Level<select id="sdg-level"><option value="easy" selected>Easy (about 40 numbers given)</option><option value="medium">Medium (about 32 numbers given)</option><option value="hard">Hard (about 27 numbers given)</option></select></label>
+<label for="sdg-count">Puzzles to print<select id="sdg-count"><option value="1" selected>1 puzzle</option><option value="2">2 puzzles (one on each sheet)</option></select></label>
+</div>
+<p class="note" style="font-size:15px">Each puzzle prints on its own sheet. Two on one sheet would shrink the squares below 3/4 inch, so that is not offered.</p>
+</form>
+
+<div class="pz-btns">
+<button type="button" id="sdg-new">New puzzle</button>
+<button type="button" id="sdg-sol" class="alt" aria-pressed="false">Show solution</button>
+<button type="button" id="sdg-print">Print puzzle</button>
+<button type="button" id="sdg-printsol" class="alt">Print solution</button>
+</div>
+<p class="sdg-msg" id="sdg-msg" role="status" aria-live="polite"></p>
+
+<div class="sd-sheet" id="sd-sheet"></div>
+
+<script>
+(function(){
+var SD=(function(){
+  function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+  function shuffle(a,rand){for(var i=a.length-1;i>0;i--){var j=Math.floor(rand()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function bits(m){var n=0;while(m){m&=m-1;n++;}return n;}
+  // Count solutions of p (81 numbers, 0 = blank), stopping at limit. If out is given, the first solution is copied into it.
+  // With rand, digits are tried in random order (used to build a random full grid).
+  function count(p,limit,rand,out){
+    var rows=[0,0,0,0,0,0,0,0,0],cols=[0,0,0,0,0,0,0,0,0],boxes=[0,0,0,0,0,0,0,0,0],g=p.slice(),i,n=0;
+    for(i=0;i<81;i++)if(g[i]){
+      var b=1<<g[i],r=Math.floor(i/9),c=i%9,x=Math.floor(r/3)*3+Math.floor(c/3);
+      if((rows[r]|cols[c]|boxes[x])&b)return 0;
+      rows[r]|=b;cols[c]|=b;boxes[x]|=b;
+    }
+    function go(){
+      var bi=-1,bm=0,bc=10,i,m,k;
+      for(i=0;i<81;i++)if(!g[i]){
+        m=~(rows[Math.floor(i/9)]|cols[i%9]|boxes[Math.floor(i/27)*3+Math.floor((i%9)/3)])&0x3FE;k=bits(m);
+        if(k<bc){bc=k;bi=i;bm=m;if(k<=1)break;}
+      }
+      if(bi<0){n++;if(out&&n===1)for(i=0;i<81;i++)out[i]=g[i];return;}
+      if(bc===0)return;
+      var ds=[],d;for(d=1;d<=9;d++)if(bm&(1<<d))ds.push(d);
+      if(rand)shuffle(ds,rand);
+      var r=Math.floor(bi/9),c=bi%9,x=Math.floor(r/3)*3+Math.floor(c/3);
+      for(k=0;k<ds.length;k++){
+        var b=1<<ds[k];
+        g[bi]=ds[k];rows[r]|=b;cols[c]|=b;boxes[x]|=b;
+        go();
+        g[bi]=0;rows[r]&=~b;cols[c]&=~b;boxes[x]&=~b;
+        if(n>=limit)return;
+      }
+    }
+    go();return n;
+  }
+  function fullGrid(rand){var z=[],out=[],i;for(i=0;i<81;i++)z.push(0);count(z,1,rand,out);return out;}
+  // Remove numbers in random order, keeping each removal only if the puzzle still has one solution.
+  function dig(sol,target,rand){
+    var p=sol.slice(),order=[],i,left=81;
+    for(i=0;i<81;i++)order.push(i);shuffle(order,rand);
+    for(i=0;i<81&&left>target;i++){
+      var keep=p[order[i]];p[order[i]]=0;
+      if(count(p,2)===1)left--;else p[order[i]]=keep;
+    }
+    return {puzzle:p,givens:left};
+  }
+  var TARGET={easy:40,medium:32,hard:27};
+  function generate(level,seed){
+    var rand=rng(seed),target=TARGET[level]||40,best=null,t0=Date.now(),a;
+    for(a=0;a<8;a++){
+      var sol=fullGrid(rand),d=dig(sol,target,rand);
+      if(!best||d.givens<best.givens)best={puzzle:d.puzzle,solution:sol,givens:d.givens,target:target,level:level,attempts:a+1};
+      if(best.givens<=target||Date.now()-t0>350)break;
+    }
+    best.attempts=a<8?a+1:8;
+    return best;
+  }
+  function validSolution(s){
+    var i,j,u;
+    for(i=0;i<9;i++){
+      for(u=0;u<3;u++){
+        var seen=0;
+        for(j=0;j<9;j++){
+          var idx=u===0?i*9+j:u===1?j*9+i:(Math.floor(i/3)*3+Math.floor(j/3))*9+(i%3)*3+j%3,v=s[idx];
+          if(!(v>=1&&v<=9)||(seen&(1<<v)))return false;seen|=1<<v;
+        }
+      }
+    }
+    return true;
+  }
+  return {generate:generate,count:count,validSolution:validSolution,rng:rng};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=SD;
+if(typeof document==='undefined')return;
+
+function $(id){return document.getElementById(id);}
+var sheet=$('sd-sheet'),puzzles=[],showing=false;
+var NAMES={easy:'Easy',medium:'Medium',hard:'Hard'};
+function newSeed(){return Math.floor(Math.random()*4294967296)>>>0;}
+function make(){
+  var level=$('sdg-level').value,n=parseInt($('sdg-count').value,10)||1,i;
+  puzzles=[];for(i=0;i<n;i++)puzzles.push(SD.generate(level,newSeed()));
+  render();
+}
+function render(){
+  var i,k;
+  while(sheet.firstChild)sheet.removeChild(sheet.firstChild);
+  for(i=0;i<puzzles.length;i++){
+    var pz=puzzles[i],page=document.createElement('div');page.className='sd-page';
+    var h=document.createElement('h2');
+    h.textContent=NAMES[pz.level]+' Sudoku'+(puzzles.length>1?' '+(i+1):'')+(showing?' (Solution)':'');
+    page.appendChild(h);
+    var grid=document.createElement('div'),rowsText=[];grid.className='sd-grid';grid.setAttribute('role','img');
+    for(k=0;k<81;k++){
+      var s=document.createElement('span'),r=Math.floor(k/9),c=k%9,cls=[];
+      if(c%3===2)cls.push('br');if(r%3===2)cls.push('bb');
+      if(pz.puzzle[k])s.textContent=pz.puzzle[k];
+      else if(showing){s.textContent=pz.solution[k];cls.push('ans');}
+      if(cls.length)s.className=cls.join(' ');
+      grid.appendChild(s);
+      if(c===0)rowsText.push([]);
+      rowsText[r].push(pz.puzzle[k]?pz.puzzle[k]:(showing?pz.solution[k]:'blank'));
+    }
+    grid.setAttribute('aria-label',(showing?'Sudoku solution. ':'Sudoku puzzle. ')+rowsText.map(function(x,j){return 'Row '+(j+1)+': '+x.join(', ');}).join('. ')+'.');
+    page.appendChild(grid);sheet.appendChild(page);
+  }
+  $('sdg-sol').textContent=showing?'Hide solution':'Show solution';$('sdg-sol').setAttribute('aria-pressed',showing?'true':'false');
+  var p0=puzzles[0];
+  $('sdg-msg').textContent=p0?(puzzles.length>1?puzzles.length+' new '+NAMES[p0.level].toLowerCase()+' puzzles are ready.':'New '+NAMES[p0.level].toLowerCase()+' puzzle with '+p0.givens+' numbers given.'):'';
+}
+$('sdg-new').addEventListener('click',make);
+$('sdg-level').addEventListener('change',make);
+$('sdg-count').addEventListener('change',make);
+$('sdg-sol').addEventListener('click',function(){showing=!showing;render();});
+$('sdg-print').addEventListener('click',function(){showing=false;render();window.print();});
+$('sdg-printsol').addEventListener('click',function(){showing=true;render();window.print();});
+make();
+})();
+</script>
+
+<h2>How it works</h2>
+<p>Fill the grid so every row, every column and every 3 by 3 box holds the numbers 1 to 9 once each. The generator builds a full grid first, then takes numbers away one at a time. After each one it checks that the puzzle still has only one answer. Easy keeps about 40 numbers, Medium about 32 and Hard about 27. Fewer numbers usually means more thinking, though some puzzles will feel easier or harder than their label.</p>
+
+<h2>Printing tips</h2>
+<p>Press <b>Print puzzle</b>. Only the grid prints, not the rest of this page. In the print window, set the scale to 100% (also called "Actual size"). At that size each square is 3/4 inch wide and the digits are 30 points tall, with thick lines around each box. The page fits US Letter and A4 paper in portrait. Use plain or matte paper and a soft pencil so mistakes rub out cleanly. Choose 2 puzzles if you want two different sheets in one print job.</p>
+
+<h2>Who it's for</h2>
+<p>Large squares and bold digits help older adults and people with low vision. They also suit anyone who likes room to pencil in small notes. Care home staff can print a fresh puzzle for each activity hour. Teachers can hand out the easy level for a quiet number warm-up.</p>
+<p>If you would like a ready-made set, our <a href="../p/large-print-sudoku-vol-1.html">large print sudoku books</a> come with answer pages and are ready to print.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>Is the sudoku generator free?</h3>
+<p>Yes. It is free, with no sign-up and no limit on how many puzzles you make or print.</p>
+<h3>Does it save my puzzles?</h3>
+<p>No. Everything runs in your browser and nothing is sent anywhere. A puzzle is gone when you press New puzzle or reload the page, so print it first if you want to keep it.</p>
+<h3>Can I print puzzles for a group?</h3>
+<p>Yes. Puzzles you make here are yours to print and share with a class, a club, a care home or your family.</p>
+<h3>Does every puzzle have only one answer?</h3>
+<p>Yes. A built-in solver checks each puzzle and only keeps it if there is exactly one way to finish it.</p>
+<h3>Can I print two puzzles on one sheet?</h3>
+<p>No. Two grids on one sheet would make the squares smaller than 3/4 inch, which is no longer large print. Choose 2 puzzles and each one prints on its own sheet.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-1.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/lf-sudoku-lp-v1-thumb.png" alt="Large Print Sudoku Printable: 100 Easy to Medium Puzzles (US Letter + A4 PDF)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-1.html">Large Print Sudoku Printable: 100 Easy to Medium Puzzles (US Letter + A4 PDF)</a></h3><p>100 big-print sudoku puzzles, one per page, with solutions. Instant PDF download in US Letter and A4.</p>
+<div class="row"><span class="price">$6</span><a class="btn" href="https://buy.polar.sh/polar_cl_VIhbT6K08KNnCuQkPReJOiOQs7eQiqYVMpoeo1Scaxu">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-easy-sudoku-vol-3.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/lf-sudoku-easy-v3-thumb.png" alt="Large Print Easy Sudoku Printable Vol. 3 (US Letter + A4 PDF)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-easy-sudoku-vol-3.html">Large Print Easy Sudoku Printable Vol. 3 (US Letter + A4 PDF)</a></h3><p>100 big-print easy sudoku puzzles, one per page, with solutions. All easy, no guessing. US Letter and A4 PDFs.</p>
+<div class="row"><span class="price">$6</span><a class="btn" href="https://buy.polar.sh/polar_cl_HFlETHqiHwhIgAUeWUkJ20ekYwkyguvqhtJHJ2ukFmn">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-2.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/lf-sudoku-lp-v2-thumb.png" alt="Large Print Sudoku Printable Vol. 2: 100 Medium to Hard Puzzles (US Letter + A4 PDF)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-sudoku-vol-2.html">Large Print Sudoku Printable Vol. 2: 100 Medium to Hard Puzzles (US Letter + A4 PDF)</a></h3><p>100 big-print medium and hard sudoku, one per page, with solutions. No guessing needed. US Letter and A4 PDFs.</p>
+<div class="row"><span class="price">$6</span><a class="btn" href="https://buy.polar.sh/polar_cl_O3NCPI7LC5pxvmLlYa3oAGueXqFtuHTYhLaDa494WRm">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>

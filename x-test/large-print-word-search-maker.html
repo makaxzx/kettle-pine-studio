@@ -1,0 +1,299 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Large Print Word Search Maker (Printable)</title><meta name="description" content="Free large print word search maker. Type your own words, pick a letter size up to 28 pt and print a clean one-page puzzle with its solution. No sign-up.">
+<link rel="canonical" href="https://makaxzx.github.io/kettle-pine-studio/tools/large-print-word-search-maker.html"><link rel="stylesheet" href="https://makaxzx.github.io/kettle-pine-studio/style.css">
+<meta property="og:title" content="Free Large Print Word Search Maker (Printable)"><meta property="og:description" content="Free large print word search maker. Type your own words, pick a letter size up to 28 pt and print a clean one-page puzzle with its solution. No sign-up.">
+<meta property="og:url" content="https://makaxzx.github.io/kettle-pine-studio/tools/large-print-word-search-maker.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Kettle &amp; Pine Studio">
+<meta property="og:image" content="https://makaxzx.github.io/kettle-pine-studio/pins/t-large-print-word-search-maker.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the word search maker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, with no sign-up and no limit on how many puzzles you make or print."}}, {"@type": "Question", "name": "Does it save my words?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and nothing is sent anywhere. When you close or reload the page, your words are gone, so print or copy them first if you want to keep them."}}, {"@type": "Question", "name": "Can I print puzzles for a group?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Puzzles you make here are yours to print and share with a class, a club, a care home or your family."}}, {"@type": "Question", "name": "Why are bigger grids missing at the larger letter sizes?", "acceptedAnswer": {"@type": "Answer", "text": "With 24 or 28 point letters, a big grid would run off the paper. The maker only offers grid sizes that fit on one sheet with the word list."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Large Print Word Search Maker (Printable)", "url": "https://makaxzx.github.io/kettle-pine-studio/tools/large-print-word-search-maker.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kettle & Pine Studio"}}</script></head><body>
+<header><div class="wrap top"><a class="logo" href="https://makaxzx.github.io/kettle-pine-studio/">Kettle &amp; Pine Studio</a>
+<nav><a href="https://makaxzx.github.io/kettle-pine-studio/#spreadsheets">Small-business</a><a href="https://makaxzx.github.io/kettle-pine-studio/#airbnb">Airbnb</a><a href="https://makaxzx.github.io/kettle-pine-studio/#printables">Printables</a><a href="https://makaxzx.github.io/kettle-pine-studio/#free">Free</a><a href="https://makaxzx.github.io/kettle-pine-studio/articles/">Guides</a><a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></nav></div></header>
+<div class="article"><div class="crumb"><a href="https://makaxzx.github.io/kettle-pine-studio/">Home</a> › <a href="https://makaxzx.github.io/kettle-pine-studio/tools/">Free tools</a></div><h1>Free Large Print Word Search Maker (Printable)</h1><style>
+.wsm-form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+.wsm-form .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.wsm-form label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:600}
+.wsm-form label.chk{flex-direction:row;align-items:center;gap:10px;font-size:16px;margin-top:12px}
+.wsm-form label.chk input{width:22px;height:22px;flex:none}
+.wsm-form input[type=text],.wsm-form select,.wsm-form textarea{font:inherit;font-weight:400;font-size:17px;padding:9px 10px;border:1px solid #8a8f8b;border-radius:8px;background:#fff;color:#111;width:100%}
+.wsm-form textarea{min-height:230px;resize:vertical;line-height:1.35}
+.wsm-form input:focus,.wsm-form select:focus,.wsm-form textarea:focus,.pz-btns button:focus{outline:3px solid #1a4fd6;outline-offset:2px}
+.pz-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.pz-btns button{font:inherit;font-size:17px;font-weight:600;padding:11px 16px;border-radius:8px;border:2px solid var(--accent2);background:var(--accent2);color:#fff;cursor:pointer}
+.pz-btns button.alt{background:#fff;color:var(--accent2)}
+.pz-btns button:hover{filter:brightness(1.1)}
+.wsm-msg{font-size:16px;color:#7a1f1f;font-weight:600;min-height:1.2em}
+.ws-sheet{--n:15;--pc:0.35in;--pf:20pt;--lf:16pt;--c:min(var(--pc),calc((100vw - 46px) / var(--n)));background:#fff;color:#000;border:1px solid var(--line);border-radius:12px;padding:14px 0 16px;margin:10px 0 24px;text-align:center}
+.ws-sheet h2{font-size:22pt;line-height:1.2;margin:0 8px 0.15in;color:#000;overflow-wrap:anywhere}
+.ws-sheet .sol-tag{display:none}
+.ws-sheet.show-sol .sol-tag{display:inline}
+.ws-grid{display:inline-grid;grid-template-columns:repeat(var(--n),var(--c));border:1.5pt solid #000;font-family:Arial,Helvetica,sans-serif;font-weight:600;font-size:calc(var(--c) * 0.76);line-height:1}
+.ws-grid span{box-sizing:border-box;width:var(--c);height:var(--c);display:flex;align-items:center;justify-content:center;border:2px solid transparent;border-radius:50%;color:#000}
+.ws-sheet.show-sol .ws-grid span{color:#6b6b6b}
+.ws-sheet.show-sol .ws-grid span.hit{color:#000;border-color:#000;background:#ffe08a;font-weight:800}
+.ws-find{font-size:var(--lf);font-weight:700;margin:0.2in 12px 4px;text-align:left;line-height:1.3}
+.ws-list{list-style:none;margin:0;padding:0 12px;columns:3;column-gap:0.15in;text-align:left;font-size:var(--lf);line-height:1.3;color:#000}
+.ws-list li{break-inside:avoid;overflow-wrap:anywhere}
+@media(max-width:520px){.ws-list{columns:2}}
+@media print{
+@page{margin:0.5in}
+header,footer,.crumb,.article>*:not(.ws-sheet){display:none!important}
+html,body{background:#fff!important}
+.article{max-width:none!important;margin:0!important;padding:0!important}
+.ws-sheet{--c:var(--pc);border:0;border-radius:0;margin:0;padding:0;break-inside:avoid;page-break-inside:avoid}
+.ws-grid{font-size:var(--pf)}
+.ws-grid span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ws-find{margin-left:0;margin-right:0}
+.ws-list{columns:3;padding:0}
+}
+</style>
+
+<p>Make your own large print word search in a few seconds. Type a title and up to 20 words, pick a grid and a letter size, and the puzzle appears below. Each word is hidden one time only, so nobody finds the same word twice. Nothing you type leaves your browser.</p>
+
+<form class="wsm-form" id="wsm-form" onsubmit="return false">
+<div class="fields">
+<label for="wsm-title">Puzzle title<input id="wsm-title" type="text" maxlength="60" value="Garden Flowers" autocomplete="off"></label>
+<label for="wsm-letter">Letter size<select id="wsm-letter"><option value="L" selected>Large (20 pt)</option><option value="XL">Extra large (24 pt)</option><option value="J">Jumbo (28 pt)</option></select></label>
+<label for="wsm-size">Grid size<select id="wsm-size"></select></label>
+</div>
+<label for="wsm-words" style="margin-top:12px">Words to hide (one per line, up to 20)<textarea id="wsm-words" spellcheck="false" autocomplete="off">Rose
+Tulip
+Daisy
+Lily
+Sunflower
+Marigold
+Pansy
+Violet
+Poppy
+Iris
+Daffodil
+Lavender</textarea></label>
+<label class="chk" for="wsm-back"><input id="wsm-back" type="checkbox"> Allow backwards words (harder)</label>
+<p class="note" id="wsm-fit" style="font-size:15px"></p>
+</form>
+
+<div class="pz-btns">
+<button type="button" id="wsm-new">New puzzle</button>
+<button type="button" id="wsm-sol" class="alt" aria-pressed="false">Show solution</button>
+<button type="button" id="wsm-print">Print puzzle</button>
+<button type="button" id="wsm-printsol" class="alt">Print solution</button>
+</div>
+<p class="wsm-msg" id="wsm-msg" role="status" aria-live="polite"></p>
+
+<div class="ws-sheet" id="ws-sheet">
+<h2><span id="ws-title"></span><span class="sol-tag"> (Solution)</span></h2>
+<div class="ws-grid" id="ws-grid" role="img" aria-label="Word search letter grid"></div>
+<p class="ws-find">Find these words:</p>
+<ul class="ws-list" id="ws-list"></ul>
+</div>
+
+<script>
+(function(){
+var WS=(function(){
+  var ALL=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
+  var AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+  function clean(s){s=String(s).toUpperCase();if(s.normalize)s=s.normalize('NFD');return s.replace(/[^A-Z]/g,'');}
+  function rev(s){return s.split('').reverse().join('');}
+  // Turn the typed text into a list of usable words plus a list of skipped entries with a reason.
+  function parse(text,n){
+    var lines=String(text).split(/\r?\n/),cand=[],skipped=[],seen={},used=0,i,j;
+    for(i=0;i<lines.length;i++){
+      var label=lines[i].replace(/\s+/g,' ').trim();if(!label)continue;
+      used++;
+      if(used>20){skipped.push({label:label,reason:'over the 20 word limit'});continue;}
+      var w=clean(label);
+      if(w.length<3){skipped.push({label:label,reason:'needs at least 3 letters'});continue;}
+      if(w.length>n){skipped.push({label:label,reason:'too long for this grid'});continue;}
+      if(seen[w]){skipped.push({label:label,reason:'listed twice'});continue;}
+      seen[w]=1;cand.push({label:label,w:w,i:cand.length});
+    }
+    var byLen=cand.slice().sort(function(a,b){return b.w.length-a.w.length||a.i-b.i;}),ok=[];
+    for(i=0;i<byLen.length;i++){
+      var c=byLen[i],inside=null;
+      for(j=0;j<ok.length;j++){if(ok[j].w.indexOf(c.w)>=0||rev(ok[j].w).indexOf(c.w)>=0){inside=ok[j];break;}}
+      if(inside)skipped.push({label:c.label,reason:'it would be found twice because of "'+inside.label+'"'});else ok.push(c);
+    }
+    ok.sort(function(a,b){return a.i-b.i;});
+    return {words:ok.map(function(x){return {label:x.label,w:x.w};}),skipped:skipped};
+  }
+  function fits(g,n,w,r,c,d){
+    var dr=ALL[d][0],dc=ALL[d][1],L=w.length,er=r+dr*(L-1),ec=c+dc*(L-1),i,ch;
+    if(er<0||er>=n||ec<0||ec>=n)return false;
+    for(i=0;i<L;i++){ch=g[(r+dr*i)*n+c+dc*i];if(ch&&ch!==w.charAt(i))return false;}
+    return true;
+  }
+  function put(g,n,w,r,c,d){for(var i=0;i<w.length;i++)g[(r+ALL[d][0]*i)*n+c+ALL[d][1]*i]=w.charAt(i);}
+  // Every place the word can be read, in all 8 directions. A palindrome is counted once per line.
+  function occurrences(g,n,w){
+    var out=[],nd=(w===rev(w))?4:8,first=w.charAt(0),r,c,d;
+    for(r=0;r<n;r++)for(c=0;c<n;c++){
+      if(g[r*n+c]!==first)continue;
+      for(d=0;d<nd;d++)if(matches(g,n,w,r,c,d))out.push({r:r,c:c,d:d});
+    }
+    return out;
+  }
+  function matches(g,n,w,r,c,d){
+    var dr=ALL[d][0],dc=ALL[d][1],L=w.length,er=r+dr*(L-1),ec=c+dc*(L-1),i;
+    if(er<0||er>=n||ec<0||ec>=n)return false;
+    for(i=1;i<L;i++)if(g[(r+dr*i)*n+c+dc*i]!==w.charAt(i))return false;
+    return true;
+  }
+  function layout(words,n,nd,rand){
+    var g=[],i,k,pos={},missing=[],total=n*n*nd;
+    for(i=0;i<n*n;i++)g.push('');
+    var order=words.map(function(x){return {w:x,k:x.length+rand()};}).sort(function(a,b){return b.k-a.k;});
+    for(i=0;i<order.length;i++){
+      var w=order[i].w,done=false,r,c,d;
+      for(k=0;k<150&&!done;k++){
+        d=Math.floor(rand()*nd);r=Math.floor(rand()*n);c=Math.floor(rand()*n);
+        if(fits(g,n,w,r,c,d))done=true;
+      }
+      if(!done){
+        var start=Math.floor(rand()*total);
+        for(k=0;k<total&&!done;k++){
+          var idx=(start+k)%total,cell=Math.floor(idx/nd);d=idx%nd;r=Math.floor(cell/n);c=cell%n;
+          if(fits(g,n,w,r,c,d))done=true;
+        }
+      }
+      if(!done){missing.push(w);continue;}
+      put(g,n,w,r,c,d);
+      if(d>=4&&w===rev(w)){r=r+ALL[d][0]*(w.length-1);c=c+ALL[d][1]*(w.length-1);d-=4;}
+      pos[w]={r:r,c:c,d:d};
+    }
+    return {g:g,pos:pos,missing:missing};
+  }
+  // Fill the blanks, then change fill letters until no word can be found a second time.
+  function finish(a,n,rand){
+    var g=a.g.slice(),fill=[],i,it,w,last=null;
+    for(i=0;i<g.length;i++){fill.push(!g[i]);if(!g[i])g[i]=AZ.charAt(Math.floor(rand()*26));}
+    for(it=0;it<400;it++){
+      var ok=true;
+      for(w in a.pos){
+        var occ=occurrences(g,n,w),p=a.pos[w],j;
+        for(j=0;j<occ.length;j++){
+          var o=occ[j];if(o.r===p.r&&o.c===p.c&&o.d===p.d)continue;
+          ok=false;last=w;
+          var cells=[];for(i=0;i<w.length;i++){var ci=(o.r+ALL[o.d][0]*i)*n+o.c+ALL[o.d][1]*i;if(fill[ci])cells.push(ci);}
+          if(!cells.length)return {bad:w};
+          var pick=cells[Math.floor(rand()*cells.length)],nl;
+          do{nl=AZ.charAt(Math.floor(rand()*26));}while(nl===g[pick]);
+          g[pick]=nl;
+        }
+      }
+      if(ok)return {g:g};
+    }
+    return {bad:last};
+  }
+  // words: cleaned A-Z strings (unique). Returns grid letters, where each word sits, and words left out.
+  function make(words,n,backwards,seed){
+    var rand=rng(seed),nd=backwards?8:4,active=words.slice(),left=[],fails=0,t,i;
+    while(active.length){
+      var best=null;
+      for(t=0;t<25;t++){var a=layout(active,n,nd,rand);if(!best||a.missing.length<best.missing.length)best=a;if(!a.missing.length)break;}
+      if(best.missing.length){
+        for(i=0;i<best.missing.length;i++)left.push({w:best.missing[i],reason:'no room left in the grid'});
+        active=active.filter(function(x){return best.missing.indexOf(x)<0;});fails=0;continue;
+      }
+      var f=finish(best,n,rand);
+      if(f.g){
+        var placed=active.map(function(x){var p=best.pos[x];return {w:x,r:p.r,c:p.c,dr:ALL[p.d][0],dc:ALL[p.d][1]};});
+        return {n:n,grid:f.g,placed:placed,left:left};
+      }
+      if(++fails>=30){left.push({w:f.bad,reason:'it kept showing up twice'});active=active.filter(function(x){return x!==f.bad;});fails=0;}
+    }
+    var g=[];for(i=0;i<n*n;i++)g.push(AZ.charAt(Math.floor(rand()*26)));
+    return {n:n,grid:g,placed:[],left:left};
+  }
+  function verify(res){
+    for(var i=0;i<res.placed.length;i++)if(occurrences(res.grid,res.n,res.placed[i].w).length!==1)return false;
+    return true;
+  }
+  return {clean:clean,parse:parse,make:make,verify:verify,occurrences:occurrences,rng:rng};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=WS;
+if(typeof document==='undefined')return;
+
+// Paper sizes per letter size. Grid sizes that would not fit one sheet are not offered.
+var SIZES={L:{pc:'0.35in',pf:'20pt',lf:'16pt',grids:[12,15,18]},XL:{pc:'0.42in',pf:'24pt',lf:'16pt',grids:[12,15]},J:{pc:'0.5in',pf:'28pt',lf:'18pt',grids:[12]}};
+function $(id){return document.getElementById(id);}
+var sheet=$('ws-sheet'),seed=newSeed(),showing=false;
+function newSeed(){return Math.floor(Math.random()*4294967296)>>>0;}
+function fillSizes(){
+  var sel=$('wsm-size'),cur=parseInt(sel.value,10)||15,grids=SIZES[$('wsm-letter').value].grids,i;
+  while(sel.firstChild)sel.removeChild(sel.firstChild);
+  var pick=grids[0];
+  for(i=0;i<grids.length;i++){
+    var o=document.createElement('option');o.value=grids[i];o.textContent=grids[i]+' by '+grids[i]+' letters';sel.appendChild(o);
+    if(grids[i]<=cur)pick=grids[i];
+  }
+  sel.value=pick;
+  $('wsm-fit').textContent=grids.length<3?'At this letter size, bigger grids would not fit on one sheet of paper, so they are not offered.':'';
+}
+function setSolution(on){
+  showing=on;sheet.classList.toggle('show-sol',on);
+  $('wsm-sol').textContent=on?'Hide solution':'Show solution';$('wsm-sol').setAttribute('aria-pressed',on?'true':'false');
+}
+function build(){
+  var n=parseInt($('wsm-size').value,10),sz=SIZES[$('wsm-letter').value];
+  var parsed=WS.parse($('wsm-words').value,n),labels={},i,k;
+  for(i=0;i<parsed.words.length;i++)labels[parsed.words[i].w]=parsed.words[i].label;
+  var res=WS.make(parsed.words.map(function(x){return x.w;}),n,$('wsm-back').checked,seed);
+  var notes=parsed.skipped.map(function(s){return s.label+' ('+s.reason+')';});
+  for(i=0;i<res.left.length;i++)notes.push(labels[res.left[i].w]+' ('+res.left[i].reason+')');
+  sheet.style.setProperty('--n',n);sheet.style.setProperty('--pc',sz.pc);sheet.style.setProperty('--pf',sz.pf);sheet.style.setProperty('--lf',sz.lf);
+  $('ws-title').textContent=$('wsm-title').value.trim()||'Word Search';
+  var hit={};
+  for(i=0;i<res.placed.length;i++){var p=res.placed[i];for(k=0;k<p.w.length;k++)hit[(p.r+p.dr*k)*n+p.c+p.dc*k]=1;}
+  var grid=$('ws-grid'),frag=document.createDocumentFragment();
+  for(i=0;i<n*n;i++){var s=document.createElement('span');s.textContent=res.grid[i];if(hit[i])s.className='hit';frag.appendChild(s);}
+  while(grid.firstChild)grid.removeChild(grid.firstChild);grid.appendChild(frag);
+  var list=$('ws-list'),names=res.placed.map(function(p){return labels[p.w];}).sort(function(a,b){return a.toLowerCase()<b.toLowerCase()?-1:1;});
+  while(list.firstChild)list.removeChild(list.firstChild);
+  for(i=0;i<names.length;i++){var li=document.createElement('li');li.textContent=names[i];list.appendChild(li);}
+  $('wsm-msg').textContent=notes.length?'Left out: '+notes.join('; ')+'.':(res.placed.length?'':'Type at least one word to make a puzzle.');
+}
+$('wsm-letter').addEventListener('change',function(){fillSizes();build();});
+$('wsm-size').addEventListener('change',build);
+$('wsm-back').addEventListener('change',build);
+$('wsm-words').addEventListener('change',build);
+$('wsm-title').addEventListener('input',function(){$('ws-title').textContent=$('wsm-title').value.trim()||'Word Search';});
+$('wsm-new').addEventListener('click',function(){seed=newSeed();build();});
+$('wsm-sol').addEventListener('click',function(){setSolution(!showing);});
+$('wsm-print').addEventListener('click',function(){build();setSolution(false);window.print();});
+$('wsm-printsol').addEventListener('click',function(){build();setSolution(true);window.print();});
+fillSizes();build();
+})();
+</script>
+
+<h2>How to use it</h2>
+<p>Type one word or name on each line. Spaces and marks like dashes are taken out inside the grid, but the word list shows each entry the way you typed it. Words read across, down or on a slant, always left to right or top to bottom. Tick the box if you also want backwards words. Press <b>New puzzle</b> to shuffle the same words into a fresh grid.</p>
+<p>If a word will not fit, or it could be found a second time inside another word on your list, the page tells you and leaves it out.</p>
+
+<h2>Printing tips</h2>
+<p>Press <b>Print puzzle</b>. Only the puzzle prints, not the rest of this page. In the print window, set the scale to 100% (also called "Actual size") so the letters stay 20, 24 or 28 points tall. The page fits both US Letter and A4 paper. Plain white paper works well. Cream or matte paper cuts glare for tired eyes. Print the solution on a second sheet for the helper.</p>
+
+<h2>Who it's for</h2>
+<p>Big, clear letters help older adults and anyone with low vision. Activity staff in care homes can make a puzzle with residents' names, hometowns or the theme of the week. Teachers can use spelling words. Families can make one for a birthday or a holiday table.</p>
+<p>Want a ready-made set instead? Our <a href="../p/large-print-word-search-vol-1.html">large print word search books</a> have dozens of puzzles you can print today.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>Is the word search maker free?</h3>
+<p>Yes. It is free, with no sign-up and no limit on how many puzzles you make or print.</p>
+<h3>Does it save my words?</h3>
+<p>No. Everything runs in your browser and nothing is sent anywhere. When you close or reload the page, your words are gone, so print or copy them first if you want to keep them.</p>
+<h3>Can I print puzzles for a group?</h3>
+<p>Yes. Puzzles you make here are yours to print and share with a class, a club, a care home or your family.</p>
+<h3>Why are bigger grids missing at the larger letter sizes?</h3>
+<p>With 24 or 28 point letters, a big grid would run off the paper. The maker only offers grid sizes that fit on one sheet with the word list.</p>
+</div>
+<section><h2 style="margin-top:30px">Templates for this</h2><div class="grid"><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-1.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/lf-wordsearch-lp-v1-thumb.png" alt="Large Print Word Search Printable: 60 Themed Puzzles (US Letter + A4 PDF)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-1.html">Large Print Word Search Printable: 60 Themed Puzzles (US Letter + A4 PDF)</a></h3><p>60 themed word searches with big 21 pt letters, one per page, with highlighted solutions. US Letter and A4 PDFs.</p>
+<div class="row"><span class="price">$6</span><a class="btn" href="https://buy.polar.sh/polar_cl_lZotLanrXCNdOTdPVeGcQw1x0jx6qPnvM7ADI09rYAw">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-2.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/lf-wordsearch-lp-v2-thumb.png" alt="Large Print Word Search Printable Vol. 2: 60 New Themed Puzzles (US Letter + A4 PDF)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-2.html">Large Print Word Search Printable Vol. 2: 60 New Themed Puzzles (US Letter + A4 PDF)</a></h3><p>60 new themed word searches with big 22 pt letters, one per page, with highlighted solutions. US Letter and A4 PDFs.</p>
+<div class="row"><span class="price">$6</span><a class="btn" href="https://buy.polar.sh/polar_cl_Xr7rao3IZp9XUBBnjLefHis1q6dGioI46Z6Vv39X4xo">Buy</a></div></div></div><div class="card"><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-christmas-word-search.html"><img loading="lazy" src="https://makaxzx.github.io/kettle-pine-studio/images/lf-wordsearch-xmas-thumb.png" alt="Large Print Christmas Word Search Printable: 40 Holiday and Winter Puzzles (US Letter + A4 PDF)"></a>
+<div class="in"><h3><a href="https://makaxzx.github.io/kettle-pine-studio/p/large-print-christmas-word-search.html">Large Print Christmas Word Search Printable: 40 Holiday and Winter Puzzles (US Letter + A4 PDF)</a></h3><p>40 Christmas and winter word searches with big 22 pt letters, one per page, with highlighted solutions. US Letter and A4 PDFs.</p>
+<div class="row"><span class="price">$5</span><a class="btn" href="https://buy.polar.sh/polar_cl_CLWV7YTFjTDTAkVNStWKaVn9IDrsHzG5d9ZdY26QmzJ">Buy</a></div></div></div></div></section></div>
+<footer><div class="wrap">© Kettle &amp; Pine Studio. Digital downloads, delivered instantly after checkout. Secure payment by Polar · Questions: <a href="mailto:chsnsk927@gmail.com">chsnsk927@gmail.com</a>.
+<br>Templates and printables are made with the help of AI tools and checked by automated tests.</div></footer>
+</body></html>
