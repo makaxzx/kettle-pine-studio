@@ -58,6 +58,7 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 - [Large Print Bible Word Search Printable: 40 Puzzles (Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-bible-word-search.html)
 - [Large Print Word Search Printable: 60 Themed Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-1.html)
 - [Large Print Word Search Printable Vol. 2: 60 New Themed Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-word-search-vol-2.html)
+- [Large Print Around the World Word Search: 40 Travel Puzzles (PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-around-the-world-word-search.html)
 - [Large Print Christmas Word Search Printable: 40 Holiday and Winter Puzzles (US Letter + A4 PDF)](https://makaxzx.github.io/kettle-pine-studio/p/large-print-christmas-word-search.html)
 
 ### Free downloads
@@ -66,6 +67,7 @@ Spreadsheet templates for small businesses, Airbnb host templates and large-prin
 
 ## Guides
 
+- [Armchair Travel Activities for Seniors: How to Run a "Trip" Without Leaving the Room](https://makaxzx.github.io/kettle-pine-studio/articles/armchair-travel-activities-for-seniors.html)
 - [Bible Word Search Activities for Seniors' Groups, Sunday School and Bible Study](https://makaxzx.github.io/kettle-pine-studio/articles/bible-word-search-activities-for-groups.html)
 - [How to Set Up a Christmas Puzzle Table for Family Gatherings and Care Home Visits](https://makaxzx.github.io/kettle-pine-studio/articles/christmas-puzzle-table-ideas.html)
 - [Free Printable 2027 Calendar in Large Print: January to March (PDF)](https://makaxzx.github.io/kettle-pine-studio/articles/free-printable-2027-calendar.html)
